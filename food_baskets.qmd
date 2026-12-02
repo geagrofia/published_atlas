@@ -1,0 +1,1368 @@
+# Food Availability and Access  {#sec-food_baskets}
+
+```{r}
+#| include: false
+source(here::here("R", "setup.R"))
+
+```
+
+In this chapter we identify the foods commonly consumed within specific geographies, and combine these foods to create a descriptive (rather than normative [e.g. @latinoSpatialVariationCost2024]) food basket for different types of households.
+
+The diversity of the food baskets are then mapped and the food basket displayed as a pictogram, allowing the identification of each food type.
+
+In Nigeria, a nutritious "food basket" approach to crops pairs everyday staples with biofortified and nutrient-dense varieties to combat micronutrient deficiencies like vitamin A, iron, and zinc.
+
+Programs like the International Potato Center's Building Nutritious Food Baskets (BNFB) model (e.g. Phorbee et al, 2017) aimed to scale up multiple biofortified crops together - yellow cassava, orange maize, and Orange-fleshed sweet potato (OFSP), high iron and zinc sorghum and millet- rather than relying on a single crop:
+
+A balanced Nigerian food basket also draws on broader domestic crops and complementary foods to cover energy, protein, and micronutrients:
+• Roots, tubers, and plantains: Cassava, yams, cocoyam, potatoes, and plantains (a major share of Nigeria's food consumption basket).
+• Cereals and grains: Maize, rice, sorghum, pearl millet, and acha (fonio).
+• Legumes and oilseeds: Cowpeas, soybeans, groundnuts (peanuts), and melon seeds.
+• Vegetables, fruits, and animal foods: Leafy vegetables, fruits, palm oil, fish, poultry/meat, and dairy.
+
+A multi-crop food basket matters because combining starchy staples with legumes, vegetables, and biofortified varieties addresses multiple deficiencies at once (such as iron alongside vitamin A). Also different crops perform across different agro-ecological zones and seasons, reducing risk from localised crop shortfalls or price spikes.
+
+
+## Mapping Food baskets
+
+The descriptive food basket is a way of understanding the foods that are available in different areas, and incorporates the local **availability** of food products. Descriptive food baskets can be seen as complementary to the snapshot of the 24hour dietary recall method of measuring food consumption.
+
+When food baskets are identified for different types of households [e.g. @bairagiStructuralShiftsFood2022] they also allow researchers to visualise the difference in **access** to available food products between, for instance, wealthier and poorer households.
+
+One of the geographies for which descriptive food basket data are available in Nigeria is called 'Livelihood zones'. In 2018 FEWS NET updated their assessment of livelihood zones for Nigeria, and identified thirty five different zones [@fewsnetRevisedLivelihoodsZone2018].
+
+The food types consumed in the 2018 livelihood zones are generally quite broad and comprise the crop or animal which is often the basis for other processed food products, e.g. "Maize", or "Poultry". The food types are not derived from a specific meal or recipe, but instead highlight the normal range of main staples, discriminating between 'better off' households and 'poor' households. Twenty two food types were identified:
+
+Maize, Millet, Rice, Sorghum, Wheat, Acha, Cassava, Potato, Plantain, Sweet Potato, Yam, Cocoyam, Vegetables, Beans, Cowpea, Groundnuts, Soybean, Dairy, Fish, Meat, Poultry, and Sheep/Goat.
+
+For both types of household the main sources of the food types were given:
+
+- Own Production
+- Market Purchase
+- In-kind payment
+- Gathering
+
+A limitation of the livelihood zone food basket is the difficulty in linking the foods to consumption quantities, and to nutritional content. A further disadvantage is that the workshops took place in 2018, so it is possible that some of the consumption and production patterns have changed in the intervening period.
+
+Nevertheless, the livelihood zone food basket maps and diagrams can be used as a useful narrative link between production statistics and market flows, and the consumption data.
+
+We calculated two indicators for each combination of household type and food source:
+
+1.  the diversity of food types per zone
+2.  the composition of the food basket per zone
+
+The diversity is simply the number of different food types that are commonly accessed by the household, whereas the composition shows in a diagram which food types are in the basket.
+
+In addition to the two indicators above we calculated descriptive statistical measures looking at the similarity of the food items from the two main sources (own production and market purchase). These are based on the jaccard similarity index, and calculate the shared proportion of all foods in either sources.
+
+```{r}
+#| label: fig-lz_zones
+#| message: false
+#| warning: false
+#| fig-cap: "FEWS NET 2018 Livelihood Zones"
+
+lz_geo <- vect("D:/DatosProyecto/SpatialData/Africa/Pais/Nigeria/FEWS NET LZ/NG_LHZ_2018/NG_LHZ_2018.topojson")
+lz_geo$LZCODE <- as.factor(lz_geo$LZCODE)
+
+# col.par <- function(n) sample(seq(0.3, 1, length.out = 50), n)
+# cols <- rainbow(35, s = col.par(35), v = col.par(35))[sample(1:35, 35)]
+# 
+# ggplot(lz_geo) +
+#   geom_spatvector(aes(fill = LZCODE)) +
+#   scale_fill_manual(values = cols) +
+#   geom_spatvector_text(aes(label = LZCODE), size = 3) +
+#   labs(title = "FEWS NET 2018 Livelihood Zones")
+
+```
+
+```{r}
+#| label: food_basket
+#| message: false
+#| warning: false
+
+# lz_bo_op <- read.csv("D:/DatosProyecto/SpatialData/Africa/Pais/Nigeria/FEWS NET LZ/LZ_BO_OP.csv")
+
+# 2. Path to your file
+path <- "D:/DatosProyecto/SpatialData/Africa/Pais/Nigeria/FEWS NET LZ/LZ_Food_Basket.ods"
+
+# 3. Get the names of all sheets in the workbook
+sheet_names <- list_ods_sheets(path)
+
+# 4. Import all sheets into a list of data frames
+all_sheets <- lapply(sheet_names, function(x) read_ods(path, sheet = x))
+
+# 5. Name the list elements for easy access
+names(all_sheets) <- sheet_names
+
+# Now access a specific sheet like a data frame:
+# df <- all_sheets[["Sheet1"]]
+
+# Better-Off households
+
+lz_bo_op <- all_sheets[["LZ_BO_OP"]]
+lz_bo_op[is.na(lz_bo_op)] <- 0
+
+lz_bo_mp <- all_sheets[["LZ_BO_MP"]]
+lz_bo_mp[is.na(lz_bo_mp)] <- 0
+
+lz_bo_ik <- all_sheets[["LZ_BO_IK"]]
+lz_bo_ik[is.na(lz_bo_ik)] <- 0
+
+lz_bo_ga <- all_sheets[["LZ_BO_GA"]]
+lz_bo_ga[is.na(lz_bo_ga)] <- 0
+
+
+lz_bo_all <- all_sheets[["LZ_BO_ALL"]]
+lz_bo_all[is.na(lz_bo_all)] <- 0
+
+
+# Poor households
+
+lz_p_op <- all_sheets[["LZ_P_OP"]]
+lz_p_op[is.na(lz_p_op)] <- 0
+
+lz_p_mp <- all_sheets[["LZ_P_MP"]]
+lz_p_mp[is.na(lz_p_mp)] <- 0
+
+lz_p_ik <- all_sheets[["LZ_P_IK"]]
+lz_p_ik[is.na(lz_p_ik)] <- 0
+
+lz_p_ga <- all_sheets[["LZ_P_GA"]]
+lz_p_ga[is.na(lz_p_ga)] <- 0
+
+
+lz_p_all <- all_sheets[["LZ_P_ALL"]]
+lz_p_all[is.na(lz_p_all)] <- 0
+
+
+# All households
+
+lz_all_op <- all_sheets[["LZ_ALL_OP"]]
+lz_all_op[is.na(lz_all_op)] <- 0
+
+lz_all_mp <- all_sheets[["LZ_ALL_MP"]]
+lz_all_mp[is.na(lz_all_mp)] <- 0
+
+lz_all_ik <- all_sheets[["LZ_ALL_IK"]]
+lz_all_ik[is.na(lz_all_ik)] <- 0
+
+lz_all_ga <- all_sheets[["LZ_ALL_GA"]]
+lz_all_ga[is.na(lz_all_ga)] <- 0
+
+
+# All sources
+
+lz_all_all <- all_sheets[["LZ_ALL_ALL"]]
+lz_all_all[is.na(lz_all_all)] <- 0
+
+
+# calculate totals
+
+lz_bo_all[, -1] <- pmax(
+  as.matrix(lz_bo_op[, -1]),
+  as.matrix(lz_bo_mp[, -1]),
+  as.matrix(lz_bo_ik[, -1]),
+  as.matrix(lz_bo_ga[, -1]),
+  na.rm = TRUE
+)
+
+lz_p_all[, -1] <- pmax(
+  as.matrix(lz_p_op[, -1]),
+  as.matrix(lz_p_mp[, -1]),
+  as.matrix(lz_p_ik[, -1]),
+  as.matrix(lz_p_ga[, -1]),
+  na.rm = TRUE
+)
+
+lz_all_op[, -1] <- pmax(
+  as.matrix(lz_p_op[, -1]),
+  as.matrix(lz_bo_op[, -1]),
+  na.rm = TRUE
+)
+
+lz_all_mp[, -1] <- pmax(
+  as.matrix(lz_p_mp[, -1]),
+  as.matrix(lz_bo_mp[, -1]),
+  na.rm = TRUE
+)
+
+lz_all_ik[, -1] <- pmax(
+  as.matrix(lz_p_ik[, -1]),
+  as.matrix(lz_bo_ik[, -1]),
+  na.rm = TRUE
+)
+
+lz_all_ga[, -1] <- pmax(
+  as.matrix(lz_p_ga[, -1]),
+  as.matrix(lz_bo_ga[, -1]),
+  na.rm = TRUE
+)
+
+lz_all_all[, -1] <- pmax(
+  as.matrix(lz_p_all[, -1]),
+  as.matrix(lz_bo_all[, -1]),
+  na.rm = TRUE
+)
+
+```
+
+```{r}
+#| label: merge
+#| message: false
+#| warning: false
+
+# Extract centroids as a SpatVector
+lz_centroids <- centroids(lz_geo, inside=T)
+
+# Get centroid coordinates as a data frame
+lz_coords <- as.data.frame(geom(lz_centroids)[, c("x", "y")])
+
+# Convert the SpatVector attributes to a data frame
+df_lz_geo <- as.data.frame(lz_geo)
+
+# Combine: add centroid x and y to the attribute data frame
+df_lz_geo$centroid_x <- lz_coords$x
+df_lz_geo$centroid_y <- lz_coords$y
+
+```
+
+::: {.callout-note}
+
+### Food Basket Diagrams
+
+The diagram of the food baskets is based on a grid of squares, where each square represents a specific food type (@fig-glyph_legend). The grid squares are coloured differently for each food type (based on [@aravindGgmultiglyphMultivariateData2026]).
+
+The placing of the food types is broadly based on food or crop groups, e.g. grains, roots and tubers, legumes, animal products.
+
+```{r}
+#| label: fig-glyph_legend
+#| message: false
+#| warning: false
+#| fig-cap: Food Basket composition
+#| fig-height: 2.5
+
+# ---- 1. Define the grid ----------------------------------------------
+# row 1 has 5 boxes, rows 2-4 have 6 boxes each (23 boxes total).
+# 'col' positions row 1's 5 boxes centred under the 6-box rows below.
+grid_data <- data.frame(
+  row = c(rep(1, 5), rep(2, 5), rep(3, 6), rep(4, 6)),
+  col = c(
+    1:5,                      # row 1 (left-aligned, since it only has 5 boxes)
+    1:5,                      # row 2
+    1:6,                      # row 3
+    1:6                       # row 4
+  ),
+
+
+fill = c( "#CC6A6F", "#EB7AA9", "#E086B5", "#BC8FA7", "#999999",     
+          "#FFC81D", "#FFF830", "#E1C62F", "#BF862B", "#AD5A36",       
+          "#629363", "#7E6E85", "#9C509B", "#C4625D", "#EB751F", "#FF9709",
+          "#E41A1C", "#A24057", "#606692", "#3A85A8", "#42977E", "#4AAA54"),    
+
+
+  label = c(
+    "Maize", "Millet", "Rice", "Sorghum", "Wheat",
+    "Acha",  "Cassava", "Potato", "Plantain", "S-Potato", 
+    "Yam", "Cocoyam", "Vegetables", "Beans", "Cowpea", "G-nuts",
+    "Soybean", "Dairy", "Fish", "Meat", "Poultry", "Shoat"
+  ),
+  stringsAsFactors = FALSE
+)
+
+# ---- 2. Plot ------------------------------------------------------------
+# scale_fill_identity() means the 'fill' column values are used AS the
+# actual colours (no colour scale/legend is generated).
+
+legend_glyph <- ggplot(grid_data, aes(x = col, y = -row, fill = fill, label = label)) +
+  geom_tile(colour = "grey", linewidth = 1, width = 1 , height = 1) +
+  geom_text(colour = "black", fontface = "plain", size = 2.5) +
+  scale_fill_identity() +
+  coord_equal() +
+  theme_void()
+
+legend_glyph
+  
+  label = c(
+    "Maize", "Millet", "Rice", "Sorghum", "Wheat",
+    "Acha",  "Cassava", "Potato", "Plantain", "S-Potato", 
+    "Yam", "Cocoyam", "Vegetables", "Beans", "Cowpea", "G-nuts",
+    "Soybean", "Dairy", "Fish", "Meat", "Poultry", "Shoat"
+  )
+
+  
+glyph_palette <- get_palette_colors(length(label),  "Set1")
+
+names(glyph_palette) <- label
+
+```
+
+Smaller versions of these diagrams are overlaid on the maps, with lines from the livelihood zones to avoid overlaps.
+
+If a food type is not commonly consumed then the grid square is left blank.
+:::
+
+### 'Better off' households
+
+```{r}
+#| label: bo_data_prep
+#| message: false
+#| warning: false
+
+
+# Own production
+
+# Join food baskets to df
+df_lz_geo_bo_op  <- dplyr::left_join(df_lz_geo, lz_bo_op,  by = "LZCODE")
+df_lz_geo_bo_mp  <- dplyr::left_join(df_lz_geo, lz_bo_mp,  by = "LZCODE")
+df_lz_geo_bo_all <- dplyr::left_join(df_lz_geo, lz_bo_all, by = "LZCODE")
+
+
+# define columns for glyphs and for food stats
+bo_op_glyph_cols <- c(
+
+  "BO_OP_Soybean",
+  "BO_OP_Dairy",
+  "BO_OP_Fish",
+  "BO_OP_Meat",
+  "BO_OP_Poultry",
+  "BO_OP_Shoat",
+  
+  "BO_OP_Yam",
+  "BO_OP_Cocoyam",
+  "BO_OP_Vegetables",
+  "BO_OP_Beans",
+  "BO_OP_Cowpea",
+  "BO_OP_Gnuts",
+  
+  "BO_OP_Acha",  
+  "BO_OP_Cassava",
+  "BO_OP_Ipotato",
+  "BO_OP_Plantain",
+  "BO_OP_Spotato",  
+  
+  "BO_OP_Maize",
+  "BO_OP_Millet",
+  "BO_OP_Rice",
+  "BO_OP_Sorghum",
+  "BO_OP_Wheat"
+  )
+
+bo_mp_glyph_cols <- c(
+
+  "BO_MP_Soybean",
+  "BO_MP_Dairy",
+  "BO_MP_Fish",
+  "BO_MP_Meat",
+  "BO_MP_Poultry",
+  "BO_MP_Shoat",
+  
+  "BO_MP_Yam",
+  "BO_MP_Cocoyam",
+  "BO_MP_Vegetables",
+  "BO_MP_Beans",
+  "BO_MP_Cowpea",
+  "BO_MP_Gnuts",
+  
+  "BO_MP_Acha",  
+  "BO_MP_Cassava",
+  "BO_MP_Ipotato",
+  "BO_MP_Plantain",
+  "BO_MP_Spotato",  
+  
+  "BO_MP_Maize",
+  "BO_MP_Millet",
+  "BO_MP_Rice",
+  "BO_MP_Sorghum",
+  "BO_MP_Wheat"
+  )
+
+bo_all_glyph_cols <- c(
+
+  "BO_ALL_Soybean",
+  "BO_ALL_Dairy",
+  "BO_ALL_Fish",
+  "BO_ALL_Meat",
+  "BO_ALL_Poultry",
+  "BO_ALL_Shoat",
+  
+  "BO_ALL_Yam",
+  "BO_ALL_Cocoyam",
+  "BO_ALL_Vegetables",
+  "BO_ALL_Beans",
+  "BO_ALL_Cowpea",
+  "BO_ALL_Gnuts",
+  
+  "BO_ALL_Acha",  
+  "BO_ALL_Cassava",
+  "BO_ALL_Ipotato",
+  "BO_ALL_Plantain",
+  "BO_ALL_Spotato",  
+  
+  "BO_ALL_Maize",
+  "BO_ALL_Millet",
+  "BO_ALL_Rice",
+  "BO_ALL_Sorghum",
+  "BO_ALL_Wheat"
+  )
+
+```
+
+#### Number of zones where food basket items consumed
+
+The most commonly own produced food type for better off households was maize (own production commonly consumed in 27 of the 35 livelihood zones), followed by rice.
+
+Rice is by far the most commonly purchased food type by better off households, and is a market purchase in 26 of the livelihood zones (@tbl-bo_food_stats). Although maize is commonly purchased, it is a market purchase in fewer zones than where it is produced.
+
+When all sources are combined rice is again by far the most commonly consumed food type by better off households, followed by maize and cowpeas.
+
+Cassava is more commonly available from home production than as a market purchase, whereas cowpeas and sweet potato are more often sourced from markets.
+
+
+```{r}
+#| label: tbl-bo_food_stats
+#| tbl-cap: "Number of Livelihood Zones where food basket items consumed per source for 'Better-Off' households"
+#| message: false
+#| warning: false
+
+# summarise and remove prefixes to allow row binding
+
+df_sum_bo_op  <- df_lz_geo_bo_op  |>  summarise_at(bo_op_glyph_cols, sum, na.rm = TRUE) |> 
+  rename_with(~ sub("^BO_OP_", "", .x))
+df_sum_bo_mp  <- df_lz_geo_bo_mp  |>  summarise_at(bo_mp_glyph_cols, sum, na.rm = TRUE) |>
+  rename_with(~ sub("^BO_MP_", "", .x))
+df_sum_bo_all <- df_lz_geo_bo_all |>  summarise_at(bo_all_glyph_cols, sum, na.rm = TRUE) |>
+  rename_with(~ sub("^BO_ALL_", "", .x))
+
+df_sum_bo <- rbind(df_sum_bo_op, df_sum_bo_mp, df_sum_bo_all)
+source <- c("Own production", "Market purchase", "All sources")
+df_source <- data.frame(source)
+df_source_bo <- cbind(df_source, df_sum_bo)
+df_source_bo |> 
+kable(booktabs = TRUE) |>
+  row_spec(0, angle = 90)  |>    # Use angle = 90 for completely vertical headers
+  kable_styling(font_size = 8) # Use angle = 90 for completely vertical headers
+
+```
+
+Many food types are both produced and purchased in markets by better off households in the same livelihood zones. Food types, like dairy and vegetables, show a high overlap between production and market purchase - perhaps due to the perishability of those food types. The only food type where there is less overlap is rice, for which there are eight livelihood zones where rice is purchased and not produced - and vice versa.
+
+#### Livelihood Zone Food Baskets
+
+```{r}
+#| label: fig-bo_zone_plots_a
+#| message: false
+#| warning: false
+#| out.width: "50%"
+#| fig.align: "center"
+#| fig.cap: "Food basket items"
+
+# prepare the diversity 
+df_lz_geo_bo_op  <- df_lz_geo_bo_op |>  rowwise() |>
+  mutate(bo_diversity_op = sum(c_across(all_of(bo_op_glyph_cols))))
+
+df_lz_geo_bo_mp  <- df_lz_geo_bo_mp |>  rowwise() |>
+  mutate(bo_diversity_mp = sum(c_across(all_of(bo_mp_glyph_cols))))
+
+df_lz_geo_bo_all <- df_lz_geo_bo_all |>  rowwise() |>
+  mutate(bo_diversity_all = sum(c_across(all_of(bo_all_glyph_cols))))
+
+
+# Join CSV to SpatVector
+lz_geo_bo_op  <- merge(lz_geo, df_lz_geo_bo_op, by = "LZCODE")
+lz_geo_bo_mp  <- merge(lz_geo, df_lz_geo_bo_mp, by = "LZCODE")
+lz_geo_bo_all <- merge(lz_geo, df_lz_geo_bo_all, by = "LZCODE")
+
+```
+
+```{r}
+#| label: fig-basket_bo_op
+#| message: false
+#| warning: false
+#| fig-height: 4
+#| out-width: "100%"
+#| fig-pos: "H"
+#| fig-cap: "Food basket items. 'Better off' households: Own Production"
+
+crs(lz_geo_bo_op) <- "EPSG:4326"
+
+plot_map(
+  lz_geo_bo_op,
+  fill = bo_diversity_op,
+  palette = "YlOrBr",
+  binned = F,
+  fill_limits = c(0, 22),
+  legend_title = "Diversity",
+  outline_colour = "darkgrey",
+  axes = T,
+  scale_bar = T,
+  north_arrow = T,
+  extra = list(
+    geom_spatvector_text(data = lz_geo_bo_op, aes(label = LZCODE), size = 2.5, colour = "darkgrey"),
+    geom_point(data = df_lz_geo_bo_op, aes(x = centroid_x, y = centroid_y), colour = "darkgrey"),
+      geom_tileglyph_af(data = df_lz_geo_bo_op,
+        aes(x = centroid_x, y = centroid_y),
+        cols = bo_op_glyph_cols,
+        fill.method = "binary",
+        fill.zero = "white",
+        size = 1.5,
+        alpha =  1,
+        nrow = 4,
+        colour = "grey",
+        repel = TRUE,
+        repel.control = ggmultiglyph.repel.control(seed = 4321),
+        point.size = 10
+      )
+  )
+)
+
+```
+
+
+```{r}
+#| label: fig-basket_bo_mp
+#| message: false
+#| warning: false
+#| fig-height: 4
+#| out-width: "100%"
+#| fig-pos: "H"
+#| fig-cap: "Food basket items. 'Better off' households: Market Purchase"
+
+crs(lz_geo_bo_mp) <- "EPSG:4326"
+
+plot_map(
+  lz_geo_bo_mp,
+  fill = bo_diversity_mp,
+  palette = "YlOrBr",
+  binned = F,
+  fill_limits = c(0, 22),
+  legend_title = "Diversity",
+  outline_colour = "darkgrey",
+  axes = T,
+  scale_bar = T,
+  north_arrow = T,
+  extra = list(
+    geom_spatvector_text(data = lz_geo_bo_op, aes(label = LZCODE), size = 2.5, colour = "darkgrey"),
+        geom_point(data = df_lz_geo_bo_op, aes(x = centroid_x, y = centroid_y), colour = "darkgrey"),
+      geom_tileglyph_af(data = df_lz_geo_bo_mp,
+        aes(x = centroid_x, y = centroid_y),
+        cols = bo_mp_glyph_cols,
+        fill.method = "binary",
+        fill.zero = "white",
+        size = 1.5,
+        alpha =  1,
+        nrow = 4,
+        colour = "grey",
+        repel = TRUE,
+        repel.control = ggmultiglyph.repel.control(seed = 4321),
+        point.size = 10
+      )
+  )
+)
+
+```
+
+The zone with the highest diversity of home produced food types (@fig-basket_bo_op) was NG34 the 'North-east cattle, small ruminants, and food crops with cross-border livestock trade', this stretches along the border with Cameroon across various agro-ecological zones, so has a wide diversity of food types available. Other zones with high diversity were located principally in central Nigeria.
+
+The zone with the most diverse range of purchased food types is NG33 'South-east cassava, cereals, and oil palm with extensive off-farm work and trade'. Better off households in four zones, spread across Nigeria, only commonly purchased one food type in markets (@fig-basket_bo_mp).
+
+Better off households in general do not receive food as an in-kind payment for labour, nor is gathering a source of food.
+
+```{r}
+#| label: tbl-bo_compare_sources
+#| tbl-cap: "Similarity and Diversity of Sources of Food for 'Better-Off' households"
+#| message: false
+#| warning: false
+
+
+# Remove prefixes from food-item names
+bo_op <- lz_bo_op |> 
+  rename_with(~ sub("^BO_OP_", "", .x), -LZCODE)
+
+bo_mp <- lz_bo_mp |>
+  rename_with(~ sub("^BO_MP_", "", .x), -LZCODE)
+
+bo_compare <- bo_op %>%
+  inner_join(bo_mp, by = "LZCODE", suffix = c("_op", "_mp"))
+
+
+bo_food_items <- setdiff(names(bo_op), "LZCODE")
+
+df_bo_jaccard <- bo_compare |> 
+  rowwise() |> 
+  mutate(
+    bo_common = sum(
+      c_across(all_of(paste0(bo_food_items, "_op"))) == 1 &
+      c_across(all_of(paste0(bo_food_items, "_mp"))) == 1
+    ),
+    
+    bo_only_op = sum(
+      c_across(all_of(paste0(bo_food_items, "_op"))) == 1 &
+      c_across(all_of(paste0(bo_food_items, "_mp"))) == 0
+    ),
+    
+    bo_only_mp = sum(
+      c_across(all_of(paste0(bo_food_items, "_op"))) == 0 &
+      c_across(all_of(paste0(bo_food_items, "_mp"))) == 1
+    ),
+    
+    bo_food_source_similarity =
+bo_common / (bo_common + bo_only_op + bo_only_mp) ,
+    bo_food_source_similarity = as.numeric(prettyunits::pretty_round(bo_food_source_similarity, digits = 2)),
+    bo_food_source_dissimilarity = 1 - bo_food_source_similarity
+  ) |> 
+  ungroup()
+
+
+df_bo_jaccard_long <- df_bo_jaccard |>
+  dplyr::left_join(
+    dplyr::select(df_lz_geo_bo_op, LZCODE, LZNAMEEN, bo_diversity_op),
+    by = "LZCODE"
+  ) |>
+  dplyr::left_join(
+    dplyr::select(df_lz_geo_bo_mp, LZNAMEEN, bo_diversity_mp),
+    by = "LZNAMEEN"
+  ) |>
+  dplyr::left_join(
+    dplyr::select(df_lz_geo_bo_all, LZNAMEEN, bo_diversity_all),
+    by = "LZNAMEEN"
+  ) |>
+  dplyr::select(
+    LZCODE,
+    LZNAMEEN,
+    bo_food_source_similarity,
+    bo_diversity_op,
+    bo_diversity_mp,
+    bo_diversity_all
+  ) 
+
+df_bo_jaccard_long |>
+  kable(
+    col.names = c(
+      "LZ CODE",
+      "LZ NAME",
+      "Source Similarity",
+      "OP Diversity",
+      "MP Diversity",
+      "All Diversity"
+    ),
+    booktabs = TRUE
+  ) |>
+  row_spec(0, angle = 72)  |>    # Use angle = 90 for completely vertical headers
+  kable_styling(font_size = 8) |>
+  column_spec(1, "0.5in") |>
+  column_spec(2, "2.5in") |>
+  column_spec(3, "0.5in") |>
+  column_spec(4, "0.5in") |>
+  column_spec(5, "0.5in") |>
+  column_spec(6, "0.5in")
+
+```
+
+The similarity of the food basket items in the two sources is compared statistically for each zone (@tbl-bo_compare_sources). Zones with a high similarity score imply that better-off households obtain specific food items equally from both sources. Zones with low similarity are where certain items are produced at home while different products are purchased. A good example is the 'Cross river cocoa with oil palm, tubers, rice, and plantain' zone, where three items are solely produced at home (Plantain and Yam), and three are solely purchased (Fish and Beans) but there is only one which is commonly produced and purchased (Rice).
+
+### 'Poor' households
+
+```{r}
+#| label: p_data_prep
+#| message: false
+#| warning: false
+
+
+# Own production
+
+# Join food baskets to df
+df_lz_geo_p_op  <- dplyr::left_join(df_lz_geo, lz_p_op,  by = "LZCODE")
+df_lz_geo_p_mp  <- dplyr::left_join(df_lz_geo, lz_p_mp,  by = "LZCODE")
+df_lz_geo_p_ik  <- dplyr::left_join(df_lz_geo, lz_p_ik,  by = "LZCODE")
+df_lz_geo_p_ga  <- dplyr::left_join(df_lz_geo, lz_p_ga,  by = "LZCODE")
+df_lz_geo_p_all <- dplyr::left_join(df_lz_geo, lz_p_all, by = "LZCODE")
+
+
+# define columns for glyphs and for food stats
+p_op_glyph_cols <- c(
+
+  "P_OP_Soybean",
+  "P_OP_Dairy",
+  "P_OP_Fish",
+  "P_OP_Meat",
+  "P_OP_Poultry",
+  "P_OP_Shoat",
+  
+  "P_OP_Yam",
+  "P_OP_Cocoyam",
+  "P_OP_Vegetables",
+  "P_OP_Beans",
+  "P_OP_Cowpea",
+  "P_OP_Gnuts",
+  
+  "P_OP_Acha",  
+  "P_OP_Cassava",
+  "P_OP_Ipotato",
+  "P_OP_Plantain",
+  "P_OP_Spotato",  
+  
+  "P_OP_Maize",
+  "P_OP_Millet",
+  "P_OP_Rice",
+  "P_OP_Sorghum",
+  "P_OP_Wheat"
+  )
+
+p_mp_glyph_cols <- c(
+
+  "P_MP_Soybean",
+  "P_MP_Dairy",
+  "P_MP_Fish",
+  "P_MP_Meat",
+  "P_MP_Poultry",
+  "P_MP_Shoat",
+  
+  "P_MP_Yam",
+  "P_MP_Cocoyam",
+  "P_MP_Vegetables",
+  "P_MP_Beans",
+  "P_MP_Cowpea",
+  "P_MP_Gnuts",
+  
+  "P_MP_Acha",  
+  "P_MP_Cassava",
+  "P_MP_Ipotato",
+  "P_MP_Plantain",
+  "P_MP_Spotato",  
+  
+  "P_MP_Maize",
+  "P_MP_Millet",
+  "P_MP_Rice",
+  "P_MP_Sorghum",
+  "P_MP_Wheat"
+  )
+
+
+p_ik_glyph_cols <- c(
+
+  "P_IK_Soybean",
+  "P_IK_Dairy",
+  "P_IK_Fish",
+  "P_IK_Meat",
+  "P_IK_Poultry",
+  "P_IK_Shoat",
+  
+  "P_IK_Yam",
+  "P_IK_Cocoyam",
+  "P_IK_Vegetables",
+  "P_IK_Beans",
+  "P_IK_Cowpea",
+  "P_IK_Gnuts",
+  
+  "P_IK_Acha",  
+  "P_IK_Cassava",
+  "P_IK_Ipotato",
+  "P_IK_Plantain",
+  "P_IK_Spotato",  
+  
+  "P_IK_Maize",
+  "P_IK_Millet",
+  "P_IK_Rice",
+  "P_IK_Sorghum",
+  "P_IK_Wheat"
+  )
+
+p_ga_glyph_cols <- c(
+
+  "P_GA_Soybean",
+  "P_GA_Dairy",
+  "P_GA_Fish",
+  "P_GA_Meat",
+  "P_GA_Poultry",
+  "P_GA_Shoat",
+  
+  "P_GA_Yam",
+  "P_GA_Cocoyam",
+  "P_GA_Vegetables",
+  "P_GA_Beans",
+  "P_GA_Cowpea",
+  "P_GA_Gnuts",
+  
+  "P_GA_Acha",  
+  "P_GA_Cassava",
+  "P_GA_Ipotato",
+  "P_GA_Plantain",
+  "P_GA_Spotato",  
+  
+  "P_GA_Maize",
+  "P_GA_Millet",
+  "P_GA_Rice",
+  "P_GA_Sorghum",
+  "P_GA_Wheat"
+  )
+
+
+p_all_glyph_cols <- c(
+
+  "P_ALL_Soybean",
+  "P_ALL_Dairy",
+  "P_ALL_Fish",
+  "P_ALL_Meat",
+  "P_ALL_Poultry",
+  "P_ALL_Shoat",
+  
+  "P_ALL_Yam",
+  "P_ALL_Cocoyam",
+  "P_ALL_Vegetables",
+  "P_ALL_Beans",
+  "P_ALL_Cowpea",
+  "P_ALL_Gnuts",
+  
+  "P_ALL_Acha",  
+  "P_ALL_Cassava",
+  "P_ALL_Ipotato",
+  "P_ALL_Plantain",
+  "P_ALL_Spotato",  
+  
+  "P_ALL_Maize",
+  "P_ALL_Millet",
+  "P_ALL_Rice",
+  "P_ALL_Sorghum",
+  "P_ALL_Wheat"
+  )
+
+```
+
+#### Number of zones where food basket items consumed
+
+The most commonly food type produced for their own consumption by poor households was maize (own production commonly consumed in 28 of the 35 livelihood zones), followed by sorghum and rice which are both produced and consumed in 18 zones (@tbl-p_food_stats).
+
+Rice is the most commonly purchased food type by poor households, and is a market purchase in 26 of the livelihood zones. Maize is also commonly purchased; it is a market purchase in almost as many zones (25) as where it is produced.
+
+In-kind payment is a source of food basket items for poor households; a moderate range of items were obtained in this manner, with millet being the most common.
+
+Gathering of food basket items was restricted to vegetables, and in only one zone.
+
+When all sources are combined maize is again by far the most commonly consumed food type by better off households, followed by rice and more distantly by sorghum.
+
+
+```{r}
+#| label: tbl-p_food_stats
+#| tbl-cap: "Number of Livelihood Zones where food basket items consumed per source for 'poor' households"
+#| message: false
+#| warning: false
+
+# summarise and remove prefixes to allow row binding
+
+df_sum_p_op  <- df_lz_geo_p_op  |>  summarise_at(p_op_glyph_cols, sum, na.rm = TRUE) |> 
+  rename_with(~ sub("^P_OP_", "", .x))
+df_sum_p_mp  <- df_lz_geo_p_mp  |>  summarise_at(p_mp_glyph_cols, sum, na.rm = TRUE) |>
+  rename_with(~ sub("^P_MP_", "", .x))
+df_sum_p_ik  <- df_lz_geo_p_ik  |>  summarise_at(p_ik_glyph_cols, sum, na.rm = TRUE) |> 
+  rename_with(~ sub("^P_IK_", "", .x))
+df_sum_p_ga  <- df_lz_geo_p_ga  |>  summarise_at(p_ga_glyph_cols, sum, na.rm = TRUE) |>
+  rename_with(~ sub("^P_GA_", "", .x))
+df_sum_p_all <- df_lz_geo_p_all |>  summarise_at(p_all_glyph_cols, sum, na.rm = TRUE) |>
+  rename_with(~ sub("^P_ALL_", "", .x))
+
+df_sum_p <- rbind(df_sum_p_op, df_sum_p_mp, df_sum_p_ik, df_sum_p_ga, df_sum_p_all)
+source <- c("Own production", "Market purchase", "In-Kind Payment", "Gathering", "All sources")
+df_source <- data.frame(source)
+df_source_p <- cbind(df_source, df_sum_p)
+df_source_p |> 
+kable(booktabs = TRUE) |>
+  row_spec(0, angle = 90)  |>    # Use angle = 90 for completely vertical headers
+  kable_styling(font_size = 8) # Use angle = 90 for completely vertical headers
+
+```
+
+Animal products are far less likely to be consumed by poor households, apart from fish which is an important component of the food basket in eight zones.
+
+Many food types are both produced and purchased in markets by poor households in the same livelihood zones. Food types, like cassava and sweet potato, show a high overlap between production and market purchase - perhaps due to the perishability of those food types. The food type with the least overlap is rice, for which there are three livelihood zones where rice is purchased and not produced.
+
+#### Livelihood Zone Food Baskets
+
+
+
+```{r}
+#| label: fig-p_zone_plots_a
+#| message: false
+#| warning: false
+#| out.width: "50%"
+#| fig.align: "center"
+#| fig.cap: "Food basket items"
+
+# prepare the diversity 
+df_lz_geo_p_op <- df_lz_geo_p_op |>  rowwise() |>
+  mutate(p_diversity_op = sum(c_across(all_of(p_op_glyph_cols))))
+
+df_lz_geo_p_mp <- df_lz_geo_p_mp |>  rowwise() |>
+  mutate(p_diversity_mp = sum(c_across(all_of(p_mp_glyph_cols))))
+
+df_lz_geo_p_ik <- df_lz_geo_p_ik |>  rowwise() |>
+  mutate(p_diversity_ik = sum(c_across(all_of(p_ik_glyph_cols))))
+
+df_lz_geo_p_ga <- df_lz_geo_p_ga |>  rowwise() |>
+  mutate(p_diversity_ga = sum(c_across(all_of(p_ga_glyph_cols))))
+
+df_lz_geo_p_all <- df_lz_geo_p_all |>  rowwise() |>
+  mutate(p_diversity_all = sum(c_across(all_of(p_all_glyph_cols))))
+
+
+# Join CSV to SpatVector
+lz_geo_p_op  <- merge(lz_geo, df_lz_geo_p_op, by = "LZCODE")
+lz_geo_p_mp  <- merge(lz_geo, df_lz_geo_p_mp, by = "LZCODE")
+lz_geo_p_ik  <- merge(lz_geo, df_lz_geo_p_ik, by = "LZCODE")
+lz_geo_p_ga  <- merge(lz_geo, df_lz_geo_p_ga, by = "LZCODE")
+lz_geo_p_all <- merge(lz_geo, df_lz_geo_p_all, by = "LZCODE")
+
+```
+
+
+```{r}
+#| label: fig-basket_p_op
+#| message: false
+#| warning: false
+#| fig-height: 4
+#| out-width: "100%"
+#| fig-pos: "H"
+#| fig-cap: "Food basket items. 'Poorer' households: Own Production"
+
+crs(lz_geo_p_op) <- "EPSG:4326"
+
+plot_map(
+  lz_geo_p_op,
+  fill = p_diversity_op,
+  palette = "YlOrBr",
+  binned = F,
+  fill_limits = c(0, 22),
+  legend_title = "Diversity",
+  outline_colour = "darkgrey",
+  axes = T,
+  scale_bar = T,
+  north_arrow = T,
+  extra = list(
+    geom_spatvector_text(data = lz_geo_bo_op, aes(label = LZCODE), size = 2.5, colour = "darkgrey"),
+        geom_point(data = df_lz_geo_bo_op, aes(x = centroid_x, y = centroid_y), colour = "darkgrey"),
+      geom_tileglyph_af(data = df_lz_geo_p_op,
+        aes(x = centroid_x, y = centroid_y),
+        cols = p_op_glyph_cols,
+        fill.method = "binary",
+        fill.zero = "white",
+        size = 1.5,
+        alpha =  1,
+        nrow = 4,
+        colour = "grey",
+        repel = TRUE,
+        repel.control = ggmultiglyph.repel.control(seed = 4321),
+        point.size = 10
+      )
+  )
+)
+
+```
+
+
+```{r}
+#| label: fig-basket_p_mp
+#| message: false
+#| warning: false
+#| fig-height: 4
+#| out-width: "100%"
+#| fig-pos: "H"
+#| fig-cap: "Food basket items. 'Poorer' households: Market Purchase"
+
+crs(lz_geo_p_mp) <- "EPSG:4326"
+
+plot_map(
+  lz_geo_p_mp,
+  fill = p_diversity_mp,
+  palette = "YlOrBr",
+  binned = F,
+  fill_limits = c(0, 22),
+  legend_title = "Diversity",
+  outline_colour = "darkgrey",
+  axes = T,
+  scale_bar = T,
+  north_arrow = T,
+  extra = list(
+    geom_spatvector_text(data = lz_geo_bo_op, aes(label = LZCODE), size = 2.5, colour = "darkgrey"),
+        geom_point(data = df_lz_geo_bo_op, aes(x = centroid_x, y = centroid_y), colour = "darkgrey"),
+      geom_tileglyph_af(data = df_lz_geo_p_mp,
+        aes(x = centroid_x, y = centroid_y),
+        cols = p_mp_glyph_cols,
+        fill.method = "binary",
+        fill.zero = "white",
+        size = 1.5,
+        alpha =  1,
+        nrow = 4,
+        colour = "grey",
+        repel = TRUE,
+        repel.control = ggmultiglyph.repel.control(seed = 4321),
+        point.size = 10
+      )
+  )
+)
+
+```
+
+
+When the food baskets are mapped there are some notable difference between the zones, and also when compared to the more wealthy households.
+
+The livelihood zones in the centre of Nigeria tend to have the largest diversity of items in their food basket (@fig-basket_p_op & @fig-basket_p_mp).
+
+As with the richer households the livelihood zone with the most diverse range of home produced items (@fig-@fig-basket_p_op) was the 'North-east cattle, small ruminants, and food crops with cross-border livestock trade' zone. Both this and the 'South-east cassava, cereals, and oil palm with extensive off-farm work and trade' had the most diverse range of items purchased in the market by poorer households (@fig-basket_p_mp ). In one zone - 'North-west sorghum, maize and cotton with cross-border trade' - poorer households were considered to obtain none of their main food items in the market.
+
+In-kind payment was a significant source of food items in the 'South-west cocoa with oil palm, tubers, and cereals', where cowpeas, rice, yams and cassava were obtained in this manner. This zone was also the only zone where gathering vegetables was commonly practiced.
+
+
+```{r}
+#| label: tbl-p_compare_sources
+#| tbl-cap: "Similarity and Diversity of Sources of Food for 'Poor' households"
+#| out-width: "100%"
+#| message: false
+#| warning: false
+
+
+# Remove prefixes from food-item names
+p_op <- lz_p_op   |> 
+  rename_with(~ sub("^P_OP_", "", .x), -LZCODE)
+
+p_mp <- lz_p_mp   |>
+  rename_with(~ sub("^P_MP_", "", .x), -LZCODE)
+
+p_compare <- p_op |>
+  inner_join(p_mp, by = "LZCODE", suffix = c("_op", "_mp"))
+
+
+p_food_items <- setdiff(names(p_op), "LZCODE")
+
+df_p_jaccard <- p_compare |>
+  rowwise() |>
+  mutate(
+    p_common = sum(c_across(all_of(
+      paste0(p_food_items, "_op")
+    )) == 1 &
+      c_across(all_of(
+        paste0(p_food_items, "_mp")
+      )) == 1),
+    
+    p_only_op = sum(c_across(all_of(
+      paste0(p_food_items, "_op")
+    )) == 1 &
+      c_across(all_of(
+        paste0(p_food_items, "_mp")
+      )) == 0),
+    
+    p_only_mp = sum(c_across(all_of(
+      paste0(p_food_items, "_op")
+    )) == 0 &
+      c_across(all_of(
+        paste0(p_food_items, "_mp")
+      )) == 1),
+    
+    p_food_source_similarity =
+      p_common / (p_common + p_only_op + p_only_mp) ,
+    p_food_source_similarity = as.numeric(prettyunits::pretty_round(p_food_source_similarity, digits = 2)),
+    p_food_source_dissimilarity = 1 - p_food_source_similarity
+    
+  ) |>
+  ungroup()
+
+df_p_jaccard_long <- df_p_jaccard |>
+  dplyr::left_join(
+    dplyr::select(df_lz_geo_p_op, LZCODE, LZNAMEEN, p_diversity_op),
+    by = "LZCODE"
+  ) |>
+  dplyr::left_join(
+    dplyr::select(df_lz_geo_p_mp, LZNAMEEN, p_diversity_mp),
+    by = "LZNAMEEN"
+  ) |>
+  dplyr::left_join(
+    dplyr::select(df_lz_geo_p_all, LZNAMEEN, p_diversity_all),
+    by = "LZNAMEEN"
+  ) |>
+  dplyr::select(
+    LZCODE,
+    LZNAMEEN,
+    p_food_source_similarity,
+    p_diversity_op,
+    p_diversity_mp,
+    p_diversity_all
+  ) 
+
+df_p_jaccard_long |>
+  kable(
+    col.names = c(
+      "LZ CODE",
+      "LZ NAME",
+      "Source Similarity",
+      "OP Diversity",
+      "MP Diversity",
+      "All Diversity"
+    ),
+    booktabs = TRUE
+  ) |>
+  row_spec(0, angle = 72)  |>    # Use angle = 90 for completely vertical headers
+  kable_styling(font_size = 8) |>
+  column_spec(1, "0.5in") |>
+  column_spec(2, "2.5in") |>
+  column_spec(3, "0.5in") |>
+  column_spec(4, "0.5in") |>
+  column_spec(5, "0.5in") |>
+  column_spec(6, "0.5in")
+
+```
+
+An interesting example of a zone where own produced food basket items are dissimilar to market purchased items is the 'South-west cocoa with oil palm, tubers, and cereals' zone (@tbl-p_compare_sources). In this zone maize and cassava are produced by poor households, whereas vegetables and yams are bought at the market, not included in the statistics are in-kind payments which for this zone include cowpeas and rice.
+
+At the other extreme is a zone like 'Central sorghum, maize, groundnuts, cowpeas, and sesame', where six food items - millet, sorghum, sweet potato, maize, rice and dairy products - are both purchased and produced by poor households.
+
+
+Implications for biofortification
+
+Livelihood zones which coincide with impact areas for a particular crop, but where the crop is not available at the market or there is a difference between better off and poorer households.
+
+
+Livelihood zones which have a low diversity of options for biofortified staples.
+
+
+```{r}
+#| label: load_BPI_target_areas
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+vect_state_geo_plantain_banana_VitA_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_plantain_banana_VitA_BPI_compare.geojson"
+)
+
+
+vect_state_geo_cassava_VitA_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cassava_VitA_BPI_compare.geojson"
+)
+
+
+vect_state_geo_cowpea_Zn_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cowpea_Zn_BPI_compare.geojson"
+)
+
+
+vect_state_geo_cowpea_Fe_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cowpea_Fe_BPI_compare.geojson"
+)
+
+
+vect_state_geo_maize_VitA_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_maize_VitA_BPI_compare.geojson"
+)
+
+
+vect_state_geo_maize_Zn_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_maize_Zn_BPI_compare.geojson"
+)
+
+
+vect_state_geo_rice_Zn_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_rice_Zn_BPI_compare.geojson"
+)
+
+
+vect_state_geo_sorghum_Zn_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_sorghum_Zn_BPI_compare.geojson"
+)
+
+
+vect_state_geo_sorghum_Fe_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_sorghum_Fe_BPI_compare.geojson"
+)
+
+
+vect_state_geo_spot_VitA_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_spot_VitA_BPI_compare.geojson"
+)
+
+
+```
+
+```{r}
+
+test <- select(lz_geo_p_all, centroid_x, centroid_y, P_ALL_Sorghum, P_ALL_Cowpea, P_ALL_Spotato, P_ALL_Maize, P_ALL_Rice, P_ALL_Millet, P_ALL_Cassava, P_ALL_Plantain)
+
+test_glyph_cols <- c(
+
+  "P_ALL_Cowpea",
+  "P_ALL_Cassava",
+  "P_ALL_Plantain",
+  "P_ALL_Spotato",
+  "P_ALL_Millet",
+  "P_ALL_Maize",
+  "P_ALL_Rice",
+  "P_ALL_Sorghum"
+  )
+
+test <- select(lz_geo_p_all, centroid_x, centroid_y, P_ALL_Cassava)
+
+test_glyph_cols <- c(
+
+  
+  "P_ALL_Cassava"
+  
+  )
+
+crs(test) <- "EPSG:4326"
+
+plot_map(
+  vect_state_geo_cassava_VitA_BPI_compare,
+  fill = cassava_BPI_compare,
+  palette = BPI_target_palette, 
+  binned = F, 
+  fill_levels = BPI_target_classes, 
+  legend_title = "Diversity",
+  outline_colour = "darkgrey",
+  axes = T,
+  scale_bar = T,
+  north_arrow = T,
+  extra = list(
+  geom_point(data = test, aes(x = centroid_x, y = centroid_y, colour = factor(P_ALL_Cassava)), size = 2),
+  scale_colour_manual(
+    values = c("0" = "red", "1" = "green"),
+    labels = c("0" = "Control", "1" = "Treatment"),
+    name = "P_ALL_Cassava"
+  )
+  )
+)
+
+
+
+```
+
+
+Livelihood zones with a high diversity of staples.
+
+## Dietary diversity of target populations
+
+Target population
+Women and children
+
+NFCMS collects data on MDD for women aged between 15-49
+years, and children between 6-23 months. Data for children are not aggregated at the geopolitical zone level, so cannot be mapped
+
+### Women's Minimum Dietary Diversity (MDD-W)
+
+MDD-W is an indicator that measures the proportion of women 15-49 years of age who consumed food items (at least 15g) from at least five out of the ten defined food groups the previous day or night. The higher the MDD-W, the higher the probability of nutrient adequacy for most key micro-nutrients needed for sustenance of health.
+
+There are two indicators in the datasets for MDD-W:
+1) the percentage of women achieving the MDD
+2) the average MDD score
+
+
+```{r}
+#| label: load_diversity_data
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+vect_gpz_geo_GHS <- vect("data/raw/vect_gpz_geo_GHS.geojson")
+
+vect_gpz_geo_NFCMS <- vect("data/raw/vect_gpz_geo_NFCMS.geojson")
+
+```
+
+```{r}
+#| label: fig-WDD_grid_1
+#| fig-cap: "Women achieving minimum dietary diversity"
+#| fig-height: 3
+#| out-width: "100%"
+#| fig-pos: "H"
+
+maps <- list(
+  "NFCMS (2021)"   = vect_gpz_geo_NFCMS,
+  "GHS (2023-24)" = vect_gpz_geo_GHS
+)
+
+fills <- c("MDD_PC_W_179", "W_min_DDS" ) # same order as the list
+
+plot_map_grid(
+  maps,
+  fills = fills,
+  legend_title = "%",
+  palette = "YlGn",
+  binned = T,
+  fill_limits = c(0, 100),
+  fill_breaks = c(10, 20, 50),
+  ncol = 2,
+  plot_background = F,
+  extra = list(
+    list(
+      geom_spatvector_text(
+        data = vect_gpz_geo_NFCMS,
+        aes(label = MDD_PC_W_179),
+        size = 1.5,
+        check_overlap = FALSE
+      )
+    ),# panel 1
+    list(
+      geom_spatvector_text(
+        data = vect_gpz_geo_GHS,
+        aes(label = W_min_DDS),
+        size = 1.5,
+        check_overlap = FALSE
+      )
+    )# panel 2
+  )
+)
+
+```
+
+The NFCMS data from 2021 show that overall most women do not achieve minimum dietary diversity. The zone with the highest percentage of women achieving MDD is South West  (@fig-WDD_grid_1). This is the only zone where a majority of women achieve MDD. The zone with the lowest percentage is North West, with only 13.3% of women achieving MDD.
+
+The percentage of women achieving MDD from the 2024 GHS data show far higher percentages compared to the NFCMS data from 2021, especially in North West and North East zones. However, the South West was no longer the zone with the highest percentage, instead South East zone was the highest with 53.7%.
+
+
+```{r}
+#| label: fig-WDD_grid_2
+#| fig-cap: "Women's dietary diversity score (0-10)"
+#| fig-height: 3
+#| out-width: "100%"
+#| fig-pos: "H"
+
+maps <- list(
+  "NFCMS (2021)"   = vect_gpz_geo_NFCMS,
+  "GHS (2023-24)" = vect_gpz_geo_GHS
+)
+
+fills <- c("MDD_W_180", "DDS" ) # same order as the list
+
+plot_map_grid(
+  maps,
+  fills = fills,
+  legend_title = "%",
+  palette = "OrRd",
+  binned = T,
+  fill_limits = c(0, 10),
+  fill_breaks = c(2, 4, 6, 8 ),
+  ncol = 2,
+  plot_background = F,
+  extra = list(
+    list(
+      geom_spatvector_text(
+        data = vect_gpz_geo_NFCMS,
+        aes(label = MDD_W_180),
+        size = 1.5,
+        check_overlap = FALSE
+      )
+    ),# panel 1
+    list(
+      geom_spatvector_text(
+        data = vect_gpz_geo_GHS,
+        aes(label = DDS),
+        size = 1.5,
+        check_overlap = FALSE
+      )
+    )# panel 2
+  )
+)
+
+```
+
+The average MDD scores per zone range between 3 and 4.6 in the NFCMS dataset (@fig-WDD_grid_2). These are low scores, with the southern zones having the most diverse diets. North West zone has the least diverse diet. This indicator is consistent with the % of women achieving MDD.
+
+The pattern from the 2024 GHS data show relatively higher scores for all zones compared to 2021 NFCMS, although the range is still between 3.6 and 4.8. The zone with the lowest diversity is North Central.

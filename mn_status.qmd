@@ -1,0 +1,943 @@
+# Micro-nutrient Deficiency Status {#sec-mn_status}
+
+
+```{r}
+#| include: false
+source(here::here("R", "setup.R"))
+
+```
+
+```{r}
+#| label: states
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+vect_state_geo <- vect("D:/DatosProyecto/SpatialData/Africa/Pais/Nigeria/NGA Admin 2019-2025 OSGOF-Ehealth-UNCS/nga_admin1_topo.topojson")
+
+crs(vect_state_geo) <- "epsg:4326"
+
+vect_state_geo$adm1_pcode <- as.factor(vect_state_geo$adm1_pcode)
+
+df_state <- as.data.frame(vect_state_geo)
+
+```
+
+
+```{r}
+#| label: create_zones
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+adm1_pcode <- c("NG001", "NG002", "NG003", "NG004", "NG005", "NG006",
+"NG007", "NG008", "NG009", "NG010", "NG011", "NG012", "NG013", "NG014",
+"NG015", "NG016", "NG017", "NG018", "NG019", "NG020", "NG021", "NG022",
+"NG023", "NG024", "NG025", "NG026", "NG027", "NG028", "NG029", "NG030",
+"NG031", "NG032", "NG033", "NG034", "NG035", "NG036", "NG037")
+
+geopolitical_zone <- c("South East", "North East", "South South", 
+"South East", "North East", "South South", "North Central", "North East",
+"South South", "South South", "South East", "South South", "South West",
+"South East", "North Central", "North East", "South East", "North West",
+"North West", "North West", "North West", "North West", "North Central",
+"North Central", "South West", "North Central", "North Central", 
+"South West", "South West", "South West", "South West", "North Central", 
+"South South", "North West", "North East", "North East", "North West")
+
+df_gpz <- tibble(adm1_pcode, geopolitical_zone)
+
+vect_gpz_geo <- dplyr::left_join(vect_state_geo, df_gpz, by =
+c("adm1_pcode")) |> aggregate(by = "geopolitical_zone")
+
+```
+
+```{r}
+#| label: NDHS_state_deficiency_data
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+df_NDHS_state <- read.csv("E:/repos/Nigeria_Biofortification_Atlas/tab_data/NDHS_state_deficiencies.csv")
+# change name to match states dataset
+df_NDHS_state['State'][df_NDHS_state['State'] == "FCT-Abuja"] <- "Federal Capital Territory"
+
+df_NDHS_state$State <- as.factor(df_NDHS_state$State) 
+
+df_NDHS_stunting_state <- read.csv("E:/repos/Nigeria_Biofortification_Atlas/tab_data/Nigeria_NDHS2024_stunting_GBD_join.csv")
+
+df_NDHS_stunting_state$state <- as.factor(df_NDHS_stunting_state$state) 
+
+df_NDHS_zone <- read.csv("E:/repos/Nigeria_Biofortification_Atlas/tab_data/NDHS_zone_deficiencies.csv")
+
+df_NDHS_zone$Zone <- as.factor(df_NDHS_zone$Zone) 
+
+```
+
+```{r}
+#| label: NDHS_state_join
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+# Join the NDHS database to the state dataset
+# 
+# The NDHS dataset does not contain codes for the states - only names.
+# Therefore we need to join the two data frames using the name of the
+# state - and checking that all states have data.
+
+vect_state_geo_NDHS <- dplyr::left_join(vect_state_geo, df_NDHS_state, by = c("adm1_ref_name"  = "State"))
+
+vect_state_geo_NDHS_stunting <- dplyr::left_join(vect_state_geo, df_NDHS_stunting_state, by = c("adm1_ref_name"  = "state"))
+
+```
+
+```{r}
+#| label: NDHS_zone_join
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+## Join the NDHS database to the zone dataset
+
+# The NDHS dataset does not contain codes for the zones - only names.
+# Therefore we need to join the two data frames using the name of the
+# zone - and checking that all zones have data.
+
+vect_zone_gpz_NDHS <- dplyr::left_join(vect_gpz_geo, df_NDHS_zone, by = c("geopolitical_zone"  = "Zone"))
+
+```
+
+```{r}
+
+df_NFCMS <- read.csv("E:/repos/Nigeria_Biofortification_Atlas/tab_data/NFCMS_deficiencies.csv")
+
+df_NFCMS$geopolitical_zone <- as.factor(df_NFCMS$geopolitical_zone) 
+
+vect_gpz_geo_NFCMS <- dplyr::left_join(vect_gpz_geo, df_NFCMS, by = c("geopolitical_zone"))
+
+```
+```{r}
+
+df_IHME <- read.csv("E:/repos/Nigeria_Biofortification_Atlas/tab_data/IHME-GBD_2023.csv")
+
+df_IHME$location_name <- as.factor(df_IHME$location_name) 
+
+vect_state_geo_IHME <- dplyr::left_join(vect_state_geo, df_IHME, by = c("adm1_ref_name"  = "location_name"))
+
+```
+
+```{r}
+#| label: load_rescaled_indcies
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+vect_state_geo_NFCMS_vit_A_deficiency_CH_rescale <- vect("E:/repos/published_atlas/data/raw/vect_state_geo_NFCMS_vit_A_deficiency_CH_rescale.geojson")
+
+vect_state_geo_IHME_vit_A_DALYs_rescale <- vect("E:/repos/published_atlas/data/raw/vect_state_geo_IHME_vit_A_DALYs_rescale.geojson")
+
+vect_state_geo_NFCMS_zinc_deficiency_WRA_rescale <- vect("E:/repos/published_atlas/data/raw/vect_state_geo_NFCMS_zinc_deficiency_WRA_rescale.geojson")
+
+vect_state_geo_NFCMS_zinc_deficiency_CH_rescale <- vect("E:/repos/published_atlas/data/raw/vect_state_geo_NFCMS_zinc_deficiency_CH_rescale.geojson")
+
+vect_state_geo_NFCMS_zinc_intake_WRA_rescale <- vect("E:/repos/published_atlas/data/raw/vect_state_geo_NFCMS_zinc_intake_WRA_rescale.geojson")
+
+vect_state_geo_NDHS_stunting_rescale <- vect("E:/repos/published_atlas/data/raw/vect_state_geo_NDHS_stunting_rescale.geojson")
+
+vect_state_geo_IHME_iron_DALYs_rescale <- vect("E:/repos/published_atlas/data/raw/vect_state_geo_IHME_iron_DALYs_rescale.geojson")
+
+vect_state_geo_NDHS_anaemia_combined_CH_rescale <- vect("E:/repos/published_atlas/data/raw/vect_state_geo_NDHS_anaemia_combined_CH_rescale.geojson")
+
+vect_state_geo_VitA_I <- vect( "E:/repos/published_atlas/data/raw/vect_state_geo_VitA_I.geojson")
+
+vect_state_geo_Zn_I<- vect( "E:/repos/published_atlas/data/raw/vect_state_geo_Zn_I.geojson")
+
+vect_state_geo_Fe_I<- vect( "E:/repos/published_atlas/data/raw/vect_state_geo_Fe_I.geojson")
+
+```
+ 
+
+## Vitamin A Deficiency Index
+
+### Proportion of preschool-age children with retinol < 0.70 μmol/l (NFCMS 2021).
+
+
+```{r}
+#| label: fig-NFCMS_vit_A_deficiency_CH
+#| fig-cap: Prevalence of vitamin A deficiency in children
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+#| fig-height: 3
+#| out-width: "100%"
+#| fig-pos: "H"
+
+
+# ggplot(vect_gpz_geo_NFCMS) +
+#   geom_spatvector(aes(fill = CH_def_vit_A_pc_236)) +
+#   geom_spatvector_text(aes(label = CH_def_vit_A_pc_236), size = 2) +
+#   scale_fill_stepsn(
+#     n.breaks = 10,
+#     limits = c(0, 100),
+#     colours = hcl.colors(palette = "Grays", 10, rev = T),
+#     guide = "legend",
+#     na.value = "pink",
+#     labels = scales::comma
+#   ) +
+#   labs(title = "Prevalence of vitamin A deficiency in children", fill = " %") +
+#   theme(
+#     plot.title = element_markdown(),
+#     legend.title = element_markdown(),
+#     axis.title = element_blank()
+#   )
+
+plot_map(vect_gpz_geo_NFCMS,
+  fill = CH_def_vit_A_pc_236,
+  palette = "YlGn",
+  binned = T,
+  fill_limits = c(0, 100),
+  fill_breaks = c(10, 20, 50),
+  legend_title = "%",
+  legend_position = "right",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = T,
+  scale_bar = TRUE,
+  north_arrow = T,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS,
+      aes(label = CH_def_vit_A_pc_236),
+      size = 1.5,
+      check_overlap = FALSE
+    )
+  )
+)
+
+```
+
+Vitamin A deficiency is only available from the NFCMS data, and
+therefore there is no spatial variation below the geopolitical zone level (@fig-NFCMS_vit_A_deficiency_CH).
+The highest values for vitamin A deficiency among women are in the North West zone with 50.6%. These values are 20%
+greater than in North East - the zone with next highest value. The lowest values were in South East with 6.1% of children with a vitamin A deficiency.
+
+### Age standardised DALYs Vitamin A Deficiency (IHME, 2023)
+
+```{r}
+#| label: fig-IHME_vit_A_DALYs
+#| fig-cap: "Age standardised Vitamin A Deficiency rates"
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+#| fig-height: 3
+#| out-width: "100%"
+#| fig-pos: "H"
+
+# ggplot(tidyterra::filter(vect_state_geo_IHME, cause_name == "Vitamin A deficiency")) +
+#   geom_spatvector(aes(fill = val)) +
+#   geom_spatvector_text(aes(label = round(val)), colour = "blue", size = 2) +
+#   scale_fill_stepsn(
+#     n.breaks = 10,
+#     limits = c(0, 150),
+#     colours = hcl.colors(palette = "Grays", 10, rev = T),
+#     guide = "legend",
+#     na.value = "pink",
+#     labels = scales::comma
+#   ) +
+#   labs(title = "Age standardised Vitamin A Deficiency rates", fill = "DALYs") +
+#   theme(
+#     plot.title = element_markdown(),
+#     legend.title = element_markdown(),
+#     axis.title = element_blank()
+#   )
+
+plot_map(tidyterra::filter(vect_state_geo_IHME, cause_name == "Vitamin A deficiency"),
+  fill = val,
+  palette = "YlGn",
+  binned = T,
+  fill_limits = c(0, 150),
+  fill_breaks = c(10, 20, 50, 100),
+  legend_title = "DALYs",
+  legend_position = "right",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = T,
+  scale_bar = TRUE,
+  north_arrow = T,
+  extra = list(
+    geom_spatvector_text(
+      data = tidyterra::filter(vect_state_geo_IHME, cause_name == "Vitamin A deficiency"),
+      aes(label = round(val)),
+      size = 1.5,
+      check_overlap = FALSE
+    )
+  )
+)
+
+```
+
+The Global Burden of Disease Study 2023 (GBD 2023) include Vitamin A deficiency as a risk/outcome category and DALYs attributable to VAD, with subnational estimates for Nigeria.
+
+GBD's VAD DALYs are connected to the health consequences attributed to VAD, rather than simply being a transformation of serum-retinol prevalence. For example, GBD estimates for Nigeria included VAD-related DALYs alongside the VAD prevalence and attributable fractions for measles and diarrhoeal disease.
+
+There are large differences in the country, with the highest values in the North West of Nigeria (@fig-IHME_vit_A_DALYs). In contrast, the burden of Vitamin A deficiency is very low in the three southern zones.
+
+### Combined Vitamin A deficiency Index
+
+
+$$VAI = (0.5 * SR^r) + (0.5 * VAD^r)$$ {#eq-VitAI}
+Where: 
+
+- $VAI$ is the Micronutrient Index for Vitamin A
+- $SR^r$ is the rescaled Serum Retinol 0.7
+- $VAD^r$ is the rescaled DALYs by VAD
+
+
+
+```{r}
+#| label: fig-VitA_Index_components
+#| fig-cap: "(a) Prevalence of vitamin A deficiency in children, (b) Age standardised Vitamin A Deficiency, (c) Combined Vitamin A Deficiency Index"
+#| fig-height: 2.5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p1 <- plot_map(
+  vect_state_geo_NFCMS_vit_A_deficiency_CH_rescale,
+  fill = CH_def_vit_A_pc_236,
+  palette = "RdPu",
+  binned = TRUE,
+  fill_limits = limits_BPI,
+  fill_breaks = seq(0, 1, 0.2),
+  legend_title = "Index",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  north_arrow = FALSE
+)
+
+p2 <- plot_map(
+  vect_state_geo_IHME_vit_A_DALYs_rescale,
+  fill = val,
+  palette = "RdPu",
+  binned = TRUE,
+  fill_limits = limits_BPI,
+  fill_breaks = seq(0, 1, 0.2),
+  legend_title = "Index",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+p3 <- plot_map(
+  vect_state_geo_VitA_I,
+  fill = VitA_I,
+  palette = "OrRd",
+  binned = TRUE,
+  fill_limits = limits_BPI,
+  fill_breaks = seq(0, 1, 0.2),
+  legend_title = "Index",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
+
+```
+
+
+The combined Vitamin A micronutrient deficiency index shows high values for states in northern Nigeria (@fig-VitA_Index_components), and far lower values in southern and central Nigeria.
+
+
+## Zinc Deficiency Index
+
+### Percentage of population at risk of inadequate intake of zinc.
+
+This is now available at the subnational level from the 2021 NFCMS as *womens's prevalence of inadequacy of zinc intakes*. A further indicator is also available:  *prevalence of women of reproductive age with zinc deficiency* and *prevalence of children with zinc deficiency*
+These are only available at the geopolitical zone level in Nigeria.
+
+#### Zinc deficiency women of reproductive age (NFCMS, 2021)
+
+```{r}
+#| label: fig-NFCMS_zinc_deficiency_WRA
+#| fig-cap: "Prevalence of zinc deficiency in women of reproductive age"
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+#| fig-height: 3
+#| out-width: "100%"
+#| fig-pos: "H"
+
+# ggplot(vect_gpz_geo_NFCMS) +
+#   geom_spatvector(aes(fill = WRA_def_zinc_pc_252)) +
+#   geom_spatvector_text(aes(label = WRA_def_zinc_pc_252), size = 2) +
+#   scale_fill_stepsn(
+#     n.breaks = 10,
+#     limits = c(0, 100),
+#     colours = hcl.colors(palette = "Grays", 10, rev = T),
+#     guide = "legend",
+#     na.value = "pink",
+#     labels = scales::comma
+#   ) +
+#   labs(title = "Prevalence of zinc deficiency in women of reproductive age", fill = "%") +
+#   theme(
+#     plot.title = element_markdown(),
+#     legend.title = element_markdown(),
+#     axis.title = element_blank()
+#   )
+
+plot_map(vect_gpz_geo_NFCMS,
+  fill = WRA_def_zinc_pc_252,
+  palette = "YlGn",
+  binned = T,
+  fill_limits = c(0, 100),
+  fill_breaks = c(10, 20, 50),
+  legend_title = "%",
+  legend_position = "right",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = T,
+  scale_bar = TRUE,
+  north_arrow = T,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS,
+      aes(label = WRA_def_zinc_pc_252),
+      size = 1.5,
+      check_overlap = FALSE
+    )
+  )
+)
+
+```
+
+There are large differences in the percentage of women of reproductive
+age with zinc deficiency among geopolitical zones in Nigeria. The zone
+with the lowest values is South East, with 15.5%, whereas in North West
+over 60% of women are deficient in zinc (@fig-NFCMS_zinc_deficiency_WRA).
+
+#### Zinc deficiency in children (NFCMS, 2021)
+
+```{r}
+#| label: fig-NFCMS_zinc_deficiency_CH
+#| fig-cap: Prevalence of zinc deficiency in children
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+#| fig-height: 3
+#| out-width: "100%"
+#| fig-pos: "H"
+
+# ggplot(vect_gpz_geo_NFCMS) +
+#   geom_spatvector(aes(fill = CH_def_zinc_pc_238)) +
+#   geom_spatvector_text(aes(label = CH_def_zinc_pc_238), size = 2) +
+#   scale_fill_stepsn(
+#     n.breaks = 10,
+#     limits = c(0, 100),
+#     colours = hcl.colors(palette = "Grays", 10, rev = T),
+#     guide = "legend",
+#     na.value = "pink",
+#     labels = scales::comma
+#   ) +
+#   labs(title = "Prevalence of zinc deficiency in children", fill = "%") +
+#   theme(
+#     plot.title = element_markdown(),
+#     legend.title = element_markdown(),
+#     axis.title = element_blank()
+#   )
+
+
+plot_map(vect_gpz_geo_NFCMS,
+  fill = CH_def_zinc_pc_238,
+  palette = "YlGn",
+  binned = T,
+  fill_limits = c(0, 100),
+  fill_breaks = c(10, 20, 50),
+  legend_title = "%",
+  legend_position = "right",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = T,
+  scale_bar = TRUE,
+  north_arrow = T,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS,
+      aes(label = CH_def_zinc_pc_238),
+      size = 1.5,
+      check_overlap = FALSE
+    )
+  )
+)
+
+```
+
+The patterns of zinc deficiency for children are almost exactly the same
+for children (@fig-NFCMS_zinc_deficiency_CH). The zone with the lowest values is again South East, with
+11.8%, whereas in North West over 55% of young children are zinc
+deficient.
+
+### Prevalence of stunting among children age 6-59 months 
+
+Stunting is an indicator of zinc deficiency in children.
+Data at subnational level in Nigeria are available from a number of sources:
+
+|Source|	Year|	Geography| Type |
+|------|------|----------|------|
+|NDHS	|2024|	36 states + FCT|		Survey|
+|NFCMS|	2021|	Zones|	Survey|
+|NDHS/DHS|	2018|	36 states + FCT|	Survey|
+|DHS |	2018|	States + LGAs| spatial modelling|
+
+The most recent data on stunting are from the 2023-2024 NDHS, and the spatial level is the state, which is preferable to the geopolitical zones in the 2021 NFCMS.
+
+```{r}
+#| label: fig-NDHS_stunting_CH
+#| fig-cap: "Prevalence of stunting in children"
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+#| fig-height: 3
+#| out-width: "100%"
+#| fig-pos: "H"
+
+# ggplot(vect_state_geo_NDHS_stunting) +
+#   geom_spatvector(aes(fill = stunting_ndhs2024_pct)) +
+#   geom_spatvector_text(aes(label = stunting_ndhs2024_pct), size = 2) +
+#   scale_fill_stepsn(
+#     n.breaks = 10,
+#     limits = c(0, 100),
+#     colours = hcl.colors(palette = "Grays", 10, rev = T),
+#     guide = "legend",
+#     na.value = "pink",
+#     labels = scales::comma
+#   ) +
+#   labs(title = "Prevalence of stunting in children", fill = "%") +
+#   theme(
+#     plot.title = element_markdown(),
+#     legend.title = element_markdown(),
+#     axis.title = element_blank()
+#   )
+
+plot_map(vect_state_geo_NDHS_stunting,
+  fill = stunting_ndhs2024_pct,
+  palette = "YlGn",
+  binned = T,
+  fill_limits = c(0, 100),
+  fill_breaks = c(10, 20, 50),
+  legend_title = "%",
+  legend_position = "right",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = T,
+  scale_bar = TRUE,
+  north_arrow = T,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_state_geo_NDHS_stunting,
+      aes(label = stunting_ndhs2024_pct),
+      size = 1.5,
+      check_overlap = FALSE
+    )
+  )
+)
+
+```
+
+The spatial patterns of stunting are somewhat similar to those of zinc deficiency in children, with higher incidences in the states of the North West, and also high levels in the states of North East (@fig-NDHS_stunting_CH). For **zinc deficiency** the rates in North Central were more or less equivalent to those in South South or South West. However, for **stunting** this pattern is not repeated apart from the Federal Capital Territory. The states in South East zone have the lowest rates of stunting - consistent with the zinc deficiency in children from 2021.
+
+### Combined Zinc deficiency Index
+
+
+
+$$ZnI = (0.5 * ((0.5 * ZnD_{WRA}^r) + (0.5 * ZnD_{CH}^r))) + (0.5 * St^r)$$ {#eq-ZnI}
+Where: 
+
+- $ZnI$ is the Micronutrient Index for Zinc
+- $ZnD_{WRA}^r$ is the rescaled Zinc deficiency in women of reproductive age
+- $ZnD_{CH}^r$ is the rescaled Zinc deficiency in children between 6-59 months
+- $St^r$ is the rescaled prevalence of stunting among children between 6-59 months
+
+
+```{r}
+#| label: fig-Zn_Index_components
+#| fig-cap: "(a) Prevalence of zinc deficiency in women (b) Prevalence of zinc deficiency in children, (c) Prevalence of stunting in children, (d) Combined Zinc Deficiency Index"
+#| fig-height: 5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p1 <- plot_map(
+  vect_state_geo_NFCMS_zinc_deficiency_WRA_rescale,
+  fill = WRA_def_zinc_pc_252,
+  palette = "RdPu",
+  binned = TRUE,
+  fill_limits = limits_BPI,
+  fill_breaks = seq(0, 1, 0.2),
+  legend_title = "Index",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  north_arrow = FALSE
+)
+
+p2 <- plot_map(
+  vect_state_geo_NFCMS_zinc_deficiency_CH_rescale,
+  fill = CH_def_zinc_pc_238,
+  palette = "RdPu",
+  binned = TRUE,
+  fill_limits = limits_BPI,
+  fill_breaks = seq(0, 1, 0.2),
+  legend_title = "Index",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+p3 <- plot_map(
+  vect_state_geo_NDHS_stunting_rescale,
+  fill = stunting_ndhs2024_pct,
+  palette = "RdPu",
+  binned = TRUE,
+  fill_limits = limits_BPI,
+  fill_breaks = seq(0, 1, 0.2),
+  legend_title = "Index",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+p4 <- plot_map(
+  vect_state_geo_Zn_I,
+  fill = Zn_I,
+  palette = "OrRd",
+  binned = TRUE,
+  fill_limits = limits_BPI,
+  fill_breaks = seq(0, 1, 0.2),
+  legend_title = "Index",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+plot_map_panels(list(p1, p2, p3, p4), ncol = 2, tag_size = 7)
+
+```
+
+The combined zinc deficiency index (@fig-Zn_Index_components (d)) is similar to the Vitamin A index, although southern and central states have higher values.
+
+
+## Iron Deficiency Index
+
+### Age-standardised DALYs lost per 100,000 inhabitants to Iron Deficiency Anaemia
+
+The IMHE GBD database includes Age standardised DALYs Dietary iron Deficiency. This is a slightly different indicator to that used in the global BPI, and focuses on the dietary component of anaemia, but is available at the state level.
+
+Dietary iron deficiency is a measure that seeks to isolate inadequate nutritional intake from other clinical causes of iron deficiency (like blood loss or parasites).
+
+Because IHME calculates dietary iron deficiency mathematically as a residual framework of anaemia, its final estimations often yield higher prevalence numbers than traditional localised nutrition surveys. Nutrition surveys typically measure objective biomarkers directly (like serum ferritin or soluble transferrin receptor levels), whereas the GBD model absorbs undefined structural anaemias directly into the dietary iron category [@youngChallengeDefiningGlobal2023; @safiriBurdenTrendsDietary2024].
+
+```{r}
+#| label: load_IHME
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+df_IHME <- read.csv("E:/repos/Nigeria_Biofortification_Atlas/tab_data/IHME-GBD_2023.csv")
+
+df_IHME$location_name <- as.factor(df_IHME$location_name) 
+
+vect_state_geo_IHME <- dplyr::left_join(vect_state_geo, df_IHME, by = c("adm1_ref_name"  = "location_name"))
+
+```
+
+
+```{r}
+#| label: fig-IHME_iron_DALYs
+#| fig-cap: "Age standardised Dietary Iron Deficiency"
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+#| fig-height: 3
+#| out-width: "100%"
+#| fig-pos: "H"
+
+# ggplot(tidyterra::filter(vect_state_geo_IHME, cause_name == "Dietary iron deficiency")) +
+#   geom_spatvector(aes(fill = val)) +
+#   geom_spatvector_text(aes(label = round(val)), size = 2) +
+#   scale_fill_stepsn(
+#     n.breaks = 10,
+#     limits = c(0, 1500),
+#     colours = hcl.colors(palette = "Grays", 10, rev = T),
+#     guide = "legend",
+#     na.value = "pink",
+#     labels = scales::comma
+#   ) +
+#   labs(title = "Age standardised Dietary Iron Deficiency", fill = "DALYs") +
+#   theme(
+#     plot.title = element_markdown(),
+#     legend.title = element_markdown(),
+#     axis.title = element_blank()
+#   )
+
+
+plot_map(tidyterra::filter(vect_state_geo_IHME, cause_name == "Dietary iron deficiency"),
+  fill = val,
+  palette = "YlGn",
+  binned = T,
+  fill_limits = c(0, 1500),
+  fill_breaks = c(250, 500, 750, 1000, 1250),
+  legend_title = "DALYs",
+  legend_position = "right",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = T,
+  scale_bar = TRUE,
+  north_arrow = T,
+  extra = list(
+    geom_spatvector_text(
+      data = tidyterra::filter(vect_state_geo_IHME, cause_name == "Dietary iron deficiency"),
+      aes(label = round(val)),
+      size = 1.5,
+      check_overlap = FALSE
+    )
+  )
+)
+
+```
+
+There is a large variation in age-standardized DALYs lost per 100,000 inhabitants to iron deficiency anaemia. The state with the highest number of years lost is Zamfara in North West zone, with a DALY of 1269 (@fig-IHME_iron_DALYs). In contrast, there is a band of states in the centre of Nigeria with lower values, Adamawa, for instance, only registered 443 years lost.
+
+### Proportion of preschool-age children with Hb \< 110 g/l 
+
+The Nigeria Demographic and Health Survey of 2023-24 gives data for four levels of anaemia: (1) Any; (2) Mild; (3) Moderate, and; (4) Severe anaemia.
+
+```{r}
+#| label: fig-anaemia_DHS
+#| fig-cap: "Proportion of preschool-age children with Hb < 110 g/l (NDHS, 2023-24) "
+#| fig-height: 5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+maps <- list(
+  "Any anaemia (zone)"   = vect_zone_gpz_NDHS,
+  "Any anaemia" = vect_state_geo_NDHS,
+  "Mild anaemia (zone)"   = vect_zone_gpz_NDHS,
+  "Mild anaemia" = vect_state_geo_NDHS,
+  "Moderate anaemia (zone)"   = vect_zone_gpz_NDHS,
+  "Moderate anaemia" = vect_state_geo_NDHS,
+  "Severe anaemia (zone)"   = vect_zone_gpz_NDHS,
+  "Severe anaemia" = vect_state_geo_NDHS 
+  # ... up to 10
+)
+
+fills <- c("CH_anaemia_any",
+           "CH_anaemia_any"           ,
+           "CH_anaemia_mild",
+           "CH_anaemia_mild",
+           "CH_anaemia_mod",
+           "CH_anaemia_mod",
+           "CH_anaemia_sev",
+           "CH_anaemia_sev"
+           )   # same order as the list
+
+plot_map_grid(
+  maps,
+  fills = fills,
+  legend_title = "%",
+  palette = "YlGn",
+  binned = T,
+  fill_limits = c(0, 100),
+  fill_breaks = c(10, 20, 30, 40, 50, 60, 75),
+  ncol = 4,
+  plot_background = F
+)
+
+```
+
+**Any anaemia** is when haemoglobin level \<12.0 g/dl
+
+Levels of child anaemia are high throughout Nigeria with five out of six zones showing rates above 50% (@fig-anaemia_DHS). The zone with the highest percentage is South East with 63.7%, while the lowest is in South West with 45.5%. 
+The individual states show a more mixed pattern. The state with the highest value is Ebonyi with 84.8% of children anaemic, the next highest value is 74.5% in Akwa Ibom state in South South zone. The state with the lowest value is Delta state with 33.4%.
+
+**Mild anaemia** when haemoglobin level 11.0–11.9 g/dl
+
+The zone with the highest percentage of women with mild anaemia was South South, with over 30% of children However all zones had values between 26% and 32%. The zone with the lowest levels was South West (@fig-anaemia_DHS).
+For mild anaemia in children the differences among states are not great, with the highest at 38.4% in Abia (South East) and the lowest at 19.8% in Ondo (South West).
+
+**Moderate anaemia** when haemoglobin level 8.0–10.9 g/dl
+
+The zone with the highest percentage of children with moderate anaemia was again South East, with over 32% of children The other zones varied between 19% and 31% - a bigger range than for mild anaemia. The zone with the lowest levels was South West.
+There are some very big differences in the levels of moderate anaemia among the states - with a low of 9% in the Federal Capital Territory and Delta states, while Ebonyi, Akwa Ibom and Zamfara had levels above 40%. These are patterns which were masked in the zone map.
+
+**Severe anaemia** when haemoglobin level \<8.0 g/dl
+
+There was a different spatial pattern for severe anaemia. The zone with the highest percentage of children with severe anaemia was North East, 2.5% of children anaemic. The other zones varied between 0.1% and 1.8%. The zone with the lowest levels was South West. This showed a similar pattern to the values for women of reproductive age.
+
+Levels of severe anaemia show less obvious differences within
+geopolitical zones, except in North East where Adamawa has the highest value for any state with 4.6% but neighbouring Borno has a value of 0.8%. North West zone also has large differences among states, while states in South West zone have consistently low values for severe anaemia.
+
+```{r}
+#| label: fig-anaemia_combined_CH
+#| fig-cap: "Prevalence of anaemia (combined) in children between 6 and 59 months"
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+#| fig-height: 3
+#| out-width: "100%"
+#| fig-pos: "H"
+
+
+vect_state_geo_NDHS$CH_anaemia_comb <- (vect_state_geo_NDHS$CH_anaemia_mod + vect_state_geo_NDHS$CH_anaemia_sev)
+
+plot_map(vect_state_geo_NDHS,
+  fill = CH_anaemia_comb,
+  legend_title = "%",
+  palette = "YlGn",
+  binned = T,
+  fill_limits = c(0, 100),
+  fill_breaks = c(10, 20, 30, 40, 50, 60, 75),
+  # legend_position = "right",
+  # legend_width = 0.5, 
+  # legend_text_size = 5,
+  # legend_title_size = 7,
+  axes = T,
+  scale_bar = T,
+  north_arrow = T,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_state_geo_NDHS,
+      aes(label = CH_anaemia_comb),
+      size = 1.5,
+      check_overlap = FALSE
+    )
+  )
+)
+
+```
+
+**Combined Moderate and Severe anaemia** when haemoglobin level \<11.0 g/dl
+
+The global Biofortification Priority Index (BPI) [@asare-marfoPrioritizingCountriesBiofortifcation2013] uses an indicator of the proportion of preschool-age children with Hb < 110 g/l.
+This value is equivalent to the definitions of moderate and severe anaemia in children.
+
+As a result, the two percentages are added together. Due to the low levels of severe anaemia in children the map of combined anaemia is similar to that of moderate anaemia, with high values in Ebonyi, Akwa Ibom and Zamfara (@fig-anaemia_combined_CH).
+
+
+### Combined Iron deficiency Index
+
+
+$$FeI = (0.5 * HbD^r) + (0.5 * IDA^r)$$ {#eq-FeI}
+Where: 
+
+- $FeI$ is the Micronutrient Index for Iron
+- $HbD^r$ is the rescaled Hb below 110
+- $IDA^r$ is the rescaled DALYs by IDA
+
+
+```{r}
+#| label: fig-Fe_Index_components
+#| fig-cap: "(a) Age standardised Dietary Iron Deficiency (b) Prevalence of anaemia (combined) in children, (c) Combined Iron Deficiency Index"
+#| fig-height: 2.5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p1 <- plot_map(
+  vect_state_geo_IHME_iron_DALYs_rescale,
+  fill = val,
+  palette = "RdPu",
+  binned = TRUE,
+  fill_limits = limits_BPI,
+  fill_breaks = seq(0, 1, 0.2),
+  legend_title = "Index",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  north_arrow = FALSE
+)
+
+p2 <- plot_map(
+  vect_state_geo_NDHS_anaemia_combined_CH_rescale,
+  fill = CH_anaemia_comb,
+  palette = "RdPu",
+  binned = TRUE,
+  fill_limits = limits_BPI,
+  fill_breaks = seq(0, 1, 0.2),
+  legend_title = "Index",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+p3 <- plot_map(
+  vect_state_geo_Fe_I,
+  fill = Fe_I,
+  palette = "OrRd",
+  binned = TRUE,
+  fill_limits = limits_BPI,
+  fill_breaks = seq(0, 1, 0.2),
+  legend_title = "Index",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
+
+```
+
+The Iron deficiency index shows some similarities with Vitamin An and Zinc, but differs for some southern states like Ebonyi and Akwa Ibom (@fig-Fe_Index_components (c)).

@@ -1,0 +1,56 @@
+# Seed Systems for Biofortified Crops in Nigeria {#sec-suppliers}
+
+
+```{r}
+#| include: false
+source(here::here("R", "setup.R"))
+
+```
+
+Increasing the production of biofortified staple crops requires a well functioning system for the multiplication and distribution of seeds and planting materials.
+
+## Major Certified Seed Producing States & Hubs
+
+There is little information about the quantity of biofortified seed produced at the state level. Takeshima et al. show that the availability of certified seeds, measured by the volume of certified seeds produced by seed companies headquartered in respondents’ states, is positively associated with certified seed use. The seed producer headquarters can be mapped and provide an insight into the availability of seeds, and some potential spatial gaps @fig-seed_suppliers. 
+
+States with few company headquarters, such as Sokoto, Delta, Bayelsa or Akwa Ibom may therefore have a less efficient system of multiplying and distributing seeds or other planting materials of biofortified crop varieties.
+
+
+```{r}
+#| label: load_seed_suppliers
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+vect_seed_supplier <- vect(
+  "E:/repos/published_atlas/data/raw/nasc_seed_producers_geocoded_reviewed.geojson")
+
+vect_state_geo_seed_sum <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_seed_sum.geojson")
+
+```
+
+```{r}
+#| label: fig-seed_suppliers
+#| fig-cap: "Number of seed company HQs per state"
+
+plot_map(vect_state_geo_seed_sum, fill = seed_sum, legend_title = "#", palette = "YlGnBu", points = vect_seed_supplier)
+
+```
+
+Certified seed production clusters around states with major seed processing infrastructure, irrigation schemes, and research institutions:
+
+| State	| Zone	| Key Role & Major Licensed Producers	| Primary Certified Seed Crops|
+|-------|-------|-------------------------------------|-----------------------------|
+|Kaduna	|North West	|Largest national hub for seed companies and research; home to IAR/ABU Zaria, Premier Seeds, Da-All Green Seeds, and Allied Ranch.|	Maize, sorghum, groundnut, cowpea, soybean|
+|Kano	|North West	|Major commercial processing and distribution hub; hosts Value Seed, Terratiga Seed, Chimande, Rahama Integrated Farms, and Green Spore.|	Maize, rice, sorghum, sesame|
+|Katsina|	North West	|Key northern seed multiplication center (especially around Funtua), anchored by West African Cotton Co. and A.A. Albasu.|	Maize, cotton, sorghum, legumes|
+|Kebbi	|North West	|Driven by major irrigation schemes (e.g., Warra Irrigation Scheme); hosts Green Agriculture West Africa Ltd (GAWAL) and Goro Farms.	|Rice, wheat, maize|
+|Nasarawa	|North Central	|Major rice seed multiplication center, anchored by Olam Nigeria’s Rukubi Rice Farm and community-based rice seed projects.	|Rice, maize, sesame|
+|Niger	|North Central	|Home to the National Cereals Research Institute (NCRI) in Badeggi (primary source of breeder/foundation seed) and Arewa Cotton & Allied Products.|	Rice, soybean, sugarcane|
+|Oyo	|South West	|Primary southern research and foundation seed hub, hosting the International Institute of Tropical Agriculture (IITA) and IAR&T in Ibadan.	|Maize, cowpea, cassava, soybean|
+|Bauchi & Gombe	|North East	|Regional hubs for North East grain and legume seed multiplication, including Gouria Agricultural Ventures, Inter-Harvest, and Greenpal Global.|	Maize, sorghum, millet, cowpea|
+|Borno|	North East|	Active community-based and outgrower seed multiplication supported by BOSADP and Jirkur Seed Producers Association (Biu).|	Cowpea, millet, sorghum, groundnut, rice|
+
+

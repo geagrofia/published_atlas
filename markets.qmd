@@ -1,0 +1,397 @@
+# Markets and Processing {#sec-markets}
+
+```{r}
+#| include: false
+source(here::here("R", "setup.R"))
+
+```
+
+An analysis of markets and flows of food products helps to determine both the demand for crop products as well an indication the current sources of crops for specific markets or regions.
+
+The market flows can be used in conjunction with the sub national biofortification indices [e.g. @herringtonSubnationalPrioritizationBiofortification2018] to show if intervention and impact zones are being connected by existing market flows.
+
+The flow maps are a useful graphical tool to help support the marketing networks for biofortified crops, and to identify any gaps in the marketing system that might be undermining the market for biofortified products. The market flow maps can identify which physical markets could be a surveyed for information on demand for biofortified crops, and/or for interventions which seek to promote biofortified crops.
+
+In 2008 FEWS NET obtained information on major markets for five crops to map the flows of harvested products within Nigeria, noting states which had a surplus of production (often the source) and those that had a deficit of production.
+
+Maps were produced for four crops:
+
+1.  Cassava [@fewsnetProductionTradeFlow2008]
+2.  Cowpea [@fewsnetProductionTradeFlow2008a]
+3.  Maize [@fewsnetProductionTradeFlow2008b]
+4.  Sorghum [@fewsnetProductionTradeFlow2008d]
+
+## Markets in Nigeria
+
+The markets across the five crops were consistent, but the type or function of the market sometimes changed, according to the crop.
+
+```{r}
+#| label: load_market_points
+#| message: false
+#| warning: false
+
+vect_state_geo <- vect("data/raw/nga_admin1_topo.topojson")
+
+crs(vect_state_geo) <- "epsg:4326"
+
+vect_state_geo$adm1_pcode <- as.factor(vect_state_geo$adm1_pcode)
+
+vect_markets_geo <- vect("data/raw/vect_markets_geo.geojson")
+vect_markets_labels_geo <- vect("data/raw/vect_markets_labels_geo.geojson")
+
+```
+
+```{r}
+#| label: load_market_flows
+#| message: false
+#| warning: false
+
+vect_smooth_flows_cassava <- vect("data/raw/vect_smooth_flows_cassava.geojson")
+vect_smooth_flows_cowpea <- vect("data/raw/vect_smooth_flows_cowpea.geojson")
+vect_smooth_flows_maize <- vect("data/raw/vect_smooth_flows_maize.geojson")
+vect_smooth_flows_millet <- vect("data/raw/vect_smooth_flows_millet.geojson")
+vect_smooth_flows_sorghum <- vect("data/raw/vect_smooth_flows_sorghum.geojson")
+
+```
+
+```{r}
+#| label: load_target_area
+#| message: false
+#| warning: false
+
+vect_state_geo_cassava_VitA_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cassava_VitA_BPI_compare.geojson"
+)
+
+vect_state_geo_cowpea_Zn_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cowpea_Zn_BPI_compare.geojson"
+)
+
+vect_state_geo_cowpea_Fe_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cowpea_Fe_BPI_compare.geojson"
+)
+
+vect_state_geo_maize_VitA_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_maize_VitA_BPI_compare.geojson"
+)
+
+vect_state_geo_maize_Zn_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_maize_Zn_BPI_compare.geojson"
+)
+
+vect_state_geo_sorghum_Zn_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_sorghum_Zn_BPI_compare.geojson"
+)
+
+vect_state_geo_sorghum_Fe_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_sorghum_Fe_BPI_compare.geojson"
+)
+
+```
+
+```{r}
+#| label: fig-markets
+#| message: false
+#| warning: false
+#| fig-cap: "FEWS NET 2008 Markets"
+
+plot_map(vect_state_geo,
+         points      = vect_markets_geo,
+         point_colour = "black",
+         point_size  = 1.5,
+         point_halo  = T,      # your original had no white ring behind the points
+         #title       = "FEWS NET 2008 Market Locations",
+  extra = list(
+  geom_spatvector_text(data = vect_markets_labels_geo,
+    aes(
+      label = Name_2,
+      hjust = case_when(
+        Name_2 == "Danja"    ~ 0.5,
+        Name_2 == "Dawanau"  ~ 1,
+        Name_2 == "Dan Dume" ~ 1,
+        Name_2 == "Funtua"   ~ 1,
+        TRUE                 ~ 0
+      )
+    ),
+    size = 2.5, check_overlap = FALSE
+  )
+)
+)
+
+```
+
+Three types of markets were identified:
+
+- Assembly market - where smaller quantities of a commodity are accumulated or aggregated usually from different farmers and small scale traders. Assembly markets facilitate marketing and the movement of commodities as well as reduce the costs of marketing. They can also enable sellers of smaller surpluses from more remote locations to reach distant buyers [@fewsnetMarketsTradeGlossary2009].
+
+- Retail market - where commodities are largely sold to end users, especially consumers. Per transaction volumes tend to be smaller, for example per kg or small bowl [@fewsnetMarketsTradeGlossary2009].
+
+- Wholesale - where generally traders sell to traders. Per transaction volumes tend to be larger, e.g., multiple 50 kg bags and even metric tons [@fewsnetMarketsTradeGlossary2009]
+
+- Unknown - Some of the maps do not give information on the market function or type
+
+There are also some locations that combine functions:
+
+- Retail and Wholesale
+
+- Assembly and Wholesale
+
+- Assembly, Retail and Wholesale
+
+
+```{=latex}
+\clearpage
+```
+
+
+## Market flows in Nigeria
+
+The flows indicate movement of crop products from areas of production that tend to have a surplus, to those areas where there is a no production but demand, or areas where there is insufficient production to meet the demand.
+
+The original FEWS NET maps show major flows and minor flows, but do not indicate the actual volumes of the flows.
+
+
+
+
+### Cassava Market Flows
+
+```{r}
+#| label: fig-market_cassava_VitA
+#| message: false
+#| warning: false
+#| fig-cap: "2022-24 Cassava Vitamin A Target areas, and 2008 FEWS NET Cassava Markets and Flows"
+
+Cassava = c("A", "A_R_W", "A_W", "R", "R_W", "W", "?")
+m_shape  = c(2, 11, 15, 1, 7, 0, 63)
+m_label  = c("Assembly", "Assembly, Retail\nand Wholesale", "Assembly and Wholesale", "Retail", "Retail and Wholesale", "Wholesale", "Unknown")
+
+
+df_markets_shapes <- data.frame(Cassava = Cassava, m_shape = m_shape, m_label = m_label)
+
+vect_markets_shapes <- tidyterra::left_join(vect_markets_geo, df_markets_shapes, by = c("Cassava") )
+
+vect_smooth_flows_cassava$flow <- factor(vect_smooth_flows_cassava$flow, labels = c("Minor Flow", "Major Flow"))
+
+linewidth_map <- c(
+  "Minor Flow" = 0.5,     
+  "Major Flow" = 1.5 )
+
+plot_map(vect_state_geo_cassava_VitA_BPI_compare,
+         fill = cassava_BPI_compare, 
+         legend_title = "Cassava-Vitamin A Target Areas", 
+         palette = BPI_target_palette, 
+         binned = F,
+         fill_levels = BPI_target_classes,
+         #keep_empty_classes = T,
+  extra = list(
+    geom_spatvector(
+      data = vect_smooth_flows_cassava, aes(linewidth = flow),
+      colour = "red",
+      key_glyph = "path",
+      arrow = arrow(angle = 15, length = unit(0.25, "cm"), type = "open")
+    ),
+    scale_linewidth_manual(name = "Market Flow", values = linewidth_map),
+    geom_spatvector(data = vect_markets_shapes, aes(shape = Cassava)),
+    scale_shape_manual(
+      values = setNames(df_markets_shapes$m_shape, df_markets_shapes$Cassava),
+      breaks = df_markets_shapes$Cassava,
+      labels = df_markets_shapes$m_label,
+      name   = "Cassava Market Types"
+    )
+  )
+) +
+  guides(linewidth = guide_legend(override.aes = list(shape = NA, fill = NA)))
+
+```
+
+The market flows are displayed with the Target Areas which were a product of the prioritisation in the [BPI chapter](#sec-bpi).
+
+@fig-market_cassava_VitA can be used to identify historical market linkages between intervention and impact areas, that can be strengthened or investigated for any modifications required for biofortified crops and processed products. The map also shows the main markets for cassava, notably the wholesale markets in the south. 
+Target Areas for cassava include Taraba state in eastern Nigeria which was not noted by FEWS NET in 2008 for the presence of an important market for cassava. The market linkages within the state may therefore warrant investigation and strengthening. Nasarawa state in North Central zone was classed as an area with a potential surplus production. There is an important market in Lafia, but in 2008 there were no direct flows from this market to other states.
+
+Fresh cassava tubers perish quickly and are expensive to transport. Therefore processing into food products like flour, Gari, or chips is essential for sales in impact areas such as Niger state. This is already very common in Nigeria but the micronutrient content of processed products will need to be monitored to ensure that these products will have an effect on Vitamin A deficiency levels in the target population.
+
+
+```{=latex}
+\clearpage
+```
+
+### Maize Market Flows
+
+```{r}
+#| label: fig-market_maize_VitA
+#| message: false
+#| warning: false
+#| fig-cap: "2022-24 Maize Vitamin A Target areas, and 2008 FEWS NET Maize Markets and Flows"
+
+Maize = c("A", "A_R_W", "A_W", "R", "R_W", "W", "?")
+m_shape  = c(2, 11, 15, 1, 7, 0, 63)
+m_label  = c("Assembly", "Assembly, Retail\nand Wholesale", "Assembly and Wholesale", "Retail", "Retail and Wholesale", "Wholesale", "Unknown")
+
+
+df_markets_shapes <- data.frame(Maize = Maize, m_shape = m_shape, m_label = m_label)
+
+vect_markets_shapes <- tidyterra::left_join(vect_markets_geo, df_markets_shapes, by = c("Maize") )
+
+vect_smooth_flows_maize$flow <- factor(vect_smooth_flows_maize$flow, labels = c("Minor Flow", "Major Flow"))
+
+linewidth_map <- c(
+  "Minor Flow" = 0.5,     
+  "Major Flow" = 1.5 )
+
+plot_map(vect_state_geo_maize_VitA_BPI_compare,
+         fill = maize_BPI_compare, 
+         legend_title = "Maize-Vitamin A Target Areas", 
+         palette = BPI_target_palette, 
+         binned = F,
+         fill_levels = BPI_target_classes,
+         #keep_empty_classes = T,
+  extra = list(
+    geom_spatvector(
+      data = vect_smooth_flows_maize, aes(linewidth = flow),
+      colour = "red",
+      key_glyph = "path",
+      arrow = arrow(angle = 15, length = unit(0.25, "cm"), type = "open")
+    ),
+    scale_linewidth_manual(name = "Market Flow", values = linewidth_map),
+    geom_spatvector(data = vect_markets_shapes, aes(shape = Maize)),
+    scale_shape_manual(
+      values = setNames(df_markets_shapes$m_shape, df_markets_shapes$Maize),
+      breaks = df_markets_shapes$Maize,
+      labels = df_markets_shapes$m_label,
+      name   = "Maize Market Types"
+    )
+  )
+) +
+  guides(linewidth = guide_legend(override.aes = list(shape = NA, fill = NA)))
+
+```
+
+The historical flow of maize was from northern Nigeria to Niger and to wholesale markets in southern Nigeria (@fig-market_maize_VitA). Assembly markets like Makarfi, Saminaka, Funtua and Dan Dume are important for the aggregation of maize grain. There is a presence of many wholesale and retail markets in the impact areas for Vitamin A maize, with the exception of Bauchi and Taraba.
+
+
+```{=latex}
+\clearpage
+```
+
+
+### Cowpea Market Flows
+
+```{r}
+#| label: fig-market_cowpea_Fe
+#| message: false
+#| warning: false
+#| fig-cap: "2022-24 Cowpea Iron Target areas, and 2008 FEWS NET Cowpea Markets and Flows"
+
+Cowpea = c("A", "A_R_W", "A_W", "R", "R_W", "W", "?")
+m_shape  = c(2, 11, 15, 1, 7, 0, 63)
+m_label  = c("Assembly", "Assembly, Retail\nand Wholesale", "Assembly and Wholesale", "Retail", "Retail and Wholesale", "Wholesale", "Unknown")
+
+
+df_markets_shapes <- data.frame(Cowpea = Cowpea, m_shape = m_shape, m_label = m_label)
+
+vect_markets_shapes <- tidyterra::left_join(vect_markets_geo, df_markets_shapes, by = c("Cowpea") )
+
+vect_smooth_flows_cowpea$flow <- factor(vect_smooth_flows_cowpea$flow, labels = c("Minor Flow", "Major Flow"))
+
+linewidth_map <- c(
+  "Minor Flow" = 0.5,     
+  "Major Flow" = 1.5 )
+
+plot_map(vect_state_geo_cowpea_Fe_BPI_compare,
+         fill = cowpea_BPI_compare, 
+         legend_title = "Cowpea-Iron Target Areas", 
+         palette = BPI_target_palette, 
+         binned = F,
+         fill_levels = BPI_target_classes,
+         #keep_empty_classes = T,
+  extra = list(
+    geom_spatvector(
+      data = vect_smooth_flows_cowpea, aes(linewidth = flow),
+      colour = "red",
+      key_glyph = "path",
+      arrow = arrow(angle = 15, length = unit(0.25, "cm"), type = "open")
+    ),
+    scale_linewidth_manual(name = "Market Flow", values = linewidth_map),
+    geom_spatvector(data = vect_markets_shapes, aes(shape = Cowpea)),
+    scale_shape_manual(
+      values = setNames(df_markets_shapes$m_shape, df_markets_shapes$Cowpea),
+      breaks = df_markets_shapes$Cowpea,
+      labels = df_markets_shapes$m_label,
+      name   = "Cowpea Market Types"
+    )
+  )
+) +
+  guides(linewidth = guide_legend(override.aes = list(shape = NA, fill = NA)))
+
+```
+
+The Target Areas for Cowpea Zinc and Cowpea Iron are similar, so we only show the market flows overlaid on the Cowpea Iron Target Areas (@fig-market_cowpea_Fe).
+
+The majority of the market flows in 2008 were from north to south, with numerous assembly markets active, such as Potiskum, Dawanau and Gombe, in addition to those in Dan Dume and Makarfi.
+
+The BPI classes a number of states for intervention where there is a possible surplus, some of these like Adamawa, Benue and Kogi are not traditional cowpea surplus areas and may require market strengthening if iron rich varieties are grown in these states and need to be sold in impact states such as Akwa Ibom, Rivers and Bayelsa.
+
+
+```{=latex}
+\clearpage
+```
+
+### Sorghum Market Flows
+
+```{r}
+#| label: fig-market_sorghum_Zn
+#| message: false
+#| warning: false
+#| fig-cap: "2022-24 Sorghum Zinc Target areas, and 2008 FEWS NET Sorghum Markets and Flows"
+
+Sorghum = c("A", "A_R_W", "A_W", "R", "R_W", "W", "?")
+m_shape  = c(2, 11, 15, 1, 7, 0, 63)
+m_label  = c("Assembly", "Assembly, Retail\nand Wholesale", "Assembly and Wholesale", "Retail", "Retail and Wholesale", "Wholesale", "Unknown")
+
+
+df_markets_shapes <- data.frame(Sorghum = Sorghum, m_shape = m_shape, m_label = m_label)
+
+vect_markets_shapes <- tidyterra::left_join(vect_markets_geo, df_markets_shapes, by = c("Sorghum") )
+
+vect_smooth_flows_sorghum$flow <- factor(vect_smooth_flows_sorghum$flow, labels = c("Minor Flow", "Major Flow"))
+
+linewidth_map <- c(
+  "Minor Flow" = 0.5,     
+  "Major Flow" = 1.5 )
+
+plot_map(vect_state_geo_sorghum_Zn_BPI_compare,
+         fill = sorghum_BPI_compare, 
+         legend_title = "Sorghum-Zinc Target Areas", 
+         palette = BPI_target_palette, 
+         binned = F,
+         fill_levels = BPI_target_classes,
+         #keep_empty_classes = T,
+  extra = list(
+    geom_spatvector(
+      data = vect_smooth_flows_sorghum, aes(linewidth = flow),
+      colour = "red",
+      key_glyph = "path",
+      arrow = arrow(angle = 15, length = unit(0.25, "cm"), type = "open")
+    ),
+    scale_linewidth_manual(name = "Market Flow", values = linewidth_map),
+    geom_spatvector(data = vect_markets_shapes, aes(shape = Sorghum)),
+    scale_shape_manual(
+      values = setNames(df_markets_shapes$m_shape, df_markets_shapes$Sorghum),
+      breaks = df_markets_shapes$Sorghum,
+      labels = df_markets_shapes$m_label,
+      name   = "Sorghum Market Types"
+    )
+  )
+) +
+  guides(linewidth = guide_legend(override.aes = list(shape = NA, fill = NA)))
+
+```
+
+
+The Target Areas for Sorghum Zinc and Sorghum Iron are similar, so we only show the market flows overlaid on the Sorghum Zinc Target Areas (@fig-market_sorghum_Zn).
+
+The impact areas for Zinc rich Sorghum are exclusively in the north of Nigeria. There are numerous assembly markets in these areas which are mobilised to distribute Sorghum within states and also to southern geopolical zones. North eastern markets which were especially important for Sorghum in 2008 included Bama and Mongonu in Borno state, Buni, Kumo and Ngalda in Yobe and Gombe states, and Gujungu and Keffin Hausa in Jigawa state.
+
+There were no states identified as having a large production with less than average consumption. Although Niger state had a high consumption, high deficiency levels and low production, so markets like Mokwa and Minna will be important for ensuring the population has access to Zinc rich Sorghum products.
+

@@ -1,0 +1,757 @@
+# Biofortification Priority Index for Nigeria {#sec-bpi}
+
+
+```{r}
+#| include: false
+source(here::here("R", "setup.R"))
+
+```
+
+The Biofortification Priority Indices have been used by HarvestPlus for targeting at the country level for many years [@asare-marfoPrioritizingCountriesBiofortifcation2013], and has a well developed portal <https://bpi.harvestplus.org/>. 
+
+But as @lividiniIdentificationOptimalInvestments2017 recognise, the national level Biofortification Priority Indices can hide important differences within countries. As a result, a number of efforts have been made to develop sub-national biofortification priority indices [e.g. @funesSpatialPerspectiveIntroducing2015], including for Nigeria [@herringtonSubnationalPrioritizationBiofortification2018]. But almost a decade has passed since this assessment and with the availability of new data there is an opportunity to update the sub national Biofortification Priority Index for Nigeria.
+
+The priority crops for biofortification in Nigeria are:
+
+- Banana/Plantain
+- Cassava
+- Maize
+- Rice
+- Sorghum
+- Sweet Potato
+
+Oportunities also exist for:
+
+- Cocoyam (Taro)
+- Cowpea
+
+
+
+## The Biofortification Priority Index
+
+The basic components of the Biofortification Priority Index (BPI) are: 
+
+(i) the intensity of supply of a specific crop, 
+(ii) the intensity of demand for that crop or its food products, and 
+(iii) the deficiency levels for the micronutrient with which the crop can be enriched, 
+
+all in a given geographical unit.
+
+The indicators for these components will differ depending on the scale of the analysis and the data available. The Global BPI uses country-level data that are standardised across countries, while the challenge for sub national indices is to find the same or similar variables for which there are spatial data varying within a single country.
+
+## Constructing the sub national Biofortification Priority Index for Nigeria
+
+### Production Index
+
+Three indicators are used to generate the production index at the country level, but only two - the **share of area harvested** and **per-capita area harvested** - have data at the sub national level. For these we use production data from 2022 and 2024.
+
+The third indicator - Export share - does not have data at the sub national level.
+
+### Consumption Index
+
+The consumption index consists of a single variable in the sub national BPI
+
+- annual consumption of the crop per person (kg)
+
+### Micronutrient Deficiency Index
+
+- Serum retinol (vitamin A) for women of reproductive age and children between 6 and 59 months is available from 2021 (this was not available for 2018 study) 
+
+- Age standardised DALYs Vitamin A Deficiency (VAD) 
+
+- Percentage of population at risk of inadequate intake of zinc. 
+
+- Prevalence of stunting among children age 6-59 months 
+
+- Age-standardized DALYs lost per 100,000 inhabitants to Iron Deficincy Anaemia.
+
+- Proportion of preschool-age children with Hb \< 110 g/l 
+
+## Biofortification Priority Index maps for Nigeria
+
+The Biofortification Priority Index is calculated as:
+
+$$BPI_{ij} = \sqrt{ \sqrt{(PI_i * CI_i)} * MDI_j)}$$ {#eq-BPI_1}
+Where: 
+
+- $BPI_{ij}$ is the Biofortification Priority Index for crop $i$ and Micronutrient $j$
+- $PI_i$ is the Production Index for crop $i$
+- $CI_i$ is the Consumption Index for crop $i$
+- $MDI_{j}$ is the Micronutrient Deficiency Index for Micronutrient $j$
+
+We calculate the BPI for the following crop/micronutrient combinations:
+
+Crop | Micronutrient
+-----|--------------
+Banana/Plantain | Vitamin A
+Cassava | Vitamin A
+Cowpea | Zinc/Iron
+Maize | Vitamin A
+Maize | Zinc
+Rice | Zinc
+Sorghum | Zinc/Iron
+Sweet Potato | Vitamin A
+
+
+### Biofortification Priority Indices  
+
+```{r}
+#| label: load_BPI
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+vect_state_geo_plantain_banana_VitA_BPI <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_plantain_banana_VitA_BPI.geojson"
+)
+vect_state_geo_cassava_VitA_BPI <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cassava_VitA_BPI.geojson"
+)
+vect_state_geo_cowpea_Zn_BPI <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cowpea_Zn_BPI.geojson"
+)
+vect_state_geo_cowpea_Fe_BPI <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cowpea_Fe_BPI.geojson"
+)
+vect_state_geo_maize_VitA_BPI <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_maize_VitA_BPI.geojson"
+)
+vect_state_geo_maize_Zn_BPI <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_maize_Zn_BPI.geojson"
+)
+vect_state_geo_rice_Zn_BPI <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_rice_Zn_BPI.geojson"
+)
+vect_state_geo_sorghum_Zn_BPI <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_sorghum_Zn_BPI.geojson"
+)
+vect_state_geo_sorghum_Fe_BPI <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_sorghum_Fe_BPI.geojson"
+)
+vect_state_geo_spot_VitA_BPI <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_spot_VitA_BPI.geojson"
+)
+
+
+
+```
+
+```{r}
+#| label: fig-BPI_compare
+#| fig-cap: "BPI (2021-24) by crop/micronutrient"
+#| fig-height: 8
+#| fig-width: 7
+ 
+
+maps <- list(
+  "Banana/Plantain Vitamin A"   = vect_state_geo_plantain_banana_VitA_BPI,
+  "Cassava Vitamin A" = vect_state_geo_cassava_VitA_BPI,
+  "Cowpea Zinc"   = vect_state_geo_cowpea_Zn_BPI,
+  "Cowpea Iron"   = vect_state_geo_cowpea_Fe_BPI,
+  "Maize Vitamin A" = vect_state_geo_maize_VitA_BPI,
+  "Maize Zinc" = vect_state_geo_maize_Zn_BPI,
+  "Rice Zinc" = vect_state_geo_rice_Zn_BPI,
+  "Sorghum Zinc" = vect_state_geo_sorghum_Zn_BPI,
+  "Sorghum Iron" = vect_state_geo_sorghum_Fe_BPI,
+  "Sweet Potato Vitamin A" = vect_state_geo_spot_VitA_BPI
+  # ... up to 10
+)
+
+fills <- c("plantain_banana_VitA_BPI",
+           "cassava_VitA_BPI",
+           "cowpea_Zn_BPI",
+           "cowpea_Fe_BPI",
+           "maize_VitA_BPI",
+           "maize_Zn_BPI",
+           "rice_Zn_BPI",
+           "sorghum_Zn_BPI",
+           "sorghum_Fe_BPI",
+           "spot_VitA_BPI"
+           )   # same order as the list
+
+plot_map_grid(maps, fills = fills, legend_title = "BPI",
+              palette = "OrRd", binned = TRUE,
+              fill_limits = limits_BPI, fill_breaks = seq(0, 1, 0.2),
+              ncol = 3, plot_background = F)
+
+```
+
+
+### BPI Priority Levels 
+
+We make further modifications to the raw BPIs for each crop/micronutrient combination following @asare-marfoPrioritizingCountriesBiofortifcation2013. We rescaled the Biofortification Priority Indices and classified these with priority levels from *No Priority* to *Top priority*.
+
+The new classification is useful for prioritising the states for each crop/micronutrient combination.
+For comparing **different** crop/MN combinations the raw BPI maps in the previous section would be preferred.
+ 
+ 
+```{r}
+#| label: load_BPI_rescaled
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+labels_priority <- c("Little/no", "Low", "Medium", "High", "Top" )
+breaks_priority  <-  c(-Inf, 3, 10, 20, 50, Inf)
+
+vect_state_geo_plantain_banana_VitA_BPI_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_plantain_banana_VitA_BPI_rescale.geojson"
+)
+vect_state_geo_plantain_banana_VitA_BPI_rescale$plantain_banana_VitA_BPI_rescale_cat <- 
+  cut(
+  vect_state_geo_plantain_banana_VitA_BPI_rescale$plantain_banana_VitA_BPI_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_cassava_VitA_BPI_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cassava_VitA_BPI_rescale.geojson"
+)
+vect_state_geo_cassava_VitA_BPI_rescale$cassava_VitA_BPI_rescale_cat <- 
+  cut(
+  vect_state_geo_cassava_VitA_BPI_rescale$cassava_VitA_BPI_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_cowpea_Zn_BPI_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cowpea_Zn_BPI_rescale.geojson"
+)
+vect_state_geo_cowpea_Zn_BPI_rescale$cowpea_Zn_BPI_rescale_cat <- 
+  cut(
+  vect_state_geo_cowpea_Zn_BPI_rescale$cowpea_Zn_BPI_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_cowpea_Fe_BPI_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cowpea_Fe_BPI_rescale.geojson"
+)
+vect_state_geo_cowpea_Fe_BPI_rescale$cowpea_Fe_BPI_rescale_cat <- 
+  cut(
+  vect_state_geo_cowpea_Fe_BPI_rescale$cowpea_Fe_BPI_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_maize_VitA_BPI_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_maize_VitA_BPI_rescale.geojson"
+)
+vect_state_geo_maize_VitA_BPI_rescale$maize_VitA_BPI_rescale_cat <- 
+  cut(
+  vect_state_geo_maize_VitA_BPI_rescale$maize_VitA_BPI_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_maize_Zn_BPI_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_maize_Zn_BPI_rescale.geojson"
+)
+vect_state_geo_maize_Zn_BPI_rescale$maize_Zn_BPI_rescale_cat <- 
+  cut(
+  vect_state_geo_maize_Zn_BPI_rescale$maize_Zn_BPI_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_rice_Zn_BPI_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_rice_Zn_BPI_rescale.geojson"
+)
+vect_state_geo_rice_Zn_BPI_rescale$rice_Zn_BPI_rescale_cat <- 
+  cut(
+  vect_state_geo_rice_Zn_BPI_rescale$rice_Zn_BPI_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_sorghum_Zn_BPI_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_sorghum_Zn_BPI_rescale.geojson"
+)
+vect_state_geo_sorghum_Zn_BPI_rescale$sorghum_Zn_BPI_rescale_cat <- 
+  cut(
+  vect_state_geo_sorghum_Zn_BPI_rescale$sorghum_Zn_BPI_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_sorghum_Fe_BPI_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_sorghum_Fe_BPI_rescale.geojson"
+)
+vect_state_geo_sorghum_Fe_BPI_rescale$sorghum_Fe_BPI_rescale_cat <- 
+  cut(
+  vect_state_geo_sorghum_Fe_BPI_rescale$sorghum_Fe_BPI_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_spot_VitA_BPI_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_spot_VitA_BPI_rescale.geojson"
+)
+vect_state_geo_spot_VitA_BPI_rescale$spot_VitA_BPI_rescale_cat <- 
+  cut(
+  vect_state_geo_spot_VitA_BPI_rescale$spot_VitA_BPI_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+```
+
+```{r}
+#| label: fig-BPI_rescale_compare
+#| fig-cap: "BPI priority levels (2021-24) by crop/micronutrient "
+#| fig-height: 8
+#| fig-width: 7
+
+maps <- list(
+  "Banana/Plantain Vitamin A"   = vect_state_geo_plantain_banana_VitA_BPI_rescale,
+  "Cassava Vitamin A" = vect_state_geo_cassava_VitA_BPI_rescale  ,
+  "Cowpea Zinc"   = vect_state_geo_cowpea_Zn_BPI_rescale,
+  "Cowpea Iron"   = vect_state_geo_cowpea_Fe_BPI_rescale,
+  "Maize Vitamin A" = vect_state_geo_maize_VitA_BPI_rescale,
+  "Maize Zinc" = vect_state_geo_maize_Zn_BPI_rescale,
+  "Rice Zinc" = vect_state_geo_rice_Zn_BPI_rescale,
+  "Sorghum Zinc" = vect_state_geo_sorghum_Zn_BPI_rescale,
+  "Sorghum Iron" = vect_state_geo_sorghum_Fe_BPI_rescale,
+  "Sweet Potato Vitamin A" = vect_state_geo_spot_VitA_BPI_rescale
+  # ... up to 10
+)
+
+fills <- c("plantain_banana_VitA_BPI_rescale_cat",
+           "cassava_VitA_BPI_rescale_cat"           ,
+           "cowpea_Zn_BPI_rescale_cat",
+           "cowpea_Fe_BPI_rescale_cat",
+           "maize_VitA_BPI_rescale_cat",
+           "maize_Zn_BPI_rescale_cat",
+           "rice_Zn_BPI_rescale_cat",
+           "sorghum_Zn_BPI_rescale_cat",
+           "sorghum_Fe_BPI_rescale_cat",
+           "spot_VitA_BPI_rescale_cat"
+           )   # same order as the list
+
+plot_map_grid(maps, fills = fills, legend_title = "Priority",
+              palette = BPI_priority_palette, binned = F,
+              fill_levels = BPI_priority_classes,
+              #fill_limits = limits_BPI, fill_breaks = seq(0, 1, 0.2),
+              ncol = 3, plot_background = F)
+
+```
+
+### BPI Target Area Classification
+
+@herringtonSubnationalPrioritizationBiofortification2018, extended the subnational BPI with a classification of the geographical units according to an alternative combination of the BPI sub components.
+
+They identified states where consumption and micronutrient deficiency levels were lower than average, but where production was higher than average, called *Areas of Intervention*. We rename these areas to *Areas of Intervention (Surplus)* to signify that these are areas which produce more than average but consume less than average, and therefore potentially have a surplus production which can be distributed to areas of higher consumption via market channels.
+In the 2018 study there was a group of states that had higher than average production, lower than average micronutrient deficiency levels, but higher than average consumption. These states were not previously identified, but might still benefit from interventions such as targeted release of biofortified genetic materials. These states we class as *Areas of Intervention*.
+
+States with consumption and micronutrient deficiency levels above or equal to the national average were classed as *Areas of Impact*.
+States where consumption, production and micronutrient deficiency were all above average were classed as *Areas of Impact and Intervention*.
+
+These classes are useful for translating the subnational BPI maps into concrete actions on the ground to reduce micronutrient deficiency by biofortification of staple crops.
+
+ 
+ 
+```{r}
+#| label: load_BPI_target_areas
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+vect_state_geo_plantain_banana_VitA_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_plantain_banana_VitA_BPI_compare.geojson"
+)
+
+
+vect_state_geo_cassava_VitA_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cassava_VitA_BPI_compare.geojson"
+)
+
+
+vect_state_geo_cowpea_Zn_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cowpea_Zn_BPI_compare.geojson"
+)
+
+
+vect_state_geo_cowpea_Fe_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cowpea_Fe_BPI_compare.geojson"
+)
+
+
+vect_state_geo_maize_VitA_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_maize_VitA_BPI_compare.geojson"
+)
+
+
+vect_state_geo_maize_Zn_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_maize_Zn_BPI_compare.geojson"
+)
+
+
+vect_state_geo_rice_Zn_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_rice_Zn_BPI_compare.geojson"
+)
+
+
+vect_state_geo_sorghum_Zn_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_sorghum_Zn_BPI_compare.geojson"
+)
+
+
+vect_state_geo_sorghum_Fe_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_sorghum_Fe_BPI_compare.geojson"
+)
+
+
+vect_state_geo_spot_VitA_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_spot_VitA_BPI_compare.geojson"
+)
+
+
+```
+
+```{r}
+#| label: fig-BPI_target_areas
+#| fig-cap: "BPI Target Areas (2021-24) by crop/micronutrient "
+#| fig-height: 8
+#| fig-width: 7
+
+maps <- list(
+  "Banana/Plantain Vitamin A"   = vect_state_geo_plantain_banana_VitA_BPI_compare,
+  "Cassava Vitamin A" = vect_state_geo_cassava_VitA_BPI_compare  ,
+  "Cowpea Zinc"   = vect_state_geo_cowpea_Zn_BPI_compare,
+  "Cowpea Iron"   = vect_state_geo_cowpea_Fe_BPI_compare,
+  "Maize Vitamin A" = vect_state_geo_maize_VitA_BPI_compare,
+  "Maize Zinc" = vect_state_geo_maize_Zn_BPI_compare,
+  "Rice Zinc" = vect_state_geo_rice_Zn_BPI_compare,
+  "Sorghum Zinc" = vect_state_geo_sorghum_Zn_BPI_compare,
+  "Sorghum Iron" = vect_state_geo_sorghum_Fe_BPI_compare,
+  "Sweet Potato Vitamin A" = vect_state_geo_spot_VitA_BPI_compare
+  # ... up to 10
+)
+
+fills <- c("plantain_banana_BPI_compare",
+           "cassava_BPI_compare"           ,
+           "cowpea_BPI_compare",
+           "cowpea_BPI_compare",
+           "maize_BPI_compare",
+           "maize_BPI_compare",
+           "rice_BPI_compare",
+           "sorghum_BPI_compare",
+           "sorghum_BPI_compare",
+           "spot_BPI_compare"
+           )   # same order as the list
+
+plot_map_grid(maps, fills = fills, legend_title = "",
+              palette = BPI_target_palette, binned = F,
+              fill_levels = BPI_target_classes,
+              #fill_limits = limits_BPI, fill_breaks = seq(0, 1, 0.2),
+              ncol = 3, plot_background = F)
+
+```
+
+### Weighted Biofortification Priority Indices
+
+The Biofortification Priority Indices were designed to be unit less, so as to reduce any bias towards  countries that had a larger population or area - factors that would affect the consumption and production indices if they were measured in units of total consumption or harvested areas.
+
+Nevertheless, there may be reasons for policy makers to require the BPI to be weighted to reflect opportunities for investment where large populations can be reached or where there is a large production that merits investing in breeding efforts, as well as the seed system associated with the diffusion of bioforitified varieties of staple crops [@asare-marfoPrioritizingCountriesBiofortifcation2013].
+
+
+```{r}
+#| label: load_BPI_area_weighted_rescale
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+vect_state_geo_plantain_banana_VitA_BPI_weighted_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_plantain_banana_VitA_BPI_weighted_rescale.geojson"
+)
+vect_state_geo_plantain_banana_VitA_BPI_weighted_rescale$plantain_banana_VitA_BPI_weight_share_rescale_cat <- 
+  cut(
+  vect_state_geo_plantain_banana_VitA_BPI_weighted_rescale$plantain_banana_VitA_BPI_weight_share_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_cassava_VitA_BPI_weighted_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cassava_VitA_BPI_weighted_rescale.geojson"
+)
+vect_state_geo_cassava_VitA_BPI_weighted_rescale$cassava_VitA_BPI_weight_share_rescale_cat <- 
+  cut(
+  vect_state_geo_cassava_VitA_BPI_weighted_rescale$cassava_VitA_BPI_weight_share_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_cowpea_Zn_BPI_weighted_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cowpea_Zn_BPI_weighted_rescale.geojson"
+)
+vect_state_geo_cowpea_Zn_BPI_weighted_rescale$cowpea_Zn_BPI_weight_share_rescale_cat <- 
+  cut(
+  vect_state_geo_cowpea_Zn_BPI_weighted_rescale$cowpea_Zn_BPI_weight_share_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_cowpea_Fe_BPI_weighted_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cowpea_Fe_BPI_weighted_rescale.geojson"
+)
+vect_state_geo_cowpea_Fe_BPI_weighted_rescale$cowpea_Fe_BPI_weight_share_rescale_cat <- 
+  cut(
+  vect_state_geo_cowpea_Fe_BPI_weighted_rescale$cowpea_Fe_BPI_weight_share_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_maize_VitA_BPI_weighted_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_maize_VitA_BPI_weighted_rescale.geojson"
+)
+vect_state_geo_maize_VitA_BPI_weighted_rescale$maize_VitA_BPI_weight_share_rescale_cat <- 
+  cut(
+  vect_state_geo_maize_VitA_BPI_weighted_rescale$maize_VitA_BPI_weight_share_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_maize_Zn_BPI_weighted_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_maize_Zn_BPI_weighted_rescale.geojson"
+)
+vect_state_geo_maize_Zn_BPI_weighted_rescale$maize_Zn_BPI_weight_share_rescale_cat <- 
+  cut(
+  vect_state_geo_maize_Zn_BPI_weighted_rescale$maize_Zn_BPI_weight_share_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_rice_Zn_BPI_weighted_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_rice_Zn_BPI_weighted_rescale.geojson"
+)
+vect_state_geo_rice_Zn_BPI_weighted_rescale$rice_Zn_BPI_weight_share_rescale_cat <- 
+  cut(
+  vect_state_geo_rice_Zn_BPI_weighted_rescale$rice_Zn_BPI_weight_share_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_sorghum_Zn_BPI_weighted_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_sorghum_Zn_BPI_weighted_rescale.geojson"
+)
+vect_state_geo_sorghum_Zn_BPI_weighted_rescale$sorghum_Zn_BPI_weight_share_rescale_cat <- 
+  cut(
+  vect_state_geo_sorghum_Zn_BPI_weighted_rescale$sorghum_Zn_BPI_weight_share_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_sorghum_Fe_BPI_weighted_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_sorghum_Fe_BPI_weighted_rescale.geojson"
+)
+vect_state_geo_sorghum_Fe_BPI_weighted_rescale$sorghum_Fe_BPI_weight_share_rescale_cat <- 
+  cut(
+  vect_state_geo_sorghum_Fe_BPI_weighted_rescale$sorghum_Fe_BPI_weight_share_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_spot_VitA_BPI_weighted_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_spot_VitA_BPI_weighted_rescale.geojson"
+)
+vect_state_geo_spot_VitA_BPI_weighted_rescale$spot_VitA_BPI_weight_share_rescale_cat <- 
+  cut(
+  vect_state_geo_spot_VitA_BPI_weighted_rescale$spot_VitA_BPI_weight_share_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+```
+
+```{r}
+#| label: fig-BPI_area_weighted_rescale
+#| fig-cap: "BPI priority levels weighted by national crop area share (2021-24) by crop/micronutrient "
+#| fig-height: 8
+#| fig-width: 7
+
+maps <- list(
+  "Banana/Plantain Vitamin A"   = vect_state_geo_plantain_banana_VitA_BPI_weighted_rescale,
+  "Cassava Vitamin A" = vect_state_geo_cassava_VitA_BPI_weighted_rescale  ,
+  "Cowpea Zinc"   = vect_state_geo_cowpea_Zn_BPI_weighted_rescale,
+  "Cowpea Iron"   = vect_state_geo_cowpea_Fe_BPI_weighted_rescale,
+  "Maize Vitamin A" = vect_state_geo_maize_VitA_BPI_weighted_rescale,
+  "Maize Zinc" = vect_state_geo_maize_Zn_BPI_weighted_rescale,
+  "Rice Zinc" = vect_state_geo_rice_Zn_BPI_weighted_rescale,
+  "Sorghum Zinc" = vect_state_geo_sorghum_Zn_BPI_weighted_rescale,
+  "Sorghum Iron" = vect_state_geo_sorghum_Fe_BPI_weighted_rescale,
+  "Sweet Potato Vitamin A" = vect_state_geo_spot_VitA_BPI_weighted_rescale
+  # ... up to 10
+)
+
+fills <- c("plantain_banana_VitA_BPI_weight_share_rescale_cat",
+           "cassava_VitA_BPI_weight_share_rescale_cat"           ,
+           "cowpea_Zn_BPI_weight_share_rescale_cat",
+           "cowpea_Fe_BPI_weight_share_rescale_cat",
+           "maize_VitA_BPI_weight_share_rescale_cat",
+           "maize_Zn_BPI_weight_share_rescale_cat",
+           "rice_Zn_BPI_weight_share_rescale_cat",
+           "sorghum_Zn_BPI_weight_share_rescale_cat",
+           "sorghum_Fe_BPI_weight_share_rescale_cat",
+           "spot_VitA_BPI_weight_share_rescale_cat"
+           )   # same order as the list
+
+plot_map_grid(maps, fills = fills, legend_title = "Priority",
+              palette = BPI_priority_palette, binned = F,
+              fill_levels = BPI_priority_classes,
+              #fill_limits = limits_BPI, fill_breaks = seq(0, 1, 0.2),
+              ncol = 3, plot_background = F)
+
+```
+
+```{r}
+#| label: load_BPI_pop_weighted_rescale
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+vect_state_geo_plantain_banana_VitA_BPI_pop_weighted_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_plantain_banana_VitA_BPI_pop_weighted_rescale.geojson"
+)
+vect_state_geo_plantain_banana_VitA_BPI_pop_weighted_rescale$plantain_banana_VitA_BPI_pop_weight_share_rescale_cat <- 
+  cut(
+  vect_state_geo_plantain_banana_VitA_BPI_pop_weighted_rescale$plantain_banana_VitA_BPI_pop_weight_share_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_cassava_VitA_BPI_pop_weighted_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cassava_VitA_BPI_pop_weighted_rescale.geojson"
+)
+vect_state_geo_cassava_VitA_BPI_pop_weighted_rescale$cassava_VitA_BPI_pop_weight_share_rescale_cat <- 
+  cut(
+  vect_state_geo_cassava_VitA_BPI_pop_weighted_rescale$cassava_VitA_BPI_pop_weight_share_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_cowpea_Zn_BPI_pop_weighted_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cowpea_Zn_BPI_pop_weighted_rescale.geojson"
+)
+vect_state_geo_cowpea_Zn_BPI_pop_weighted_rescale$cowpea_Zn_BPI_pop_weight_share_rescale_cat <- 
+  cut(
+  vect_state_geo_cowpea_Zn_BPI_pop_weighted_rescale$cowpea_Zn_BPI_pop_weight_share_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_cowpea_Fe_BPI_pop_weighted_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cowpea_Fe_BPI_pop_weighted_rescale.geojson"
+)
+vect_state_geo_cowpea_Fe_BPI_pop_weighted_rescale$cowpea_Fe_BPI_pop_weight_share_rescale_cat <- 
+  cut(
+  vect_state_geo_cowpea_Fe_BPI_pop_weighted_rescale$cowpea_Fe_BPI_pop_weight_share_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_maize_VitA_BPI_pop_weighted_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_maize_VitA_BPI_pop_weighted_rescale.geojson"
+)
+vect_state_geo_maize_VitA_BPI_pop_weighted_rescale$maize_VitA_BPI_pop_weight_share_rescale_cat <- 
+  cut(
+  vect_state_geo_maize_VitA_BPI_pop_weighted_rescale$maize_VitA_BPI_pop_weight_share_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_maize_Zn_BPI_pop_weighted_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_maize_Zn_BPI_pop_weighted_rescale.geojson"
+)
+vect_state_geo_maize_Zn_BPI_pop_weighted_rescale$maize_Zn_BPI_pop_weight_share_rescale_cat <- 
+  cut(
+  vect_state_geo_maize_Zn_BPI_pop_weighted_rescale$maize_Zn_BPI_pop_weight_share_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_rice_Zn_BPI_pop_weighted_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_rice_Zn_BPI_pop_weighted_rescale.geojson"
+)
+vect_state_geo_rice_Zn_BPI_pop_weighted_rescale$rice_Zn_BPI_pop_weight_share_rescale_cat <- 
+  cut(
+  vect_state_geo_rice_Zn_BPI_pop_weighted_rescale$rice_Zn_BPI_pop_weight_share_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_sorghum_Zn_BPI_pop_weighted_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_sorghum_Zn_BPI_pop_weighted_rescale.geojson"
+)
+vect_state_geo_sorghum_Zn_BPI_pop_weighted_rescale$sorghum_Zn_BPI_pop_weight_share_rescale_cat <- 
+  cut(
+  vect_state_geo_sorghum_Zn_BPI_pop_weighted_rescale$sorghum_Zn_BPI_pop_weight_share_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_sorghum_Fe_BPI_pop_weighted_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_sorghum_Fe_BPI_pop_weighted_rescale.geojson"
+)
+vect_state_geo_sorghum_Fe_BPI_pop_weighted_rescale$sorghum_Fe_BPI_pop_weight_share_rescale_cat <- 
+  cut(
+  vect_state_geo_sorghum_Fe_BPI_pop_weighted_rescale$sorghum_Fe_BPI_pop_weight_share_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+vect_state_geo_spot_VitA_BPI_pop_weighted_rescale <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_spot_VitA_BPI_pop_weighted_rescale.geojson"
+)
+vect_state_geo_spot_VitA_BPI_pop_weighted_rescale$spot_VitA_BPI_pop_weight_share_rescale_cat <- 
+  cut(
+  vect_state_geo_spot_VitA_BPI_pop_weighted_rescale$spot_VitA_BPI_pop_weight_share_rescale,
+  breaks = breaks_priority,
+  labels = labels_priority
+)
+
+```
+
+```{r}
+#| label: fig-BPI_pop_weighted_rescale
+#| fig-cap: "BPI priority levels weighted by target population (2021-24) by crop/micronutrient "
+#| fig-height: 8
+#| fig-width: 7
+
+maps <- list(
+  "Banana/Plantain Vitamin A"   = vect_state_geo_plantain_banana_VitA_BPI_pop_weighted_rescale,
+  "Cassava Vitamin A" = vect_state_geo_cassava_VitA_BPI_pop_weighted_rescale  ,
+  "Cowpea Zinc"   = vect_state_geo_cowpea_Zn_BPI_pop_weighted_rescale,
+  "Cowpea Iron"   = vect_state_geo_cowpea_Fe_BPI_pop_weighted_rescale,
+  "Maize Vitamin A" = vect_state_geo_maize_VitA_BPI_pop_weighted_rescale,
+  "Maize Zinc" = vect_state_geo_maize_Zn_BPI_pop_weighted_rescale,
+  "Rice Zinc" = vect_state_geo_rice_Zn_BPI_pop_weighted_rescale,
+  "Sorghum Zinc" = vect_state_geo_sorghum_Zn_BPI_pop_weighted_rescale,
+  "Sorghum Iron" = vect_state_geo_sorghum_Fe_BPI_pop_weighted_rescale,
+  "Sweet Potato Vitamin A" = vect_state_geo_spot_VitA_BPI_pop_weighted_rescale
+  # ... up to 10
+)
+
+fills <- c("plantain_banana_VitA_BPI_pop_weight_share_rescale_cat",
+           "cassava_VitA_BPI_pop_weight_share_rescale_cat"           ,
+           "cowpea_Zn_BPI_pop_weight_share_rescale_cat",
+           "cowpea_Fe_BPI_pop_weight_share_rescale_cat",
+           "maize_VitA_BPI_pop_weight_share_rescale_cat",
+           "maize_Zn_BPI_pop_weight_share_rescale_cat",
+           "rice_Zn_BPI_pop_weight_share_rescale_cat",
+           "sorghum_Zn_BPI_pop_weight_share_rescale_cat",
+           "sorghum_Fe_BPI_pop_weight_share_rescale_cat",
+           "spot_VitA_BPI_pop_weight_share_rescale_cat"
+           )   # same order as the list
+
+plot_map_grid(maps, fills = fills, legend_title = "Priority",
+              palette = BPI_priority_palette, binned = F,
+              fill_levels = BPI_priority_classes,
+              #fill_limits = limits_BPI, fill_breaks = seq(0, 1, 0.2),
+              ncol = 3, plot_background = F)
+
+```

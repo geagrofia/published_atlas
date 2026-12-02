@@ -1,0 +1,235 @@
+# Biofortified Varieties of Seed and Planting Material in Nigeria  {#sec-varieties}
+
+
+```{r}
+#| include: false
+source(here::here("R", "setup.R"))
+
+```
+
+The interventions associated with crop biofortification vary depending on the stage of the genetic innovation pipeline [@lungahoFrameworkEmbeddingNutrition2025], from design to delivery.
+
+The spatial components of those interventions are most visible in the product development phase, during the testing of materials, and the delivery phase, where new varieties are released and are multiplied within the seed system.
+
+Information on testing locations in Nigeria is sparse, but the testing regime provides information (e.g. via National Variety Trials) on the geographies for which a new biofortified crop variety is adapted. Variety adaptation is one of the pieces of information contained in the Nigerian Seed Portal Initiative [@nigerianseedportalinitiativeNigerianSeedPortal2026].
+
+The seed portal contains information about released seed varieties, or other improved planting material. The portal has information on improved varieties of over 30 crops ( @tbl-cropvar).
+
++--------------------------------------------------+--------------------+
+| Crop                                             | Improved Varieties |
++==================================================+====================+
+| Maize                                            | 224                |
++--------------------------------------------------+--------------------+
+| Rice                                             | 90                 |
++--------------------------------------------------+--------------------+
+| Sorghum                                          | 61                 |
++--------------------------------------------------+--------------------+
+| Cassava                                          | 56                 |
++--------------------------------------------------+--------------------+
+| Cowpea                                           | 48                 |
++--------------------------------------------------+--------------------+
+| Groundnut & Yam                                  | 33                 |
++--------------------------------------------------+--------------------+
+| Soybean & Tomato                                 | 29                 |
++--------------------------------------------------+--------------------+
+| Wheat                                            | 26                 |
++--------------------------------------------------+--------------------+
+| Sugarcane                                        | 21                 |
++--------------------------------------------------+--------------------+
+| Pearl Millet                                     | 19                 |
++--------------------------------------------------+--------------------+
+| Cotton                                           | 17                 |
++--------------------------------------------------+--------------------+
+| Rubber, Cocoa                                    | 14                 |
++--------------------------------------------------+--------------------+
+| Pepper                                           | 12                 |
++--------------------------------------------------+--------------------+
+| Forage Legume, Sweet Orange                      | 11                 |
++--------------------------------------------------+--------------------+
+| Potato (& Irish Potato) & Sweet Potato           | 10                 |
++--------------------------------------------------+--------------------+
+| Amaranthus                                       | 8                  |
++--------------------------------------------------+--------------------+
+| Sesame                                           | 7                  |
++--------------------------------------------------+--------------------+
+| Shika Grass, Barley,   Onion                     | 6                  |
++--------------------------------------------------+--------------------+
+| Oat, Castor, Corchorus                           | 5                  |
++--------------------------------------------------+--------------------+
+| Banana, Sunflower, Solanum                       | 4                  |
++--------------------------------------------------+--------------------+
+| Sokoyokoto, Coconut, Kola, Okra, Kenaf, Eggplant | 3                  |
++--------------------------------------------------+--------------------+
+| Ginger, Melon, Coffee, Cabbage, Acha             | 2                  |
++--------------------------------------------------+--------------------+
+
+: Number of varieties per crop (November 2026) {#tbl-cropvar}
+
+
+```{r}
+#| label: tbl-biofort_variety
+#| tbl-cap: "Number of Biofortified varieties released in Nigeria per crop and per micronutrient (November 2026)"
+
+df_nsp <- read.csv("E:/repos/published_atlas/data/raw/seedportal_varieties.csv")
+
+# add a numeric variety id for internal use based on row number
+
+df_nsp <- df_nsp |>
+mutate(nsp_variety_id = row_number())
+
+df_nsp_biofort <- dplyr::filter(df_nsp, zinc == 1 |
+                                  vit_A == 1 | iron == 1)
+
+df_nsp_biofort |> group_by(Crop.Name) |>
+  summarise(
+    iron_sum = sum(iron),
+    vit_A_sum = sum(vit_A),
+    zinc_sum = sum(zinc)
+  ) |>
+  kable(
+    col.names = c("Crop", "Iron", "pro Vitamin A", "Zinc"),
+    format = "latex",
+    booktabs = T
+  ) |>
+  kable_styling("striped", full_width = T)
+
+```
+## Adaptation of released varieties
+
+Before a variety is registered and released in Nigeria, crop breeders conduct *Value for Cultivation and Use (VCU)* multi-location trials across at least ten testing sites over at least two years/seasons, alongside on-farm trials across a minimum of ten farmer locations for at least one year to assess adaptation and stability across varied environments @NationalCenterforGeneticResources andBiotechnology(NACGRAB),FederalGovernmentofNigeria(FGoN)2025 @AgbaraThijssen2021. 
+
+Information on the performance of different varieties in different locations within Nigeria are not easily accessible. Instead the varieties are released accompanied by information on the agro-ecological zones for which the variety is adapted @fig-biofort_variety_aez.
+
+
+### Vitamin A Banana/Plantain 
+
+Two pro Vitamin A biofortified banana varieties have been released in 2026. Both were well adapted for forest and southern savanna ecologies. These match the intervention priority target areas for vitamin A banana and plantain in @fig-BPI_target_areas.
+
+### Vitamin A Cassava 
+
+Cassava varieties biofortified with pro Vitamin A are adapted to almost all agro-ecological zones in Nigeria. However, the Southern Guinea savanna zone has the greatest number of released varieties. This spatial pattern of adaptation matches well the target areas for intervention for Vitamin A cassava in @fig-BPI_target_areas.
+
+### Cowpea
+
+Despite releasing 48 improved varieties, none were noted in the release notes for high levels of zinc or iron.
+
+### Vitamin A Maize
+
+The northern and southern Guinea savanna are the agro-ecologies with most choice of adapted pro Vitamin A maize varieties. This pattern matches well the proposed intervention areas from the subnational BPI.
+
+### Zinc Maize
+
+None of the 224 improved maize varieties were noted in the release notes for high levels of zinc.
+
+### Pearl Millet
+
+Three varieties of pearl millet with hgh iron levels, and five varieties with high zinc levels have been released in Nigeria. These are targeted to the Sudan savanna and the Sahel.
+
+### Zinc Rice
+
+Two varieties of rice with elevated concentrations of zinc were released in Nigeria. Both varieties were widely adapted to the savanna and forest ecologies. Given the wide adaptation it is not surprising that the spatial pattern matches the intervention areas in @fig-BPI_target_areas.
+
+### Iron Sorghum
+
+Sorghum varieties that are high in iron are well adapted to the Sudan Savanna and Sahel agro-ecological zones. However, there are also areas of production in the Guinea savanna further south (@fig-BPI_target_areas), and perhaps varieties that are adapted to those agro-ecologies should be developed.
+
+### Zinc Sorghum
+
+None of the improved varieties of Sorghum were notable for high zinc content.
+
+### Vitamin A Sorghum
+
+One variety of sorghum with yellow seeds had high levels of pro Vitamin A. This has not historically been a priority for breeding in Nigeria. In contrast to the iron sorghum, this variety was well adapted to the southern Guinea savanna zone.
+
+### Vitamin A Sweet Potato
+
+Three orange fleshed sweet potato varieties were released in Nigeria between 2012 and 2018. These were widely adapted, and match well the areas proposed for intervention in  @fig-BPI_target_areas.
+
+
+```{r}
+#| label: load_varieties_aez
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+vect_aez_geo <- vect("E:/repos/published_atlas/data/raw/vect_aez_geo.geojson")
+vect_aez_geo_joined <- vect("E:/repos/published_atlas/data/raw/vect_aez_geo_joined.geojson")
+
+vect_aez_geo_joined_filter <- filter(vect_aez_geo_joined, Crop.Name != "Corchorus")
+vect_aez_geo_joined_filter <- filter(vect_aez_geo_joined_filter, Crop.Name != "Sunflower")
+vect_aez_geo_joined_filter <- filter(vect_aez_geo_joined_filter, Crop.Name != "Tomato")
+
+# # create a separate spatvector for the labels just for visualisation
+
+# rec_id    = column identifying a record (constant across all its polygons)
+# label_var = the number to display
+# facet_row / facet_col = your facet_grid variables
+grp <- c("AEZ", "n_varieties", "Crop.Name", "micronutrient")
+
+# 1. Merge all rows/polygons belonging to the same record within each facet
+vect_agg <- aggregate(vect_aez_geo_joined_filter, by = grp)
+
+# 2. Split into contiguous parts and keep the largest per record per facet
+vect_parts <- disagg(vect_agg)
+vect_parts$area <- expanse(vect_parts)
+vect_parts <- vect_parts[order(vect_parts$area, decreasing = TRUE), ]
+vect_parts <- vect_parts[!duplicated(as.data.frame(vect_parts)[, c("AEZ", "Crop.Name", "micronutrient")]), ]
+
+# 3. One point per record, guaranteed inside its polygon
+vect_pts <- centroids(vect_parts, inside = TRUE)
+
+```
+
+
+```{r}
+#| label: fig-biofort_variety_aez
+#| fig-cap: "Number of biofortified varieties per AEZ (November 2026)"
+#| fig-height: 8
+#| fig-width: 7
+
+
+ggplot(vect_aez_geo_joined_filter) +
+  geom_spatvector(
+    data = vect_aez_geo,
+    fill = "lightgrey",
+    color = "lightgrey",
+    linewidth = 0.2
+  ) +
+  geom_spatvector(
+    aes(fill = n_varieties),
+    color = "lightgrey",
+    linewidth = 0.2
+  ) +
+  scale_fill_viridis_c(
+    option = "blues",
+    na.value = "lightgrey",
+    name = "# Varieties",
+    direction = -1
+  ) +
+  geom_spatvector_text(
+    data = vect_pts,
+    aes(label = n_varieties),
+    color = "black",
+    size = 2
+  ) +
+  facet_grid(Crop.Name ~ micronutrient, drop = TRUE) +
+  # labs(
+  #   title = "Number of biofortified varieties per AEZ",
+  #   caption = "Grey = no varieties for that crop/nutrient/AEZ combination"
+  # ) +
+  theme_minimal() +
+  theme(
+    axis.text = element_blank(),
+    axis.ticks = element_blank(),
+    axis.title = element_blank(),
+    panel.grid = element_blank(),
+    strip.text = element_text(face = "bold", size = 9),
+    legend.position = "left",
+    panel.spacing = unit(0.1, "lines"),
+    plot.background = element_rect(colour = "grey25", fill = NA, 
+                                                  size = 0.5),
+    plot.margin = margin(0, 0, 0, 0, "cm")
+  )
+```
+

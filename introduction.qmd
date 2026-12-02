@@ -1,0 +1,53 @@
+# Introduction {#sec-intro}
+
+Text for the introduction. 
+
+
+```{r}
+#| include: false
+source(here::here("R", "setup.R"))
+
+```
+
+
+## Geopolitical Zones
+
+## States
+
+## Agro-Ecological Zones
+
+## Livelihood Zones
+
+ (see @fig-lz_zones and @tbl-lz_zones_tables).
+
+```{r}
+#| label: fig-lz_zones
+#| message: false
+#| warning: false
+#| fig-cap: "FEWS NET 2018 Livelihood Zones"
+
+lz_geo <- vect("D:/DatosProyecto/SpatialData/Africa/Pais/Nigeria/FEWS NET LZ/NG_LHZ_2018/NG_LHZ_2018.topojson")
+lz_geo$LZCODE <- as.factor(lz_geo$LZCODE)
+
+
+col.par <- function(n) sample(seq(0.3, 1, length.out = 50), n)
+cols <- rainbow(35, s = col.par(35), v = col.par(35))[sample(1:35, 35)]
+
+ggplot(lz_geo) +
+  geom_spatvector(aes(fill = LZCODE)) +
+  scale_fill_manual(values = cols) +
+  geom_spatvector_text(aes(label = LZCODE), size = 3) +
+  labs(title = "FEWS NET 2018 Livelihood Zones")
+
+```
+
+
+```{r}
+#| label: tbl-lz_zones_tables
+#| tbl-cap: "Livelihood Zones"
+#| message: false
+#| warning: false
+
+lz_geo |> as.data.frame() |> dplyr::select(LZCODE, LZNAMEEN) |> kable()
+
+```

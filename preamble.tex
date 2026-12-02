@@ -1,0 +1,26 @@
+% Figure and table captions in italics
+\setkomafont{caption}{\itshape}
+\setkomafont{captionlabel}{\bfseries\upshape}   % "Figure 1:" bold, upright
+\usepackage[section]{placeins}
+
+\raggedbottom
+
+
+% also flush floats before each subsection
+\let\OldSubsection\subsection
+\renewcommand{\subsection}{\FloatBarrier\OldSubsection}
+
+\RedeclareSectionCommand[beforeskip=0pt, afterskip=1.5\baselineskip]{chapter}
+
+\usepackage{graphicx}
+\usepackage{eso-pic}
+
+
+\AddToShipoutPictureBG{%
+  % top left, 8 mm from the top edge and 20 mm from the left edge
+  \AtPageUpperLeft{%
+    \put(\LenToUnit{20mm},\LenToUnit{-14mm}){%
+      \includegraphics[height=9mm]{logos/IITA New CGIAR logo.png}}%
+  }%
+  
+}

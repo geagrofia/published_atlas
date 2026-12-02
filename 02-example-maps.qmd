@@ -1,0 +1,53 @@
+# Example maps {#sec-maps}
+
+```{r}
+#| include: false
+source(here::here("R", "setup.R"))
+
+# Demo data shipped with sf; replace with your own, e.g.
+# regions <- sf::st_read(here::here("data", "processed", "regions.gpkg"), quiet = TRUE)
+nc <- sf::st_read(system.file("shape/nc.shp", package = "sf"), quiet = TRUE)
+
+vect_state_geo <- vect("D:/DatosProyecto/SpatialData/Africa/Pais/Nigeria/NGA Admin 2019-2025 OSGOF-Ehealth-UNCS/nga_admin1_topo.topojson") 
+terra::crs(vect_state_geo) <- "EPSG:4326"
+
+```
+
+A continuous variable:
+
+```{r}
+#| label: fig-nc-births
+#| fig-cap: "Births per county (1974)."
+
+plot_map(vect_state_geo, fill = area_sqkm , palette = "magma", direction = -1,
+         legend_title = "Area", crs = 4326)
+
+```
+
+A discrete variable, with a custom palette and a legend at the bottom:
+
+```{r}
+#| label: fig-nc-classes
+#| fig-cap: "Counties by birth class (quartiles)."
+nc$class <- ggplot2::cut_number(nc$BIR74, 4)
+
+plot_map(nc, fill = class, palette = c("#fee8c8", "#fdbb84", "#e34a33", "#7f0000"),
+         legend_title = "Births", legend_position = "bottom", crs = 32119)
+```
+
+A plain base map with overlaid boundaries, no north arrow, taller figure:
+
+```{r}
+#| label: fig-nc-base
+#| fig-cap: "Base map."
+#| fig-height: 3.5
+plot_map(nc, north_arrow = FALSE, crs = 32119, boundaries = nc, boundary_width = 0.2)
+```
+
+SpatVector input works the same way:
+
+```{r}
+#| label: fig-nc-vect
+#| fig-cap: "The same map from a SpatVector."
+plot_map(terra::vect(nc), fill = AREA, crs = 32119, legend_title = "Area")
+```

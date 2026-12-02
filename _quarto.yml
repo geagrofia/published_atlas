@@ -1,0 +1,67 @@
+project:
+  type: book
+
+book:
+  title: "Biofortification Atlas of Nigeria"
+  author: "Andrew Farrow and Mercy Lung'aho"
+  chapters:
+    - index.qmd
+    - exec_summary.qmd
+    - introduction.qmd
+    - BPI.qmd
+    - varieties.qmd
+    - suppliers.qmd
+    - production.qmd
+    - markets.qmd
+    - food_baskets.qmd
+    - consumption.qmd
+    - mn_status.qmd
+    - future.qmd
+    
+    # add 03-..., 04-... up to 08
+
+format:
+  pdf:
+    documentclass: scrbook
+    pdf-engine: xelatex
+    mainfont: "Calibri"      # body text
+    sansfont: "Calibri"      # headings, captions, page numbers (KOMA uses the sans font for these)
+    include-in-header:
+      - file: preamble.tex
+    papersize: a4
+    geometry:
+      - top=25mm
+      - bottom=20mm
+      - left=20mm
+      - right=20mm
+    toc: true
+    number-sections: true
+    lof: true                # list of figures
+    fig-format: pdf          # vector output
+    fig-width: 6.5
+    fig-height: 4
+    fig-pos: "htbp"
+    dev: cairo_pdf      # reliable font embedding
+    knitr:
+      opts_chunk:
+        dev: cairo_pdf
+    cap-location: bottom
+    tbl-cap-location: top
+    keep-tex: false          # set to true when debugging layout
+  html:
+    theme: cosmo
+    
+filters:
+  - watermark
+watermark:
+  text: "DRAFT"
+  size: 1.5
+  angle: -30
+  color: "#888888"
+  opacity: 0.15
+  
+execute:
+  freeze: auto               # only re-render chapters that changed
+  echo: false
+  warning: false
+  message: false

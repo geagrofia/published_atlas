@@ -1,0 +1,1127 @@
+# Consumption of Biofortified Crop Products in Nigeria  {#sec-consumption}
+
+```{r}
+#| include: false
+source(here::here("R", "setup.R"))
+
+```
+
+The consumption of food products derived from crops rich in micronutrients is a fundamental component of the impact pathway of the biofortification of staple crops in Nigeria.
+
+This chapter looks at both the consumption of food products and their contribution to the intake of micronutrients, as well as estimates of **Crop** consumption, a component of the Biofortification Priority Index, which is based on the consumption of food products.
+
+```{r}
+#| label: load_biofortified_food_cons_data
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+vect_gpz_geo_NFCMS_A25 <- vect("data/raw/vect_gpz_geo_NFCMS_A25.geojson")
+vect_gpz_geo_NFCMS_A23 <- vect("data/raw/vect_gpz_geo_NFCMS_A23.geojson")
+vect_gpz_geo_NFCMS_A21 <- vect("data/raw/vect_gpz_geo_NFCMS_A21.geojson")
+vect_gpz_geo_GHS <- vect("data/raw/vect_gpz_geo_GHS.geojson")
+vect_gpz_geo_NFCMS_A19 <- vect("data/raw/vect_gpz_geo_NFCMS_A19.geojson")
+vect_gpz_geo_NFCMS_A17 <- vect("data/raw/vect_gpz_geo_NFCMS_A17.geojson")
+vect_gpz_geo_NFCMS_A12 <- vect("data/raw/vect_gpz_geo_NFCMS_A12.geojson")
+vect_gpz_geo_NFCMS_A10 <- vect("data/raw/vect_gpz_geo_NFCMS_A10.geojson")
+vect_gpz_geo_NFCMS <- vect("data/raw/vect_gpz_geo_NFCMS.geojson")
+vect_state_geo_GHS_crop <- vect("data/raw/vect_state_geo_GHS_crop.geojson") |>
+mutate(crop_cons = as.numeric( prettyunits::pretty_round(benchmarked_crop_equivalent_kg_person_year_state, digits = 1)))
+
+```
+
+## Micronutrient Intake
+
+The NFCMS provides a list of the 10 food products that contribute most to the micronutrent intake for each zone.
+These data provide context to the macro-nutrient intake for each zone, and provide insights into the food basket composition for each zone.
+
+### Iron intake (NFCMS, 2021)
+
+```{r}
+#| label: fig-NFCMS_IRON_IN_WRA
+#| fig-cap: "Womens iron intake (2021) (a) Total Intake, (b) #1 Food product, (c) #2 Food product, (d) #3 Food product"
+#| fig-height: 5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p1 <- plot_map(
+  vect_gpz_geo_NFCMS,
+  fill = IRON_IN_W_71,
+  palette = "YlGnBu",
+  binned = T,
+  fill_limits = c(0, 20),
+  fill_breaks = c( 10, 14.2, 14.6),
+  legend_title = "mg",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS,
+      aes(label = IRON_IN_W_71),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p2 <- plot_map(
+  vect_gpz_geo_NFCMS_A21,
+  fill = SN1_g,
+  palette = "OrRd",
+  binned = T,
+  fill_limits = c(0, 5),
+  fill_breaks = c(0.5, 1, 2),
+  legend_title = "g",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS_A21,
+      aes(label = paste(SN1_Name, ": ", SN1_pc, "%")),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p3 <- plot_map(
+  vect_gpz_geo_NFCMS_A21,
+  fill = SN2_g,
+  palette = "OrRd",
+  binned = T,
+  fill_limits = c(0, 5),
+  fill_breaks = c(0.5, 1, 2),
+  legend_title = "g",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS_A21,
+      aes(label = paste(SN2_Name, ": ", SN2_pc, "%")),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p4 <- plot_map(
+  vect_gpz_geo_NFCMS_A21,
+  fill = SN3_g,
+  palette = "OrRd",
+  binned = T,
+  fill_limits = c(0, 5),
+  fill_breaks = c(0.5, 1, 2),
+  legend_title = "g",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS_A21,
+      aes(label = paste(SN3_Name, ": ", SN3_pc, "%")),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+plot_map_panels(list(p1, p2, p3, p4), ncol = 2, tag_size = 7)
+
+```
+
+Iron intake is highest in North West and North East zones (@fig-NFCMS_IRON_IN_WRA (a)). The average intake is above the recommended intake for non-pregnant women (EAR = 14.2-14.6) in three zones: North East, North West and South East, within the range for South South and South West, and below the recommended intake in North Central.
+
+The most important food products for iron intake (@fig-NFCMS_IRON_IN_WRA (b)) are condiments in the north of Nigeria, Garri in South South and South East, and Rice in South West. Other crops that are important include maize products, millet, bread and shellfish (@fig-NFCMS_IRON_IN_WRA (c)). Of these food products only millet is actively being bred for high levels of iron. Cowpea and Sorghum products are in the top 10 products for iron in all zones, with Sorghum more important in the three northern zones, while cowpea is a more consistent contributor to iron in the three southern zones.
+
+Increasing the consumption and iron content of millet, sorghum and cowpea is therefore a good objective, especially for states in North Central zone.
+
+
+### Zinc intake (NFCMS, 2021)
+
+```{r}
+#| label: fig-NFCMS_ZINC_IN_WRA
+#| fig-cap: "Womens zinc intake (2021) (a) Total Intake, (b) #1 Food product, (c) #2 Food product, (d) #3 Food product"
+#| fig-height: 5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p1 <- plot_map(
+  vect_gpz_geo_NFCMS,
+  fill = ZINC_IN_W_75,
+  palette = "YlGnBu",
+  binned = T,
+  fill_limits = c(0, 15),
+  fill_breaks = c( 5, 6.8, 7.3, 10),
+  legend_title = "mg",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS,
+      aes(label = ZINC_IN_W_75),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p2 <- plot_map(
+  vect_gpz_geo_NFCMS_A23,
+  fill = SN1_g,
+  palette = "OrRd",
+  binned = T,
+  fill_limits = c(0, 5),
+  fill_breaks = c(0.5, 1, 2),
+  legend_title = "g",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS_A23,
+      aes(label = paste(SN1_Name, ": ", SN1_pc, "%")),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p3 <- plot_map(
+  vect_gpz_geo_NFCMS_A23,
+  fill = SN2_g,
+  palette = "OrRd",
+  binned = T,
+  fill_limits = c(0, 5),
+  fill_breaks = c(0.5, 1, 2),
+  legend_title = "g",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS_A23,
+      aes(label = paste(SN2_Name, ": ", SN2_pc, "%")),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p4 <- plot_map(
+  vect_gpz_geo_NFCMS_A23,
+  fill = SN3_g,
+  palette = "OrRd",
+  binned = T,
+  fill_limits = c(0, 5),
+  fill_breaks = c(0.5, 1, 2),
+  legend_title = "g",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS_A23,
+      aes(label = paste(SN3_Name, ": ", SN3_pc, "%")),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+plot_map_panels(list(p1, p2, p3, p4), ncol = 2, tag_size = 7)
+
+```
+
+Women's zinc intake is highest in the southern zones (@fig-NFCMS_ZINC_IN_WRA (a)). The average intake is above the recommended intake (EAR = 6.8-7.3 mg) for non-pregnant women in four zones, within the range for North Central, and below the recommended intake in North East.
+
+The food products that provide most zinc are derived from maize in the northern zones, and from Garri in the southern zones. Rice products are also important contributors to zinc intake for women. Increasing the zinc content of maize and rice is therefore consistent with the current consumption patterns, especially in the north were zinc intake is lower than in the south.
+
+### Vitamin A intake (NFCMS, 2021)
+
+```{r}
+#| label: fig-NFCMS_VITA_IN_WRA
+#| fig-cap: "Womens Vitamin A intake (2021) (a) Total Intake, (b) #1 Food product, (c) #2 Food product, (d) #3 Food product"
+#| fig-height: 5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p1 <- plot_map(
+  vect_gpz_geo_NFCMS,
+  fill = VITA_IN_W_79,
+  palette = "YlGnBu",
+  binned = T,
+  fill_limits = c(0, 2000),
+  fill_breaks = c( 500, 1000, 1500),
+  legend_title = "µg",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS,
+      aes(label = VITA_IN_W_79),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p2 <- plot_map(
+  vect_gpz_geo_NFCMS_A25,
+  fill = SN1_mcg,
+  palette = "OrRd",
+  binned = T,
+  fill_limits = c(0, 1000),
+  fill_breaks = c( 250, 500, 750),
+  legend_title = "µg",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS_A25,
+      aes(label = paste(SN1_Name, ": ", SN1_pc, "%")),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p3 <- plot_map(
+  vect_gpz_geo_NFCMS_A25,
+  fill = SN2_mcg,
+  palette = "OrRd",
+  binned = T,
+  fill_limits = c(0, 1000),
+  fill_breaks = c( 250, 500, 750),
+  legend_title = "µg",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS_A25,
+      aes(label = paste(SN2_Name, ": ", SN2_pc, "%")),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p4 <- plot_map(
+  vect_gpz_geo_NFCMS_A25,
+  fill = SN3_mcg,
+  palette = "OrRd",
+  binned = T,
+  fill_limits = c(0, 1000),
+  fill_breaks = c( 250, 500, 750),
+  legend_title = "µg",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS_A25,
+      aes(label = paste(SN3_Name, ": ", SN3_pc, "%")),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+plot_map_panels(list(p1, p2, p3, p4), ncol = 2, tag_size = 7)
+
+```
+
+Women's Vitamin A intake is again highest in the southern zones (@fig-NFCMS_VITA_IN_WRA (a)). The average intake is above the recommended intake for non-pregnant women (EAR = 485-500) in all zones, however, the average vitamin A intake in South South and South East are over double the values in the three northern zones.
+
+The food product consistently contributing most to Vitamin A intake is Palm Oil or derivatives (@fig-NFCMS_VITA_IN_WRA (a & b)).
+
+The only biofortified staple crop to appear in the top 10 food products is cassava (Garri) in South East and South South zones.
+
+### Consumption of biofortified foods
+
+The NFCMS asked respondents question about their consumption of biofortified staple crops. The survey limited questions to three crops - yellow cassava, orange-fleshed sweet potato, and orange maize - that had an obvious visible colour trait associated with pro-vitamin A compounds. Staple crops biofortified with zinc and iron are far more difficult to identify by consumers.
+ 
+
+#### Consumption of Biofortified Vitamin A rich foods: yellow cassava
+
+```{r}
+#| label: fig-yellow_cassava
+#| fig-cap: "Womens consumption of yellow cassava (2021) (a) in past 30 days, (b) daily intake, (c) Contribution to usual energy intake, (d) Contribution to usual Vitamin A intake"
+#| fig-height: 5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p1 <- plot_map(
+  vect_gpz_geo_NFCMS,
+  fill = WRA_cass_vit_A_pc_cons_fig10,
+  palette = "YlGnBu",
+  binned = T,
+  fill_limits = c(0, 100),
+  fill_breaks = c(2.5, 5, 10, 20),
+  legend_title = "%",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS,
+      aes(label = WRA_cass_vit_A_pc_cons_fig10),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p2 <- plot_map(
+  vect_gpz_geo_NFCMS,
+  fill = WRA_cass_vit_A_daily_122,
+  palette = "OrRd",
+  binned = T,
+  fill_limits = c(0, 10),
+  fill_breaks = c(0.5, 1, 2, 5),
+  legend_title = "g",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS,
+      aes(label = WRA_cass_vit_A_daily_122),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p3 <- plot_map(
+  vect_gpz_geo_NFCMS,
+  fill = WRA_cass_vit_A_pc_energy_124,
+  palette = "BuPu",
+  binned = T,
+  fill_limits = c(0, 100),
+  fill_breaks = c(0.25, 0.5, 1, 2),
+  legend_title = "%",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS,
+      aes(label = WRA_cass_vit_A_pc_energy_124),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p4 <- plot_map(
+  vect_gpz_geo_NFCMS,
+  fill = WRA_cass_vit_A_pc_vit_A_126,
+  palette = "BuGn",
+  binned = T,
+  fill_limits = c(0, 100),
+  fill_breaks = c(0.25, 0.5, 1, 2),
+  legend_title = "%",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS,
+      aes(label = WRA_cass_vit_A_pc_vit_A_126),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+plot_map_panels(list(p1, p2, p3, p4), ncol = 2, tag_size = 7)
+
+```
+
+In 2021 very few women had consumed yellow cassava in the previous month. The zone with the highest proportion was North East (@fig-yellow_cassava (a)). The neighbouring North West zone had the lowest percentage at only 1%.
+
+The average daily intake of yellow cassava had a different pattern to the proportion of women consuming the product (@fig-yellow_cassava (b)). The values are very low overall, and the difference between 6.36 grams in South South, and 0.23 in North East are small in absolute terms.  
+
+The contribution of yellow cassava to energy intake was small in all zones. Only in South East, South West and North Central zones did the contribution surpass 1% of energy intake (@fig-yellow_cassava (c)).
+
+With respect to Vitamin A intake the values were again extremely low (@fig-yellow_cassava (d)), suggesting that in 2021 yellow cassava was having little aggregate impact on Vitamin A intake.
+
+
+#### Consumption of Vitamin A rich foods: orange-flesh sweet potato
+
+```{r}
+#| label: fig-ofsp
+#| fig-cap: "Womens consumption of orange flesh sweet potato (2021) (a) in past 30 days, (b) daily intake, (c) Contribution to usual energy intake, (d) Contribution to usual Vitamin A intake"
+#| fig-height: 5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p1 <- plot_map(
+  vect_gpz_geo_NFCMS,
+  fill = WRA_ofsp_pc_cons_fig12,
+  palette = "YlGnBu",
+  binned = T,
+  fill_limits = c(0, 100),
+  fill_breaks = c(2.5, 5, 10, 20),
+  legend_title = "%",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS,
+      aes(label = WRA_ofsp_pc_cons_fig12),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p2 <- plot_map(
+  vect_gpz_geo_NFCMS,
+  fill = WRA_ofsp_daily_128,
+  palette = "OrRd",
+  binned = T,
+  fill_limits = c(0, 10),
+  fill_breaks = c(0.5, 1, 2, 5),
+  legend_title = "g",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS,
+      aes(label = WRA_ofsp_daily_128),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p3 <- plot_map(
+  vect_gpz_geo_NFCMS,
+  fill = WRA_ofsp_pc_energy_130,
+  palette = "BuPu",
+  binned = T,
+  fill_limits = c(0, 100),
+  fill_breaks = c(0.25, 0.5, 1, 2),
+  legend_title = "%",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS,
+      aes(label = WRA_ofsp_pc_energy_130),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p4 <- plot_map(
+  vect_gpz_geo_NFCMS,
+  fill = WRA_ofsp_pc_vit_A_132,
+  palette = "BuGn",
+  binned = T,
+  fill_limits = c(0, 100),
+  fill_breaks = c(0.25, 0.5, 1, 2),
+  legend_title = "%",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS,
+      aes(label = WRA_ofsp_pc_vit_A_132),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+plot_map_panels(list(p1, p2, p3, p4), ncol = 2, tag_size = 7)
+
+```
+
+In half the zones Orange Flesh Sweet Potato was consumed by fewer women in the past 30 days than yellow cassava (@fig-ofsp (a)). One of the exceptions was the North East zone where over 16% of women had consumed the product.
+
+The average daily consumption was minimal (@fig-ofsp (b)), suggesting that those women who had tried OFSP did not consume the sweet potato frequently, and/or consumed only small portions.
+
+Due to the low consumption quantities the contribution of OFSP to energy intake was practically zero in all zones (@fig-ofsp (c)).
+
+Due to the low consumption quantities the contribution of OFSP to Vitamin A intake was also insignificant in all zones (@fig-ofsp (d)). Only for North East zone was the contribution higher than from yellow cassava.
+
+#### Consumption of Vitamin A rich foods: yellow maize
+
+```{r}
+#| label: fig-yellow_maize
+#| fig-cap: "Womens consumption of yellow maize (2021) (a) in past 30 days, (b) daily intake, (c) Contribution to usual energy intake, (d) Contribution to usual Vitamin A intake"
+#| fig-height: 5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p1 <- plot_map(
+  vect_gpz_geo_NFCMS,
+  fill = WRA_maiz_vit_A_pc_cons_fig14,
+  palette = "YlGnBu",
+  binned = T,
+  fill_limits = c(0, 100),
+  fill_breaks = c(2.5, 5, 10, 20),
+  legend_title = "%",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS,
+      aes(label = WRA_maiz_vit_A_pc_cons_fig14),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p2 <- plot_map(
+  vect_gpz_geo_NFCMS,
+  fill = WRA_maiz_vit_A_daily_134,
+  palette = "OrRd",
+  binned = T,
+  fill_limits = c(0, 10),
+  fill_breaks = c(0.5, 1, 2, 5),
+  legend_title = "g",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS,
+      aes(label = WRA_maiz_vit_A_daily_134),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p3 <- plot_map(
+  vect_gpz_geo_NFCMS,
+  fill = WRA_maiz_vit_A_pc_energy_136,
+  palette = "BuPu",
+  binned = T,
+  fill_limits = c(0, 100),
+  fill_breaks = c(0.25, 0.5, 1, 2),
+  legend_title = "%",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS,
+      aes(label = WRA_maiz_vit_A_pc_energy_136),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p4 <- plot_map(
+  vect_gpz_geo_NFCMS,
+  fill = WRA_maiz_vit_A_pc_vit_A_138,
+  palette = "BuGn",
+  binned = T,
+  fill_limits = c(0, 100),
+  fill_breaks = c(0.25, 0.5, 1, 2),
+  legend_title = "%",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_gpz_geo_NFCMS,
+      aes(label = WRA_maiz_vit_A_pc_vit_A_138),
+      size = 2,
+      check_overlap = FALSE
+    )
+  )
+)
+
+plot_map_panels(list(p1, p2, p3, p4), ncol = 2, tag_size = 7)
+
+```
+
+The proportion of women having eaten yellow maize in the previous month was substantial in North East, moderate in South East, South West and North Central, but low in South South and North West (@fig-yellow_maize (a)).
+
+As with yellow cassava, despite a large proportion of the women having tried yellow maize in North East, the daily intake was small, whereas larger quantities were consumed in South East and South West (@fig-yellow_maize (b)). These amounts are still very small when compared to overall daily carbohydrate consumption.
+
+The contribution of yellow maize to energy intakes was below 1% in North East, North West and South South zones (@fig-yellow_maize (c)).
+
+The contribution of yellow maize to Vitamin A intakes was practically non-existent in all zones (@fig-yellow_maize (d)).
+
+
+## Consumption of food from staple crops
+
+The global Biofortification Priority Index (BPI) [@asare-marfoPrioritizingCountriesBiofortifcation2013] uses an indicator of
+consumption per capita per year for each specific crop, standardised to fit with the maximum and minimum values encountered.
+
+These consumption values are not readily available in the reports of the 2021 NFCMS or the 2023/24 General Household Survey–Panel. An advantage of the 2023/24 General Household Survey–Panel (GHS-Panel Wave 5) is that it has a household food-consumption module publicly available from the Nigeria National Bureau of Statistics.
+
+The 2023/24 GHS comprised two surveys of the same panel households: a Post-Planting survey which was conducted between July and September 2023, and a Post-Harvest survey conducted between January and March 2024. One of the sections of the surveys concentrated on food consumption.
+
+For each household and food product item data were collected on:
+
+ - quantity consumed during the past 7 days
+ - quantity purchased during the past 30 days
+ - expenditure on food
+
+The dataset for each survey has over half a million food-item/household observations.
+
+The microdata have individual food items, so it is possible investigate the actual item list and identify products such as maize, maize flour, maize meal, gari, cassava flour, fufu, etc.
+From the households we were able to generate reliable estimates of weekly food product consumption for the population within each geopolitical zone and less representative but useful estimates at the state level.
+
+With these weekly per capita estimates we applied conversion factors to calculate the crop-equivalent consumption, per week and by merging the results from the two surveys generate a yearly estimate, consistent with that used in the global BPI.
+
+
+### Benchmarked and smoothed crop consumption 
+
+```{r}
+#| label: fig-state_consumption_benchmarked_map_1
+#| fig-cap: "Benchmarked and smoothed crop consumption (2023-24) (a) Cassava (b) Cocoyam (Taro), (c) Cowpea"
+#| fig-height: 3
+#| out-width: "100%"
+#| fig-pos: "H"
+
+vect_p1 <-   tidyterra::filter(vect_state_geo_GHS_crop, crop == "Cassava")
+vect_p2 <-   tidyterra::filter(vect_state_geo_GHS_crop, crop == "Cocoyam")
+vect_p3 <-   tidyterra::filter(vect_state_geo_GHS_crop, crop == "Cowpea")
+
+p1 <- plot_map(vect_p1,
+  fill = crop_cons,
+  palette = "YlGn",
+  binned = T,
+  fill_limits = c(0, 300),
+  fill_breaks = c(50, 100, 200),
+  legend_title = "kg",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_p1,
+      aes(label = crop_cons),
+      size = 1.5,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p2 <- plot_map(
+  vect_p2,
+  fill = crop_cons,
+  palette = "YlGn",
+  binned = T,
+  fill_limits = c(0, 10),
+  fill_breaks = c(1, 2.5, 5),
+  legend_title = "kg",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_p2,
+      aes(label = crop_cons),
+      size = 1.5,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p3 <- plot_map(vect_p3,
+  fill = crop_cons,
+  palette = "YlGn",
+  binned = T,
+  fill_limits = c(0, 50),
+  fill_breaks = c( 5, 10, 20),
+  legend_title = "kg",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_p3,
+      aes(label = crop_cons),
+      size = 1.5,
+      check_overlap = FALSE
+    )
+  )
+)
+
+plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
+
+```
+
+Cassava consumption is high throughout Nigeria, but is particularly pronounced in southern Nigeria and North Central zone (@fig-state_consumption_benchmarked_map_1 (a)). Cassava offers us an opportunity to compare the yearly consumption with the biofortified yellow cassava (@fig-yellow_cassava (b)). The zone with the highest value of yellow cassava was South South, with an equivalent annual consumption of approximately 2.5kg per person of raw product. This is far less than the quantities estimated for total consumption for most of the states in South South, but demonstrates that there is an opportunity to replace other non-biofortified varieties.
+
+Cocoyam has low consumption compared to cassava. The states with the highest consumption are in the southern zones of Nigeria (@fig-state_consumption_benchmarked_map_1 (b)).
+
+The states with the highest consumption of cowpea are surprisingly in South South Nigeria and also in Lagos, with relatively less consumption in some states like Borno and Sokoto (@fig-state_consumption_benchmarked_map_1 (c)).
+
+
+```{r}
+#| label: fig-state_consumption_benchmarked_map_2
+#| fig-cap: "Benchmarked and smoothed crop consumption (2023-24) (a) Maize (b) Millet, (c) Plantain"
+#| fig-height: 3
+#| out-width: "100%"
+#| fig-pos: "H"
+
+vect_p1 <-   tidyterra::filter(vect_state_geo_GHS_crop, crop == "Maize")
+vect_p2 <-   tidyterra::filter(vect_state_geo_GHS_crop, crop == "Millet")
+vect_p3 <-   tidyterra::filter(vect_state_geo_GHS_crop, crop == "Plantain")
+
+p1 <- plot_map(vect_p1,
+  fill = crop_cons,
+  palette = "YlGn",
+  binned = T,
+  fill_limits = c(0, 100),
+  fill_breaks = c(10, 25, 50),
+  legend_title = "kg",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_p1,
+      aes(label = crop_cons),
+      size = 1.5,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p2 <- plot_map(
+  vect_p2,
+  fill = crop_cons,
+  palette = "YlGn",
+  binned = T,
+  fill_limits = c(0, 100),
+  fill_breaks = c(10, 25, 50),
+  legend_title = "kg",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_p2,
+      aes(label = crop_cons),
+      size = 1.5,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p3 <- plot_map(vect_p3,
+  fill = crop_cons,
+  palette = "YlGn",
+  binned = T,
+  fill_limits = c(0, 50),
+  fill_breaks = c( 5, 10, 20),
+  legend_title = "kg",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_p3,
+      aes(label = crop_cons),
+      size = 1.5,
+      check_overlap = FALSE
+    )
+  )
+)
+
+plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
+
+```
+
+Maize is highly consumed in northern Nigeria, with Plateau the state with highest per capita annual consumption  (@fig-state_consumption_benchmarked_map_2 (a)). Consumption is low in much of southern Nigeria, even in urban areas like Lagos. Provitamin A biofortified yellow maize consumption is 11g a day in South East zone, this is equivalent to 4 kg per year - a similar value to some states in the south but far less than maize consumption in the centre of the country. This would imply that yellow maize now accounts for a good proportion of maize consumption in some areas.
+
+Millet is almost exclusively consumed in North West and North East zones  (@fig-state_consumption_benchmarked_map_2 (b)). In states like Sokoto, Zamfara and Kebbi the consumption exceeds that of maize.
+
+Plantain is almost the mirror image of millet, with relatively high consumption in South South zone especially  (@fig-state_consumption_benchmarked_map_2 (c)). Only FCT has any significant consumption in the north of Nigeria.
+
+
+```{r}
+#| label: fig-state_consumption_benchmarked_map_3
+#| fig-cap: "Benchmarked and smoothed crop consumption (2023-24) (a) Rice (b) Sorghum, (c) Sweet Potato"
+#| fig-height: 3
+#| out-width: "100%"
+#| fig-pos: "H"
+
+vect_p1 <-   tidyterra::filter(vect_state_geo_GHS_crop, crop == "Rice")
+vect_p2 <-   tidyterra::filter(vect_state_geo_GHS_crop, crop == "Sorghum")
+vect_p3 <-   tidyterra::filter(vect_state_geo_GHS_crop, crop == "Sweet potato")
+
+p1 <- plot_map(vect_p1,
+  fill = crop_cons,
+  palette = "YlGn",
+  binned = T,
+  fill_limits = c(0, 50),
+  fill_breaks = c( 5, 10, 20),
+  legend_title = "kg",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = TRUE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_p1,
+      aes(label = crop_cons),
+      size = 1.5,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p2 <- plot_map(
+  vect_p2,
+  fill = crop_cons,
+  palette = "YlGn",
+  binned = T,
+  fill_limits = c(0, 100),
+  fill_breaks = c(10, 25, 50),
+  legend_title = "kg",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_p2,
+      aes(label = crop_cons),
+      size = 1.5,
+      check_overlap = FALSE
+    )
+  )
+)
+
+p3 <- plot_map(vect_p3,
+  fill = crop_cons,
+  palette = "YlGn",
+  binned = T,
+  fill_limits = c(0, 20),
+  fill_breaks = c(2.5, 5, 10),
+  legend_title = "kg",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_p3,
+      aes(label = crop_cons),
+      size = 1.5,
+      check_overlap = FALSE
+    )
+  )
+)
+
+plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
+
+```
+
+The consumption of rice is perhaps the most consistent of all crops with between 17 and 37kg per person across Nigeria (@fig-state_consumption_benchmarked_map_3 (a)).
+
+Sorghum is widely consumed in some parts of North East geopolitical zone, but less in others. This could be because of the reduced confidence in state level consumption estimates for some states where the sample size was small in the GHS survey.
+
+Sweet Potato is consumed in moderate quantities but in almost all zones, although the amounts in South West zone and in parts of northern Nigeria are small. The proportion of orange flesh sweet potato (@fig-ofsp (b)) of overall consumption is minimal.
+
+
+## Crop Consumption Index
+
+The consumption index consists of a single variable in the sub national BPI
+
+- annual consumption of the crop per person (kg)
+
+These were displayed in the previous section, but as with the crop production index the raw values are rescaled before being used to calculate the overall BPI.
+
+
+
+```{r}
+#| label: fig-CI_compare
+#| fig-cap: "Consumption Index (CI) (2022-24) by crop"
+#| fig-height: 8
+#| fig-width: 7
+
+vect_state_geo_GHS_crop_rescale <- vect("E:/repos/published_atlas/data/raw/vect_state_geo_GHS_crop_rescale.geojson")
+ 
+maps <- list(
+  "Banana/Plantain" = vect_state_geo_GHS_crop_rescale,
+  "Cassava" = vect_state_geo_GHS_crop_rescale,
+  "Cowpea"   = vect_state_geo_GHS_crop_rescale,
+  "Maize" = vect_state_geo_GHS_crop_rescale,
+  "Rice" = vect_state_geo_GHS_crop_rescale,
+  "Sorghum " = vect_state_geo_GHS_crop_rescale,
+  "Sweet Potato" = vect_state_geo_GHS_crop_rescale
+  # ... up to 10
+)
+
+fills <- c("Plantain",
+           "Cassava",
+           "Cowpea",
+           "Maize",
+           "Rice",
+           "Sorghum",
+           "Sweet.potato"
+           )   # same order as the list
+
+plot_map_grid(
+  maps,
+  fills = fills,
+  legend_title = "Consumption Index",
+  palette = "OrRd",
+  binned = TRUE,
+  fill_limits = limits_BPI,
+  fill_breaks = seq(0, 1, 0.2),
+  ncol = 3,
+  plot_background = F
+)
+
+```
+
+

@@ -1,0 +1,1468 @@
+# Production of Biofortified Crops in Nigeria {#sec-production}
+
+```{r}
+#| include: false
+source(here::here("R", "setup.R"))
+
+```
+
+
+There are currently no statistics on the state-level production of biofortified varieties of staple crops. We instead map the production at the crop level, using two sources of data - the NASS household surveys (the National Agricultural Sample Survey, run by the National Bureau of Statistics with partners) and NAERLS reports (National Agricultural Extension and Research Liaison Services, e.g. the Agricultural Performance Survey)( @tbl-Conclusion ).
+
++--------+------------+--------------+-----------------------+---------------+
+| Source | Spatial    | Most recent  | Crops (selected)      | Indicators    |
+|        | Resolution | data         |                       |               |
++========+============+=============:+=======================+===============+
+| NAERLS | State      | 2024         | - **Banana/Plantain** | - Area        |
+| /FMAFS |            |              | - **Rice**            | - Production  |
+|        |            |              | - **Sorghum**         | - Yield       |
++--------+------------+--------------+-----------------------+---------------+
+| NBS    | State      | 2022         | - **Cassava**         | - Harvest     |
+| /NASS  |            |              | - **Cowpea**          |   Area        |
+|        |            |              | - **Maize**           | - Production  |
+|        |            |              | - **Sweet Potato**    | - Yield       |
++--------+------------+--------------+-----------------------+---------------+
+
+: Selected Crop Production data sources for Nigeria {#tbl-Conclusion}
+
+For the Biofortification Prioritisation Index we do not use the harvested area of a particular crop directly, instead we require the proportion of the state's cropland dedicated to the crop. Also, in the weighting of the BPI we need to calculate the state's share of the national production of a specific crop.
+
+```{r}
+#| label: load_data
+#| message: false
+#| warning: false
+#| cache: false
+
+
+## NAERLS data source
+
+# # plantain banana 2024
+vect_plantain_banana_2024 <- vect(
+  "E:/repos/published_atlas/data/raw/plantain_banana_2024_naerls.geojson")
+
+vect_plantain_banana_2024 <- vect_plantain_banana_2024 |>
+  mutate(h_000  = (Area_Ha_2024 / 1000),
+         p_000 = (Production_MT_2024 / 1000),
+         y_000  = `Yield._MT_Ha_2024`)
+
+# # Rice 2024
+vect_rice_2024 <- vect(
+  "E:/repos/published_atlas/data/raw/rice_2024_naerls.geojson")
+
+vect_rice_2024 <- vect_rice_2024 |>
+  mutate(h_000  = (Area_Ha_2024 / 1000),
+         p_000 = (Production_MT_2024 / 1000),
+         y_000  = `Yield._MT_Ha_2024`)
+
+# # Sorghum 2024
+vect_sorghum_2024 <- vect(
+  "E:/repos/published_atlas/data/raw/sorghum_2024_naerls.geojson")
+
+vect_sorghum_2024 <- vect_sorghum_2024 |>
+  mutate(h_000  = (Area_Ha_2024 / 1000),
+         p_000 = (Production_MT_2024 / 1000),
+         y_000  = `Yield._MT_Ha_2024`)
+
+
+
+## NASS data source
+
+# # Cassava 2022
+vect_cassava_2022 <- vect(
+  "E:/repos/published_atlas/data/raw/cassava_2022_nass.geojson")
+
+vect_cassava_2022 <- vect_cassava_2022 |>
+  mutate(h_000  = (h_area_22_23_T  / 1000),
+         p_000 = (production_kg_22_23_T  / 1000000),
+         y_000  = (yield_kgha_22_23_T  / 1000))
+ 
+# # Cowpea 2022
+vect_cowpea_2022 <- vect(
+  "E:/repos/published_atlas/data/raw/cowpea_2022_nass.geojson")
+
+vect_cowpea_2022 <- vect_cowpea_2022 |>
+  mutate(h_000  = (h_area_22_23_T  / 1000),
+         p_000 = (production_kg_22_23_T  / 1000000),
+         y_000  = (as.numeric(yield_kgha_22_23_T)  / 1000))
+
+# # Maize 2022
+vect_maize_2022 <- vect(
+  "E:/repos/published_atlas/data/raw/maize_2022_nass.geojson")
+
+vect_maize_2022 <- vect_maize_2022 |>
+  mutate(h_000  = (h_area_22_23_T  / 1000),
+         p_000 = (production_kg_22_23_T  / 1000000),
+         y_000  = (yield_kgha_22_23_T  / 1000))
+ 
+# Sweet Potato 2022
+vect_spot_2022 <- vect(
+  "E:/repos/published_atlas/data/raw/spot_2022_nass.geojson")
+
+vect_spot_2022 <- vect_spot_2022 |>
+  mutate(h_000  = (h_area_22_23_T  / 1000),
+         p_000 = (production_kg_22_23_T  / 1000000),
+         y_000  = (as.numeric(yield_kgha_22_23_T)  / 1000), )
+ 
+
+vect_crop_area_share <- vect("data/raw/vect_crop_area_share.geojson")
+
+df_crop_area_share <- as.data.frame(vect_crop_area_share) |>
+  mutate(plantain_banana_share_2024 = as.numeric(
+    prettyunits::pretty_round(plantain_banana_share_2024, digits = 2)
+  ), 
+  cassava_share_2022 = as.numeric(
+    prettyunits::pretty_round(cassava_share_2022, digits = 2)
+  ),
+  cowpea_share_2022 = as.numeric(
+    prettyunits::pretty_round(cowpea_share_2022, digits = 2)
+  ),
+  maize_share_2022 = as.numeric(
+    prettyunits::pretty_round(maize_share_2022, digits = 2)
+  ),
+  rice_share_2024 = as.numeric(
+    prettyunits::pretty_round(rice_share_2024, digits = 2)
+  ),
+  sorghum_share_2024 = as.numeric(
+    prettyunits::pretty_round(sorghum_share_2024, digits = 2)
+  ),
+  spot_share_2022 = as.numeric(
+    prettyunits::pretty_round(spot_share_2022, digits = 2)
+  ))
+
+vect_crop_area_pc <- vect("data/raw/vect_crop_area_pc.geojson")
+
+df_crop_area_pc <- as.data.frame(vect_crop_area_pc) |>
+  mutate(plantain_banana_pc_2024 = as.numeric(
+    prettyunits::pretty_round(plantain_banana_pc_2024, digits = 2)
+  ), 
+  cassava_pc_2022 = as.numeric(
+    prettyunits::pretty_round(cassava_pc_2022, digits = 2)
+  ),
+  cowpea_pc_2022 = as.numeric(
+    prettyunits::pretty_round(cowpea_pc_2022, digits = 2)
+  ),
+  maize_pc_2022 = as.numeric(
+    prettyunits::pretty_round(maize_pc_2022, digits = 2)
+  ),
+  rice_pc_2024 = as.numeric(
+    prettyunits::pretty_round(rice_pc_2024, digits = 2)
+  ),
+  sorghum_pc_2024 = as.numeric(
+    prettyunits::pretty_round(sorghum_pc_2024, digits = 2)
+  ),
+  spot_pc_2022 = as.numeric(
+    prettyunits::pretty_round(spot_pc_2022, digits = 2)
+  ))
+
+# Load production indices
+
+# Banana/Plantain
+vect_state_geo_plantain_banana_PI <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_plantain_banana_PI.geojson")
+
+# Cassava
+vect_state_geo_cassava_PI <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cassava_PI.geojson")
+
+# Cowpea
+vect_state_geo_cowpea_PI <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_cowpea_PI.geojson")
+
+# Maize
+vect_state_geo_maize_PI <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_maize_PI.geojson")
+
+# Rice
+vect_state_geo_rice_PI <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_rice_PI.geojson")
+
+# Sorghum
+vect_state_geo_sorghum_PI <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_sorghum_PI.geojson")
+
+# Sweet Potato
+vect_state_geo_spot_PI <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_spot_PI.geojson")
+
+```
+
+{{< pagebreak >}}
+
+## Banana/Plantain
+
+```{r}
+#| label: fig-banana_plantain_production
+#| fig-cap: "Banana/Plantain (2024) (a) Harvested area, (b) Production, (c) Yield."
+#| fig-height: 2.5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p1 <- plot_map(
+  vect_plantain_banana_2024,
+  fill = h_000,
+  binned = TRUE,
+  palette = "BuPu",
+  fill_limits = c(0, 2000),
+  fill_breaks = c(50, 100, 250, 500, 1000),
+  legend_title = "Area ('000 ha)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  north_arrow = FALSE
+)
+
+p2 <- plot_map(
+  vect_plantain_banana_2024,
+  fill = p_000,
+  palette = "YlOrRd",
+  binned = TRUE,
+  fill_limits = c(0, 3000),
+  fill_breaks = c(125, 250, 500, 1000, 2000),
+  legend_title = "Production ('000 t)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+p3 <- plot_map(
+  vect_plantain_banana_2024,
+  fill = y_000,
+  palette = "YlGn",
+  binned = TRUE,
+  fill_limits = c(0, 30),
+  fill_breaks = c(1, 2, 5, 10),
+  legend_title = "Yield (t/ha)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
+
+```
+
+Crop production statistics are very sparse for banana and plantain, and only a few states recorded production in 2024 (@fig-banana_plantain_production). 
+
+The state with the largest harvested area is Kwara, followed by Edo and Bayelsa (@tbl-banana_plantain_top_5-1). However, Ebonyi and Akwa Ibom have the highest production (@tbl-banana_plantain_top_5-2) and yield (@tbl-banana_plantain_top_5-3) of bananas/plantains.
+
+```{r}
+#| label: tbl-banana_plantain_top_5
+#| tbl-cap: "Top 5 states Banana/Plantain (2024)"
+#| tbl-subcap:
+#|   - "Harvested Area"
+#|   - "Production"
+#|   - "Yield"
+#| layout-ncol: 3
+#| layout-valign: top
+#| tbl-pos: "H" 
+
+kable(arrange(top_n(select(as.data.frame(vect_plantain_banana_2024), adm1_ref_name, h_000), 5, h_000), desc(h_000)), col.names = linebreak(c("State", "Harvested\nArea ('000 ha)")), booktabs = T) 
+
+kable(arrange(top_n(select(as.data.frame(vect_plantain_banana_2024), adm1_ref_name, p_000), 5, p_000), desc(p_000)), col.names = linebreak(c("State", "Production\n('000 t)")), booktabs = T) 
+
+kable(arrange(top_n(select(as.data.frame(vect_plantain_banana_2024), adm1_ref_name, y_000), 5, y_000), desc(y_000)), col.names = linebreak(c("State", "Yield\n(t/ha)")), booktabs = T)
+
+```
+
+
+```{r}
+#| label: fig-banana_plantain_production_share
+#| fig-cap: "Banana/Plantain (2024) (a) Cropland Share, (b) Per-capita share."
+#| fig-height: 3.5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p4 <- plot_map(
+  vect_crop_area_share,
+  fill = plantain_banana_share_2024,
+  palette = "RdPu",
+  binned = TRUE,
+  fill_limits = c(0, 100),
+  fill_breaks = c(5, 10, 20, 50),
+  legend_title = "Share (%)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 6,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+p5 <- plot_map(
+  vect_crop_area_pc,
+  fill = plantain_banana_pc_2024,
+  palette = "GnBu",
+  binned = TRUE,
+  fill_limits = c(0, 3000),
+  fill_breaks = c(125, 250, 500, 1000, 2000),
+  legend_title = expression(Area~(m^2/person)),
+  legend_position = "bottom",
+  legend_width = 0.75, 
+  legend_text_size = 6,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+plot_map_panels(list(p4, p5), ncol = 2)
+
+```
+
+The importance of banana and plantain is shown in @fig-banana_plantain_production_share as its share of the total cropland in each state (a) or the crop harvest area per person (b). 
+
+When comparing the share of total cropland in  Edo and Kwara states (@tbl-banana_plantain_top_5_share-1), banana and plantain are more important in Edo than in Kwara. However, when we take into account the population in each state  (@tbl-banana_plantain_top_5_share-1) this situation is reversed.
+
+```{r}
+#| label: tbl-banana_plantain_top_5_share
+#| tbl-cap: "Top 5 states Banana/Plantain (2024)"
+#| tbl-subcap:
+#|   - "Cropland Share"
+#|   - "Per capita Area"
+#| layout-ncol: 2
+#| layout-valign: top
+#| tbl-pos: "H" 
+
+kable(arrange(top_n(select(df_crop_area_share, adm1_ref_name, plantain_banana_share_2024), 5, plantain_banana_share_2024), desc(plantain_banana_share_2024)), col.names = c("State", "Share (%)"), booktabs = T)
+
+kable(arrange(top_n(select(df_crop_area_pc, adm1_ref_name, plantain_banana_pc_2024), 5, plantain_banana_pc_2024), desc(plantain_banana_pc_2024)), col.names = c("State", "Area (m²/person)"), booktabs = T)
+
+```
+
+```{=latex}
+\clearpage
+```
+
+## Cassava
+
+```{r}
+#| label: fig-cassava_production
+#| fig-cap: "Cassava (2022) (a) Harvested area, (b) Production, (c) Yield."
+#| fig-height: 2.5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p1 <- plot_map(
+  vect_cassava_2022,
+  fill = h_000,
+  binned = TRUE,
+  palette = "BuPu",
+  fill_limits = c(0, 2000),
+  fill_breaks = c(50, 100, 250, 500, 1000),
+  legend_title = "Area ('000 ha)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  north_arrow = FALSE
+)
+
+p2 <- plot_map(
+  vect_cassava_2022,
+  fill = p_000,
+  palette = "YlOrRd",
+  binned = TRUE,
+  fill_limits = c(0, 3000),
+  fill_breaks = c(125, 250, 500, 1000, 2000),
+  legend_title = "Production ('000 t)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+p3 <- plot_map(
+  vect_cassava_2022,
+  fill = y_000,
+  palette = "YlGn",
+  binned = TRUE,
+  fill_limits = c(0, 30),
+  fill_breaks = c(1, 2, 5, 10),
+  legend_title = "Yield (t/ha)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
+
+```
+
+Cassava is produced throughout most of Nigeria, but is particularly important in Benue, Oyo and Delta states (@fig-cassava_production (a & b)). The yield of cassava is particularly high in Akwa Ibom state (@tbl-cassava_top_5-3), although the state where cassava has the highest share is Rivers (@tbl-cassava_top_5_share-1).
+
+
+```{r}
+#| label: tbl-cassava_top_5
+#| tbl-cap: "Top 5 states Cassava (2022)"
+#| tbl-subcap:
+#|   - "Harvested Area"
+#|   - "Production"
+#|   - "Yield"
+#| layout-ncol: 3
+#| layout-valign: top
+#| tbl-pos: "H" 
+
+kable(arrange(top_n(select(as.data.frame(vect_cassava_2022), adm1_ref_name, h_000), 5, h_000), desc(h_000)), col.names = linebreak(c("State", "Harvested\nArea ('000 ha)")), booktabs = T) 
+
+kable(arrange(top_n(select(as.data.frame(vect_cassava_2022), adm1_ref_name, p_000), 5, p_000), desc(p_000)), col.names = linebreak(c("State", "Production\n('000 t)")), booktabs = T) 
+
+kable(arrange(top_n(select(as.data.frame(vect_cassava_2022), adm1_ref_name, y_000), 5, y_000), desc(y_000)), col.names = linebreak(c("State", "Yield\n(t/ha")), booktabs = T)
+
+```
+
+```{r}
+#| label: fig-cassava_production_share
+#| fig-cap: "Cassava (2022) (a) Cropland Share, (b) Per-capita share."
+#| fig-height: 3.5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p4 <- plot_map(
+  vect_crop_area_share,
+  fill = cassava_share_2022,
+  palette = "RdPu",
+  binned = TRUE,
+  fill_limits = c(0, 100),
+  fill_breaks = c(5, 10, 20, 50),
+  legend_title = "Share (%)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 6,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+p5 <- plot_map(
+  vect_crop_area_pc,
+  fill = cassava_pc_2022,
+  palette = "GnBu",
+  binned = TRUE,
+  fill_limits = c(0, 3000),
+  fill_breaks = c(125, 250, 500, 1000, 2000),
+  legend_title = expression(Area~(m^2/person)),
+  legend_position = "bottom",
+  legend_width = 0.75, 
+  legend_text_size = 6,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+plot_map_panels(list(p4, p5), ncol = 2)
+
+```
+
+@fig-cassava_production (d) highlights the importance of cassava in the south of Nigeria. However, these states are quite populous and states further north such as Benue and Nasarawa actually have a greater area of cassava production per person (@tbl-cassava_top_5_share-2), and therefore more likelihood of a surplus for marketing.
+
+```{r}
+#| label: tbl-cassava_top_5_share
+#| tbl-cap: "Top 5 states Cassava (2022)"
+#| tbl-subcap:
+#|   - "Cropland Share"
+#|   - "Per capita Area"
+#| layout-ncol: 2
+#| layout-valign: top
+#| tbl-pos: "H"
+
+kable(arrange(top_n(select(df_crop_area_share, adm1_ref_name, cassava_share_2022), 5, cassava_share_2022), desc(cassava_share_2022)), col.names = c("State", "Share (%)"), booktabs = T)
+
+kable(arrange(top_n(select(df_crop_area_pc, adm1_ref_name, cassava_pc_2022), 5, cassava_pc_2022), desc(cassava_pc_2022)), col.names = c("State", "Area (m²/person)"), booktabs = T)
+
+```
+
+```{=latex}
+\clearpage
+```
+
+
+## Cowpea
+
+```{r}
+#| label: fig-cowpea_production
+#| fig-cap: "Cowpea (2022) (a) Harvested area, (b) Production, (c) Yield."
+#| fig-height: 2.5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p1 <- plot_map(
+  vect_cowpea_2022,
+  fill = h_000,
+  binned = TRUE,
+  palette = "BuPu",
+  fill_limits = c(0, 2000),
+  fill_breaks = c(50, 100, 250, 500, 1000),
+  legend_title = "Area ('000 ha)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  north_arrow = FALSE
+)
+
+p2 <- plot_map(
+  vect_cowpea_2022,
+  fill = p_000,
+  palette = "YlOrRd",
+  binned = TRUE,
+  fill_limits = c(0, 3000),
+  fill_breaks = c(125, 250, 500, 1000, 2000),
+  legend_title = "Production ('000 t)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+p3 <- plot_map(
+  vect_cowpea_2022,
+  fill = y_000,
+  palette = "YlGn",
+  binned = TRUE,
+  fill_limits = c(0, 30),
+  fill_breaks = c(1, 2, 5, 10),
+  legend_title = "Yield (t/ha)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
+
+```
+
+
+Cowpea is produced almost exclusively in northern Nigeria (@fig-cowpea_production (a)). It is particularly important in the northern guinea and sudan savanna agro-ecological zones, especially in Kano, Bauchi and Niger states (@tbl-cowpea_top_5-1).
+
+The yields do not vary considerably (@tbl-cowpea_top_5-3) so the spatial pattern of production (@fig-cowpea_production (b)) mirrors the harvested area.
+
+
+```{r}
+#| label: tbl-cowpea_top_5
+#| tbl-cap: "Top 5 states Cowpea (2022)"
+#| tbl-subcap:
+#|   - "Harvested Area"
+#|   - "Production"
+#|   - "Yield"
+#| layout-ncol: 3
+#| layout-valign: top
+#| tbl-pos: "H" 
+
+kable(arrange(top_n(select(as.data.frame(vect_cowpea_2022), adm1_ref_name, h_000), 5, h_000), desc(h_000)), col.names = linebreak(c("State", "Harvested\nArea ('000 ha)")), booktabs = T) 
+
+kable(arrange(top_n(select(as.data.frame(vect_cowpea_2022), adm1_ref_name, p_000), 5, p_000), desc(p_000)), col.names = linebreak(c("State", "Production\n('000 t)")), booktabs = T) 
+
+kable(arrange(top_n(select(as.data.frame(vect_cowpea_2022), adm1_ref_name, y_000), 5, y_000), desc(y_000)), col.names = linebreak(c("State", "Yield\n(t/ha")), booktabs = T)
+
+```
+
+
+```{r}
+#| label: fig-cowpea_production_share
+#| fig-cap: "Cowpea (2022) (a) Cropland Share, (b) Per-capita share."
+#| fig-height: 3.5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p4 <- plot_map(
+  vect_crop_area_share,
+  fill = cowpea_share_2022,
+  palette = "RdPu",
+  binned = TRUE,
+  fill_limits = c(0, 100),
+  fill_breaks = c(5, 10, 20, 50),
+  legend_title = "Share (%)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 6,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+p5 <- plot_map(
+  vect_crop_area_pc,
+  fill = cowpea_pc_2022,
+  palette = "GnBu",
+  binned = TRUE,
+  fill_limits = c(0, 3000),
+  fill_breaks = c(125, 250, 500, 1000, 2000),
+  legend_title = expression(Area~(m^2/person)),
+  legend_position = "bottom",
+  legend_width = 0.75, 
+  legend_text_size = 6,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+plot_map_panels(list(p4, p5), ncol = 2)
+
+```
+
+
+The share of cowpea in states' cropland is particularly significant in the sudan savanna and sahel agro-ecologies (@fig-cowpea_production_share (a)). Yobe in north-eastern Nigeria is the state with the highest per capita area of cowpea (@tbl-cowpea_top_5_share-2).
+
+
+```{r}
+#| label: tbl-cowpea_top_5_share
+#| tbl-cap: "Top 5 states Cowpea (2022)"
+#| tbl-subcap:
+#|   - "Cropland Share"
+#|   - "Per capita Area"
+#| layout-ncol: 2
+#| layout-valign: top
+#| tbl-pos: "H"
+
+kable(arrange(top_n(select(df_crop_area_share, adm1_ref_name, cowpea_share_2022), 5, cowpea_share_2022), desc(cowpea_share_2022)), col.names = c("State", "Share (%)"), booktabs = T)
+
+kable(arrange(top_n(select(df_crop_area_pc, adm1_ref_name, cowpea_pc_2022), 5, cowpea_pc_2022), desc(cowpea_pc_2022)), col.names = c("State", "Area (m²/person)"), booktabs = T)
+
+```
+
+```{=latex}
+\clearpage
+```
+
+
+## Maize
+
+```{r}
+#| label: fig-maize_production
+#| fig-cap: "Maize (2022) (a) Harvested area, (b) Production, (c) Yield."
+#| fig-height: 2.5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p1 <- plot_map(
+  vect_maize_2022,
+  fill = h_000,
+  binned = TRUE,
+  palette = "BuPu",
+  fill_limits = c(0, 2000),
+  fill_breaks = c(50, 100, 250, 500, 1000),
+  legend_title = "Area ('000 ha)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  north_arrow = FALSE
+)
+
+p2 <- plot_map(
+  vect_maize_2022,
+  fill = p_000,
+  palette = "YlOrRd",
+  binned = TRUE,
+  fill_limits = c(0, 3000),
+  fill_breaks = c(125, 250, 500, 1000, 2000),
+  legend_title = "Production ('000 t)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+p3 <- plot_map(
+  vect_maize_2022,
+  fill = y_000,
+  palette = "YlGn",
+  binned = TRUE,
+  fill_limits = c(0, 30),
+  fill_breaks = c(1, 2, 5, 10),
+  legend_title = "Yield (t/ha)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
+
+```
+
+
+Maize is the most widely produced crop within Nigeria (@fig-maize_production (a)). The state with the largest harvested area in 2022 was Kaduna (@tbl-maize_top_5-1).
+
+Production patterns are similar (@fig-maize_production (b)), given the small range in average yields (@tbl-maize_top_5-3).
+
+```{r}
+#| label: tbl-maize_top_5
+#| tbl-cap: "Top 5 states Maize (2022)"
+#| tbl-subcap:
+#|   - "Harvested Area"
+#|   - "Production"
+#|   - "Yield"
+#| layout-ncol: 3
+#| layout-valign: top
+#| tbl-pos: "H" 
+
+kable(arrange(top_n(select(as.data.frame(vect_maize_2022), adm1_ref_name, h_000), 5, h_000), desc(h_000)), col.names = linebreak(c("State", "Harvested\nArea ('000 ha)")), booktabs = T) 
+
+kable(arrange(top_n(select(as.data.frame(vect_maize_2022), adm1_ref_name, p_000), 5, p_000), desc(p_000)), col.names = linebreak(c("State", "Production\n('000 t)")), booktabs = T) 
+
+kable(arrange(top_n(select(as.data.frame(vect_maize_2022), adm1_ref_name, y_000), 5, y_000), desc(y_000)), col.names = linebreak(c("State", "Yield\n(t/ha")), booktabs = T)
+
+```
+
+```{r}
+#| label: fig-maize_production_share
+#| fig-cap: "Maize (2022) (a) Cropland Share, (b) Per-capita share."
+#| fig-height: 3.5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p4 <- plot_map(
+  vect_crop_area_share,
+  fill = maize_share_2022,
+  palette = "RdPu",
+  binned = TRUE,
+  fill_limits = c(0, 100),
+  fill_breaks = c(5, 10, 20, 50),
+  legend_title = "Share (%)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 6,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+p5 <- plot_map(
+  vect_crop_area_pc,
+  fill = maize_pc_2022,
+  palette = "GnBu",
+  binned = TRUE,
+  fill_limits = c(0, 3000),
+  fill_breaks = c(125, 250, 500, 1000, 2000),
+  legend_title = expression(Area~(m^2/person)),
+  legend_position = "bottom",
+  legend_width = 0.75, 
+  legend_text_size = 6,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+plot_map_panels(list(p4, p5), ncol = 2)
+
+```
+
+
+Maize is the crop with the highest share of cropland for most states in northern and central Nigeria (@fig-maize_production_share (a)), but is also particularly high for southern states like Lagos (@tbl-maize_top_5_share-1).
+
+Surplus production might be more restricted to states like Taraba that have a higher per capita area of maize harvested area (tbl-maize_top_5_share-2), depending on consumption levels.
+
+```{r}
+#| label: tbl-maize_top_5_share
+#| tbl-cap: "Top 5 states Maize (2022)"
+#| tbl-subcap:
+#|   - "Cropland Share"
+#|   - "Per capita Area"
+#| layout-ncol: 2
+#| layout-valign: top
+#| tbl-pos: "H"
+
+kable(arrange(top_n(select(df_crop_area_share, adm1_ref_name, maize_share_2022), 5, maize_share_2022), desc(maize_share_2022)), col.names = c("State", "Share (%)"), booktabs = T)
+
+kable(arrange(top_n(select(df_crop_area_pc, adm1_ref_name, maize_pc_2022), 5, maize_pc_2022), desc(maize_pc_2022)), col.names = c("State", "Area (m²/person)"), booktabs = T)
+
+```
+
+```{=latex}
+\clearpage
+```
+
+
+## Rice
+
+```{r}
+#| label: fig-rice_production
+#| fig-cap: "Rice (2024) (a) Harvested area, (b) Production, (c) Yield."
+#| fig-height: 2.5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p1 <- plot_map(
+  vect_rice_2024,
+  fill = h_000,
+  binned = TRUE,
+  palette = "BuPu",
+  fill_limits = c(0, 2000),
+  fill_breaks = c(50, 100, 250, 500, 1000),
+  legend_title = "Area ('000 ha)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  north_arrow = FALSE
+)
+
+p2 <- plot_map(
+  vect_rice_2024,
+  fill = p_000,
+  palette = "YlOrRd",
+  binned = TRUE,
+  fill_limits = c(0, 3000),
+  fill_breaks = c(125, 250, 500, 1000, 2000),
+  legend_title = "Production ('000 t)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+p3 <- plot_map(
+  vect_rice_2024,
+  fill = y_000,
+  palette = "YlGn",
+  binned = TRUE,
+  fill_limits = c(0, 30),
+  fill_breaks = c(1, 2, 5, 10),
+  legend_title = "Yield (t/ha)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
+
+```
+
+Rice is an important crop, but the harvested area (@fig-rice_production (a)) is still small compared to other grains like maize and to cassava. The states with the largest harvested areas and production are those along the Niger and Benue rivers in northern Nigeria (@tbl-rice_top_5-2). 
+
+```{r}
+#| label: tbl-rice_top_5
+#| tbl-cap: "Top 5 states Rice (2024)"
+#| tbl-subcap:
+#|   - "Harvested Area"
+#|   - "Production"
+#|   - "Yield"
+#| layout-ncol: 3
+#| layout-valign: top
+#| tbl-pos: "H" 
+
+kable(arrange(top_n(select(as.data.frame(vect_rice_2024), adm1_ref_name, h_000), 5, h_000), desc(h_000)), col.names = linebreak(c("State", "Harvested\nArea ('000 ha)")), booktabs = T) 
+
+kable(arrange(top_n(select(as.data.frame(vect_rice_2024), adm1_ref_name, p_000), 5, p_000), desc(p_000)), col.names = linebreak(c("State", "Production\n('000 t)")), booktabs = T) 
+
+kable(arrange(top_n(select(as.data.frame(vect_rice_2024), adm1_ref_name, y_000), 5, y_000), desc(y_000)), col.names = linebreak(c("State", "Yield\n(t/ha")), booktabs = T)
+
+```
+
+```{r}
+#| label: fig-rice_production_share
+#| fig-cap: "Rice (2024) (a) Cropland Share, (b) Per-capita share."
+#| fig-height: 3.5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p4 <- plot_map(
+  vect_crop_area_share,
+  fill = rice_share_2024,
+  palette = "RdPu",
+  binned = TRUE,
+  fill_limits = c(0, 100),
+  fill_breaks = c(5, 10, 20, 50),
+  legend_title = "Share (%)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 6,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+p5 <- plot_map(
+  vect_crop_area_pc,
+  fill = rice_pc_2024,
+  palette = "GnBu",
+  binned = TRUE,
+  fill_limits = c(0, 3000),
+  fill_breaks = c(125, 250, 500, 1000, 2000),
+  legend_title = expression(Area~(m^2/person)),
+  legend_position = "bottom",
+  legend_width = 0.75, 
+  legend_text_size = 6,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+plot_map_panels(list(p4, p5), ncol = 2)
+
+```
+
+Kano state has a considerably higher average rice yield than the other states (@tbl-rice_top_5-3), but competition from other crops means that rice is not as important in Kano as in Kebbi, Kogi and Adamawa (@tbl-rice_top_5_share-1). When the population of the states is considered we see again that the riverine central states have the greatest harvested area of rice per person (@fig-rice_production_share (b)).
+
+```{r}
+#| label: tbl-rice_top_5_share
+#| tbl-cap: "Top 5 states Rice (2024)"
+#| tbl-subcap:
+#|   - "Cropland Share"
+#|   - "Per capita Area"
+#| layout-ncol: 2
+#| layout-valign: top
+#| tbl-pos: "H"
+
+kable(arrange(top_n(select(df_crop_area_share, adm1_ref_name, rice_share_2024), 5, rice_share_2024), desc(rice_share_2024)), col.names = c("State", "Share (%)"), booktabs = T)
+
+kable(arrange(top_n(select(df_crop_area_pc, adm1_ref_name, rice_pc_2024), 5, rice_pc_2024), desc(rice_pc_2024)), col.names = c("State", "Area (m²/person)"), booktabs = T)
+
+```
+
+
+```{=latex}
+\clearpage
+```
+
+
+## Sorghum
+
+```{r}
+#| label: fig-sorghum_production
+#| fig-cap: "Sorghum (2024) (a) Harvested area, (b) Production, (c) Yield."
+#| fig-height: 2.5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p1 <- plot_map(
+  vect_sorghum_2024,
+  fill = h_000,
+  binned = TRUE,
+  palette = "BuPu",
+  fill_limits = c(0, 2000),
+  fill_breaks = c(50, 100, 250, 500, 1000),
+  legend_title = "Area ('000 ha)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  north_arrow = FALSE
+)
+
+p2 <- plot_map(
+  vect_sorghum_2024,
+  fill = p_000,
+  palette = "YlOrRd",
+  binned = TRUE,
+  fill_limits = c(0, 3000),
+  fill_breaks = c(125, 250, 500, 1000, 2000),
+  legend_title = "Production ('000 t)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+p3 <- plot_map(
+  vect_sorghum_2024,
+  fill = y_000,
+  palette = "YlGn",
+  binned = TRUE,
+  fill_limits = c(0, 30),
+  fill_breaks = c(1, 2, 5, 10),
+  legend_title = "Yield (t/ha)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
+
+```
+
+Sorghum production is limited to northern and central Nigeria (@fig-sorghum_production (a)). The state with the largest harvested area in 2024 was Kano, followed by Nasarawa and Bauchi (@tbl-sorghum_top_5-1). These same states also have the highest production (@tbl-sorghum_top_5-2) due to very consistent average yields across states (@fig-sorghum_production (c)).
+
+
+```{r}
+#| label: tbl-sorghum_top_5
+#| tbl-cap: "Top 5 states Sorghum (2024)"
+#| tbl-subcap:
+#|   - "Harvested Area"
+#|   - "Production"
+#|   - "Yield"
+#| layout-ncol: 3
+#| layout-valign: top
+#| tbl-pos: "H" 
+
+kable(arrange(top_n(select(as.data.frame(vect_sorghum_2024), adm1_ref_name, h_000), 5, h_000), desc(h_000)), col.names = linebreak(c("State", "Harvested\nArea ('000 ha)")), booktabs = T) 
+
+kable(arrange(top_n(select(as.data.frame(vect_sorghum_2024), adm1_ref_name, p_000), 5, p_000), desc(p_000)), col.names = linebreak(c("State", "Production\n('000 t)")), booktabs = T) 
+
+kable(arrange(top_n(select(as.data.frame(vect_sorghum_2024), adm1_ref_name, y_000), 5, y_000), desc(y_000)), col.names = linebreak(c("State", "Yield\n(t/ha")), booktabs = T)
+
+```
+
+
+```{r}
+#| label: fig-sorghum_production_share
+#| fig-cap: "Sorghum (2024) (a) Cropland Share, (b) Per-capita share."
+#| fig-height: 3.5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p4 <- plot_map(
+  vect_crop_area_share,
+  fill = sorghum_share_2024,
+  palette = "RdPu",
+  binned = TRUE,
+  fill_limits = c(0, 100),
+  fill_breaks = c(5, 10, 20, 50),
+  legend_title = "Share (%)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 6,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+p5 <- plot_map(
+  vect_crop_area_pc,
+  fill = sorghum_pc_2024,
+  palette = "GnBu",
+  binned = TRUE,
+  fill_limits = c(0, 3000),
+  fill_breaks = c(125, 250, 500, 1000, 2000),
+  legend_title = expression(Area~(m^2/person)),
+  legend_position = "bottom",
+  legend_width = 0.75, 
+  legend_text_size = 6,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+plot_map_panels(list(p4, p5), ncol = 2)
+
+```
+
+Sorghum's share of cropland is quite high across much of northern and eastern Nigeria, except in Niger and FCT (@fig-sorghum_production_share (a)). The state with the highest per capita area of sorghum is Nasarawa, followed by Taraba and Gombe (@tbl-sorghum_top_5_share-2)
+
+```{r}
+#| label: tbl-sorghum_top_5_share
+#| tbl-cap: "Top 5 states Sorghum (2024)"
+#| tbl-subcap:
+#|   - "Cropland Share"
+#|   - "Per capita Area"
+#| layout-ncol: 2
+#| layout-valign: top
+#| tbl-pos: "H"
+
+kable(arrange(top_n(select(df_crop_area_share, adm1_ref_name, sorghum_share_2024), 5, sorghum_share_2024), desc(sorghum_share_2024)), col.names = c("State", "Share (%)"), booktabs = T)
+
+kable(arrange(top_n(select(df_crop_area_pc, adm1_ref_name, sorghum_pc_2024), 5, sorghum_pc_2024), desc(sorghum_pc_2024)), col.names = c("State", "Area (m²/person)"), booktabs = T)
+
+```
+
+```{=latex}
+\clearpage
+```
+
+
+## Sweet Potato
+
+```{r}
+#| label: fig-spot_production
+#| fig-cap: "Sweet Potato (2022) (a) Harvested area, (b) Production, (c) Yield."
+#| fig-height: 2.5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p1 <- plot_map(
+  vect_spot_2022,
+  fill = h_000,
+  binned = TRUE,
+  palette = "BuPu",
+  fill_limits = c(0, 2000),
+  fill_breaks = c(50, 100, 250, 500, 1000),
+  legend_title = "Area ('000 ha)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  north_arrow = FALSE
+)
+
+p2 <- plot_map(
+  vect_spot_2022,
+  fill = p_000,
+  palette = "YlOrRd",
+  binned = TRUE,
+  fill_limits = c(0, 3000),
+  fill_breaks = c(125, 250, 500, 1000, 2000),
+  legend_title = "Production ('000 t)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+p3 <- plot_map(
+  vect_spot_2022,
+  fill = y_000,
+  palette = "YlGn",
+  binned = TRUE,
+  fill_limits = c(0, 30),
+  fill_breaks = c(1, 2, 5, 10),
+  legend_title = "Yield (t/ha)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
+
+```
+
+Sweet Potato is grown throughout Nigeria (@fig-spot_production (a)), but the total harvested area is very small (@tbl-spot_top_5-1) compared to grains and other roots and tubers, such as cassava. The states with the largest harvested area in 2022 were Kano and Kaduna. These were also the states with the largest production (@fig-spot_production (b)).
+
+```{r}
+#| label: tbl-spot_top_5
+#| tbl-cap: "Top 5 states Sweet Potato (2022)"
+#| tbl-subcap:
+#|   - "Harvested Area"
+#|   - "Production"
+#|   - "Yield"
+#| layout-ncol: 3
+#| layout-valign: top
+#| tbl-pos: "H" 
+
+kable(arrange(top_n(select(as.data.frame(vect_spot_2022), adm1_ref_name, h_000), 5, h_000), desc(h_000)), col.names = linebreak(c("State", "Harvested\nArea ('000 ha)")), booktabs = T) 
+
+kable(arrange(top_n(select(as.data.frame(vect_spot_2022), adm1_ref_name, p_000), 5, p_000), desc(p_000)), col.names = linebreak(c("State", "Production\n('000 t)")), booktabs = T) 
+
+kable(arrange(top_n(select(as.data.frame(vect_spot_2022), adm1_ref_name, y_000), 5, y_000), desc(y_000)), col.names = linebreak(c("State", "Yield\n(t/ha")), booktabs = T)
+
+```
+
+
+```{r}
+#| label: fig-spot_production_share
+#| fig-cap: "Sweet Potato (2022) (a) Cropland Share, (b) Per-capita share."
+#| fig-height: 3.5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p4 <- plot_map(
+  vect_crop_area_share,
+  fill = spot_share_2022,
+  palette = "RdPu",
+  binned = TRUE,
+  fill_limits = c(0, 100),
+  fill_breaks = c(5, 10, 20, 50),
+  legend_title = "Share (%)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 6,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+p5 <- plot_map(
+  vect_crop_area_pc,
+  fill = spot_pc_2022,
+  palette = "GnBu",
+  binned = TRUE,
+  fill_limits = c(0, 3000),
+  fill_breaks = c(125, 250, 500, 1000, 2000),
+  legend_title = expression(Area~(m^2/person)),
+  legend_position = "bottom",
+  legend_width = 0.75, 
+  legend_text_size = 6,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+plot_map_panels(list(p4, p5), ncol = 2)
+
+```
+
+
+Sweet Potato never accounts for more than 5% of cropland in any state (@tbl-spot_top_5_share-1).
+The area per person is not greater than 100m^2^ in any state (@tbl-spot_top_5_share-2).
+
+
+```{r}
+#| label: tbl-spot_top_5_share
+#| tbl-cap: "Top 5 states Sweet Potato (2022)"
+#| tbl-subcap:
+#|   - "Cropland Share"
+#|   - "Per capita Area"
+#| layout-ncol: 2
+#| layout-valign: top
+#| tbl-pos: "H"
+
+
+kable(arrange(top_n(select(df_crop_area_share, adm1_ref_name, spot_share_2022), 5, spot_share_2022), desc(spot_share_2022)), col.names = c("State", "Share (%)"), booktabs = T)
+
+kable(arrange(top_n(select(df_crop_area_pc, adm1_ref_name, spot_pc_2022), 5, spot_pc_2022), desc(spot_pc_2022)), col.names = c("State", "Area (m²/person)"), booktabs = T)
+
+
+```
+
+
+```{=latex}
+\clearpage
+```
+
+
+## Crop Production Index
+
+Two indicators are used to generate the production index (used in the Biofortification Priority Index) for states within Nigeria. These are the share of area harvested and per‐capita area harvested (see above).
+
+$$PI = {0.5 * PCAH^r}+ {0.5 * SHA^r}$$ {#eq-PI}
+Where: 
+
+- $PI$ is the Production Index for a specific crop
+- $PCAH^r$ is the rescaled Per capita area harvested
+- $SHA^r$ is the rescaled share of the cropland
+
+
+::: {.callout-note title="Rescaling"}
+All variables are rescaled to a range between 0 and 1 by applying the formula in @eq-rescale1
+
+$$V_r = \frac{V_a – V_{min}} {V_{max} – V_{min}}$$ {#eq-rescale1} 
+
+Where: 
+
+- $V_r$ is the rescaled value 
+- $V_a$ is the actual value 
+- $V_{min}$ is the minimum value 
+- $V_{max}$ is the maximum value
+
+:::
+
+The Production Index is unit less, and is useful for understanding the spatial patterns of the production of a single crop. These patterns are often masked when we use a common scale to compare crops - such as in @fig-spot_production_share. Because the sub components were rescaled the production indices cannot be compared across crops. 
+
+@fig-PI_compare shows the Production Index for each crop. These show where production is important and where we might expect surplus production.
+
+However, the index does not incorporate the **volume** of production, so it is possible that states with a large harvest area but with low productivity might have a higher Production Index than a state with high yields but a lower harvest area.
+
+
+```{r}
+#| label: fig-PI_compare
+#| fig-cap: "Production Index (PI) (2022-24) by crop"
+#| fig-height: 8
+#| fig-width: 7
+ 
+maps <- list(
+  "Banana/Plantain" = vect_state_geo_plantain_banana_PI,
+  "Cassava" = vect_state_geo_cassava_PI,
+  "Cowpea"   = vect_state_geo_cowpea_PI,
+  "Maize" = vect_state_geo_maize_PI,
+  "Rice" = vect_state_geo_rice_PI,
+  "Sorghum " = vect_state_geo_sorghum_PI,
+  "Sweet Potato" = vect_state_geo_spot_PI
+  # ... up to 10
+)
+
+fills <- c("plantain_banana_PI",
+           "cassava_PI",
+           "cowpea_PI",
+           "maize_PI",
+           "rice_PI",
+           "sorghum_PI",
+           "spot_PI"
+           )   # same order as the list
+
+plot_map_grid(
+  maps,
+  fills = fills,
+  legend_title = "Production Index",
+  palette = "OrRd",
+  binned = TRUE,
+  fill_limits = limits_BPI,
+  fill_breaks = seq(0, 1, 0.2),
+  ncol = 3,
+  plot_background = F
+)
+
+```
+
+## Adoption of biofortified varieties
+
+Institutional factors such as access to extension services, markets, and credit are important and consistent determinants of the adoption of biofortified varieties (Samuel et al, 2024).
+They are also one of the few factors that has a clear geographical pattern, compared to say psychological and cognitive factors. Meanwhile, socio-economic factors have been shown to have inconsistent effects on the decision to adopt biofortified crop varieties.
+
+
+```{r}
+#| label: fig-access
+#| fig-cap: "Accessibility to cities > 20,000 inhabtants (minutes) - Nelson et al.(2019)"
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+
+rast_travel_time_to_cities_10_ng <- rast("E:/repos/published_atlas/data/raw/travel_time_to_cities_10_ng.tif")
+
+rast_travel_time_to_cities_10_ng <- terra::mask(rast_travel_time_to_cities_10_ng, vect_state_geo_plantain_banana_PI) 
+
+plot_map_raster(
+  rast_travel_time_to_cities_10_ng,
+  overlay = vect_state_geo_plantain_banana_PI,
+  palette = "YlGnBu",
+  binned = T,
+  fill_limits = c(0, 66000),
+  fill_breaks = c(15, 30, 60, 120, 240, 480, 960),
+  legend_title = "Time to City\n(minutes)",
+  # points = sites, point_colour = "black",
+  # point_label = site_name, label_repel = TRUE,
+  figure_frame = TRUE
+)
+
+```
+
+Accessibility to large towns is a proxy measure of access to extension services, credit and markets.
+@fig-access shows that most states in Nigeria have reasonably good access to service centres.
+The states with the best access tend to be in the southern zones (@tbl-access-1), as well as Kano in North West Nigeria. The states with the poorest access are in th Niger delta area, the more mountainous parts of eastern Nigeria like Taraba, or in the Sahel of Yobe in North East Nigeria (@tbl-access-2).
+
+```{r}
+#| label: tbl-access
+#| tbl-cap: "State average accessibility to cities > 20,000 inhabtants (minutes) - Nelson et al.(2019)"
+#| tbl-subcap:
+#|   - "Most accessible"
+#|   - "Least accessible"
+#| layout-ncol: 2
+#| layout-valign: top
+#| tbl-pos: "H"
+
+
+df_access_zonal <- zonal(rast_travel_time_to_cities_10_ng, vect_state_geo_plantain_banana_PI, fun="median", as.polygons = TRUE) |> as.data.frame() |> select(adm1_ref_name, travel_time_to_cities_10)
+
+kable(arrange(top_n(df_access_zonal, -5, travel_time_to_cities_10), travel_time_to_cities_10), col.names = c("State", "Median time (minutes)"), booktabs = T)
+
+kable(arrange(top_n(df_access_zonal, 5, travel_time_to_cities_10), desc(travel_time_to_cities_10)), col.names = c("State", "Median time (minutes)"), booktabs = T)
+
+
+```
+
+## Achieving target micronutrient content in biofortified crops
+
+Micronutrients follow a pathway from the soil, via the crop and the food product to humans. The factors that affect the amount of micronutrients that are utilised by the human body include the soil, the crop variety, the management of the crop, the processing of crops into food products, the preparation of food products in the home, the quantity consumed and the health of the individual (de Valença et al., 2017). 
+
+For instance Tadesse (2026) highlights the interactions among Genotype x Environment x Management in the micronutrient content of biofortified crops. The researchers showed that the micronutrient concentration depended on the use of zinc efficient wheat varieties, but also crucially on understanding the zinc status in the soil, and in managing the fertilisation (e.g. 4 Rs – source, time, rate and place).
+
+Management will be difficult to map over time, but there is some work on the micronutrient status of soils. There is an important distinction between the three nutrients that have been the focus of biofortification in Nigeria. There is strong evidence that soil zinc availability affects the concentration in edible crop tissues, and there is evidence of zinc depletion/nutrient mining in some Nigerian farming systems. Soil iron affects plant uptake, but the relationship between total soil Fe and grain Fe is considerably weaker than the relationship between plant-available Zn and grain Zn. Soil pH, organic matter, phosphorus and other factors strongly affect Fe availability. Meanwhile, there is no soil "vitamin A" pool that plants take up. Plants synthesize provitamin-A carotenoids. Soil fertility can affect carotenoid production indirectly—especially through nitrogen and overall plant nutrition—but variety/genotype and environment are much more important determinants.
+
+As a result we will only consider the spatial variation of soil zinc. Soil zinc availability affects root zinc uptake, which in turn has an impact on plant zinc status and ultimately the zinc in the grain. But the relationship is not linear, and once soil Zn is adequate, additional Zn does not necessarily result in proportional increases in grain Zn. 
+
+There are good indications of nutrient mining and spatial deficiencies, but Nigeria does not yet appear to have a sufficiently consistent national time series of soil micronutrient measurements to establish such a trend. The new Nigerian Soil Information System may eventually help considerably (Nigerian Farmers Soil Health Scheme, 2026). Instead we need to rely on continental scale models of soil properties like the iSDA datasets that build on the legacy of the African Soils information service (AfSIS) project.
+
+
+```{r}
+#| label: fig-zn_isda
+#| fig-cap: "Mehlich-3 extractable zinc, 0-20 cm"
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+
+rast_zn_isda_ng_class <- rast("E:/repos/published_atlas/data/raw/rast_zn_isda_ng_class.tif")
+
+rast_zn_isda_ng_class_masked <- terra::mask(rast_zn_isda_ng_class, vect_state_geo_plantain_banana_PI) 
+
+# plot_map_raster(rast_zn_isda_ng_class_masked, overlay = vect_state_geo_plantain_banana_PI,
+#                 palette = c("#fc8d62", "#8da0cb", "#66c2a5"),
+#                 legend_title = "Soil Zn (mg/kg)")
+
+pal = c("#fc8d62", "#8da0cb", "#66c2a5")
+
+
+vect_sites <- vect(tibble::tribble(~x,  ~y, ~site_type, 8.33833, 4.97667, "Calabar Sites", 8.43028,  11.77139, "Kura Sites"))
+terra::crs(vect_sites) <- "EPSG:4326"
+
+
+plot_map_raster(
+  rast_zn_isda_ng_class_masked,
+  overlay = vect_state_geo_plantain_banana_PI,
+  palette = pal,
+  legend_title = "Soil Zn (mg/kg)",
+  points = vect_sites,
+  point_colour = "black",
+  point_size = 1.5,
+  point_label = site_type,
+  label_repel = T,
+  label_size = 3,
+  figure_frame = TRUE
+)
+
+
+```
+
+Soil micronutrient maps at this scale are typically much less accurate than maps of pH or SOC. As a result we should treat the dataset (@fig-zn_isda) as a coarse indicator of relative Zn status rather than a precise prediction.
+
+A study in the Nigerian maize belt found very large spatial variation in soil Zn: available Zn ranged from 0.07 to 14 mg/kg, with a mean of 5.02 mg/kg. Importantly, the study found that adding Zn to the fertiliser regime increased maize yield and maintained/increased grain Zn relative to treatments where the higher yield would otherwise dilute grain zinc concentration (Aliyu et al., 2021). 
+
+In 20 field sites close to Calabar in Cross river state (@fig-zn_isda) Eteng and Asawalam (2018) found very low available Zn in acid soils used for maize, and Zn fertilization significantly increased maize growth and grain yield. This is an area that according to the iSDA map of soil zinc ought to have adequate levels.
+
+Meanwhile in Kura in northern Nigera Uba Umar (2026) found average soil zinc levels of 13.2 mg/kg, far in excess of the levels suggested in (@fig-zn_isda).
