@@ -20,6 +20,7 @@ suppressPackageStartupMessages({
   library(ggmultiglyph)
   library(DT)
   library(geojsonsf)
+  library(scales)
 })
 
 source(here::here("R", "map_theme.R"))
@@ -27,7 +28,7 @@ source(here::here("R", "plot_map.R"))
 source(here::here("R", "plot_map_raster.R"))
 source(here::here("R", "plot_map_grid.R"))
 source(here::here("R", "geom_tileglyph_function.R"))
-
+source(here::here("R", "tables.R"))
 
 # Project-wide defaults (change once, applies to every map) ---------------------
 map_crs <- 4326   # default projected CRS for your own data; adjust to your region
