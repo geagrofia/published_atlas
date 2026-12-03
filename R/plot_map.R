@@ -51,6 +51,9 @@ plot_map <- function(data,
                      ylim = NULL,
                      scale_bar = TRUE,
                      north_arrow = TRUE,
+                     random_colours = FALSE,   # TRUE = shuffle the palette colours across classes
+                     seed = 1,                 # change to get a different arrangement
+                     show_legend = TRUE,       # FALSE = no fill legend
                      legend_position = "right",
                      legend_width = NULL,       # cm: length of a horizontal colour bar / key width
                      legend_text_size = NULL,   # pt: size of the break labels
@@ -137,10 +140,31 @@ plot_map <- function(data,
                        mapping     = aes(fill = !!fill_quo),
                        colour      = outline_colour,
                        linewidth   = outline_width,
-                       show.legend = if (keep_empty_classes) TRUE else NA)
+                       show.legend = if (!show_legend) FALSE
+                       else if (keep_empty_classes) TRUE else NA
+                       )
     
     is_brewer <- length(palette) == 1 &&
       palette %in% rownames(RColorBrewer::brewer.pal.info)
+    
+    
+    if (discrete && random_colours) {
+      if (is.null(lv)) {
+        lv <- if (is.factor(vals)) levels(vals) else sort(unique(as.character(vals)))
+      }
+      n <- length(lv)
+      base <- if (is_brewer) {
+        RColorBrewer::brewer.pal(RColorBrewer::brewer.pal.info[palette, "maxcolors"], palette)
+      } else if (length(palette) > 1) {
+        palette
+      } else {
+        stop("`random_colours` needs a ColorBrewer name or a vector of colours.", call. = FALSE)
+      }
+      cols <- withr::with_seed(seed, sample(rep_len(base, max(n, length(base))), n))
+      palette <- stats::setNames(cols, lv)    # named palette: the manual scale below uses it
+    }
+    
+    
     
     fill_scale <- if (discrete) {
       if (length(palette) > 1) {
@@ -186,7 +210,10 @@ plot_map <- function(data,
                              name = legend_title, na.value = "grey85")
       }
     }
+    
     p <- p + fill_scale
+    if (!show_legend) p <- p + guides(fill = "none")
+    
   } else {
     p <- p + .geom_vec(data, fill = "grey90",
                        colour = outline_colour, linewidth = outline_width)
