@@ -6,6 +6,12 @@ source(here::here("R", "setup.R"))
 
 ```
 
+
+## Biofortified Crop Availability
+
+Atanasova
+
+
 In this chapter we identify the foods commonly consumed within specific geographies, and combine these foods to create a descriptive (rather than normative [e.g. @latinoSpatialVariationCost2024]) food basket for different types of households.
 
 The diversity of the food baskets are then mapped and the food basket displayed as a pictogram, allowing the identification of each food type.
