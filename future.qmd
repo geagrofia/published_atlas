@@ -1,3 +1,19 @@
-# Future {#sec-future}
+# Prospects for 2030 {#sec-future}
 
+```{r}
+#| include: false
+source(here::here("R", "setup.R"))
 
+```
+
+The CGIAR uses 2030 as the horizon for its current strategy, and it ties that date to the Sustainable Development Goals. CGIAR’s vision has long been linked to ending hunger by 2030, the SDG deadline. Using the same date lets it present its contribution as part of a shared global effort. 
+
+The 2021 CGIAR 2030 Research and Innovation Strategy (CGIAR System Organization, 2021) is delivered through 3-year Investment Plans, which set out the detailed objectives, targets, deliverables, and budgets for each CGIAR Initiative. The first was the 2022–24 Investment Prospectus. 
+
+A 2025–30 Research Portfolio now aims to strengthen delivery of the 2030 Strategy. It is therefore important that we consider the potential changes to the components of the biofortification prioritisation index in Nigeria between now and 2030.
+
+The climate crisis will affect biofortified crops in Nigeria, with possible impacts on production. But climate change is not the only factor that will have an effect on future impact of biofortification on micronutrient deficiency rates. 
+
+Other factors include changes in consumption patterns as a result of socio-economic development and urbanisation (e.g. Bairagi et al., 2022), the effect of soil health on crop micronutrient concentrations, and the effect of population on the targeting of interventions.
+
+Assessing these changes will provide users with an idea of what future interventions are required and where. This information is especially important for conventional crop breeding which can have long timeframes.
