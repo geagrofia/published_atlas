@@ -9,12 +9,151 @@ source(here::here("R", "setup.R"))
 
 ## Biofortified Crop Availability
 
-Atanasova
+There are no official estimates of the availability of biofortified crops in the markets of Nigeria. But there are some more limited studies.
+Atanasova et al, (2025), conducted market surveys specifically to quantify the availability of biofortifed crops in Nigeria. They selected three states: Kaduna in North West zone, Enugu in South East zone and Ogun in South West zone. They chose six Local Government Areas (LGA) per state, and within each LGA they surveyed an urban and a rural market.
+In each of the 12 markets they randomly selected at least five stalls and noted the availability of crop products.
 
 
-In this chapter we identify the foods commonly consumed within specific geographies, and combine these foods to create a descriptive (rather than normative [e.g. @latinoSpatialVariationCost2024]) food basket for different types of households.
+```{r}
+#| label: load_states
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
 
-The diversity of the food baskets are then mapped and the food basket displayed as a pictogram, allowing the identification of each food type.
+vect_state_geo <- vect("data/raw/nga_admin1_topo.topojson")
+crs(vect_state_geo) <- "epsg:4326"
+
+df_biofort_availability <- read.csv("data/raw/biofort_availability.csv")
+
+vect_biofort_availability <- left_join(vect_state_geo, df_biofort_availability, by = "adm1_ref_name")
+
+```
+
+```{r}
+#| label: fig-biofort_availablity
+#| fig-cap: "Availability in markets"
+#| fig-height: 4
+#| out-width: "100%"
+#| fig-pos: "H"
+
+maps <- list(
+  "Cassava bio"   = vect_biofort_availability,
+  "Cassava non-bio"   = vect_biofort_availability,
+  "Maize bio" = vect_biofort_availability,
+  "Maize non-bio" = vect_biofort_availability,
+  "Millet bio"   = vect_biofort_availability,
+  "Millet non-bio"   = vect_biofort_availability,
+  "Sweet Potato bio" = vect_biofort_availability,
+  "Sweet Potato non-bio" = vect_biofort_availability
+)
+
+fills <- c(
+  "cassava_bio_total_n",
+  "cassava_nonbio_total_n",
+  "maize_bio_total_n",
+  "maize_nonbio_total_n",
+  "millet_bio_total_n",
+  "millet_nonbio_total_n",
+  "spot_bio_total_n",
+  "spot_nonbio_total_n"
+) # same order as the list
+
+plot_map_grid(
+  maps,
+  fills = fills,
+  legend_title = "n",
+  palette = "BuGn",
+  binned = T,
+  fill_limits = c(0, 150),
+  fill_breaks = c(5, 10, 20, 50, 100),
+  ncol = 4,
+  plot_background = F,
+  extra = list(
+    list(
+      geom_spatvector_text(
+        data = vect_biofort_availability,
+        aes(label = cassava_bio_total_n),
+        size = 1.5,
+        check_overlap = FALSE
+      )
+    ),# panel 1
+    list(
+      geom_spatvector_text(
+        data = vect_biofort_availability,
+        aes(label = cassava_nonbio_total_n),
+        size = 1.5,
+        check_overlap = FALSE
+      )
+    ),# panel 2
+        list(
+      geom_spatvector_text(
+        data = vect_biofort_availability,
+        aes(label = maize_bio_total_n),
+        size = 1.5,
+        check_overlap = FALSE
+      )
+    ),# panel 3
+    list(
+      geom_spatvector_text(
+        data = vect_biofort_availability,
+        aes(label = maize_nonbio_total_n),
+        size = 1.5,
+        check_overlap = FALSE
+      )
+    ),# panel 4
+        list(
+      geom_spatvector_text(
+        data = vect_biofort_availability,
+        aes(label = millet_bio_total_n),
+        size = 1.5,
+        check_overlap = FALSE
+      )
+    ),# panel 5
+    list(
+      geom_spatvector_text(
+        data = vect_biofort_availability,
+        aes(label = millet_nonbio_total_n),
+        size = 1.5,
+        check_overlap = FALSE
+      )
+    ),# panel 6
+        list(
+      geom_spatvector_text(
+        data = vect_biofort_availability,
+        aes(label = spot_bio_total_n),
+        size = 1.5,
+        check_overlap = FALSE
+      )
+    ),# panel 7
+    list(
+      geom_spatvector_text(
+        data = vect_biofort_availability,
+        aes(label = spot_nonbio_total_n),
+        size = 1.5,
+        check_overlap = FALSE
+      )
+    )# panel 8
+  )
+)
+```
+
+Their results showed that biofortified cassava was only available in Enugu, whereas non-biofortified varieties were also found in Ogun (@fig-biofort_availablity). No cassava crop products were found in Kaduna. There are biofortified varieties of cassava which are adapted for the northern guinea savanna (FIG), but the findings are consistent with the lack of cassava retail markets in the 2008 FEWS NET report (FIG).
+
+In contrast, in Kaduna, over 100 instances of biofortified maize were found, but surprisingly no non-biofortified varieties. In Ogun, this situation was reversed with 143 instances of maize encountered, but no biofortified varieties.
+This may be due to the high intensity of releases of pro-Vitamin A maize varieties in the guinea savanna.
+Meanwhile in Enugu, just under a quarter of the 90 instances of maize were biofortified.
+
+Biofortified millet varieties are only adapted to the Sahel and Sudanian savanna agro-ecological zones. Many millet markets in northern Nigeria are for wholesale and the flows are cross-border or towards southern Nigeria (FEW NET, 2008). Millet retail is less common but it was still surprising that no instances of millet were found in the Kaduna markets. Both biofortified and non-biofortified varieties were being sold in Enugu markets. No millet was found in the Ogun state markets.
+
+Sweet Potato was very common in both Enugu and Ogun markets, however, no biofortified varieties were on sale in Ogun. In Enugu 19 instances of orange flesh sweet potato were found, although these were outnumbered by non-biofortied varieties. Sweet Potato was not on sale in the Kaduna markets.
+
+The study also considered accessibility by comparing the sale prices of the biofortified crops and non-biofortified varieties in the same markets. This was only possible for the Enugu markets where both types were found simultaneously. The authors saw that biofortified varieties of cassava, millet and sweet potato were almost twice as expensive as non-biofortified varieties, whereas vitamin A maize was substantially cheaper than conventional varieties.
+
+The study is a snapshot of the situation across Nigeria, but needs to be expanded across more states to confirm the spatial patterns.
+
+
+## Food baskets
 
 In Nigeria, a nutritious "food basket" approach to crops pairs everyday staples with biofortified and nutrient-dense varieties to combat micronutrient deficiencies like vitamin A, iron, and zinc.
 
@@ -27,7 +166,9 @@ A balanced Nigerian food basket also draws on broader domestic crops and complem
 • Vegetables, fruits, and animal foods: Leafy vegetables, fruits, palm oil, fish, poultry/meat, and dairy.
 
 A multi-crop food basket matters because combining starchy staples with legumes, vegetables, and biofortified varieties addresses multiple deficiencies at once (such as iron alongside vitamin A). Also different crops perform across different agro-ecological zones and seasons, reducing risk from localised crop shortfalls or price spikes.
+Information on crop products commonly consumed within specific geographies can be combined to create a descriptive (rather than normative [e.g. @latinoSpatialVariationCost2024]) food basket for different types of households.
 
+The diversity of the food baskets can be mapped and the food basket displayed as a pictogram, allowing the identification of each food type.
 
 ## Mapping Food baskets
 
@@ -69,15 +210,6 @@ In addition to the two indicators above we calculated descriptive statistical me
 
 lz_geo <- vect("D:/DatosProyecto/SpatialData/Africa/Pais/Nigeria/FEWS NET LZ/NG_LHZ_2018/NG_LHZ_2018.topojson")
 lz_geo$LZCODE <- as.factor(lz_geo$LZCODE)
-
-# col.par <- function(n) sample(seq(0.3, 1, length.out = 50), n)
-# cols <- rainbow(35, s = col.par(35), v = col.par(35))[sample(1:35, 35)]
-# 
-# ggplot(lz_geo) +
-#   geom_spatvector(aes(fill = LZCODE)) +
-#   scale_fill_manual(values = cols) +
-#   geom_spatvector_text(aes(label = LZCODE), size = 3) +
-#   labs(title = "FEWS NET 2018 Livelihood Zones")
 
 ```
 
