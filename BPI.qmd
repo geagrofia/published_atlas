@@ -1,4 +1,4 @@
-# Biofortification Priority Index for Nigeria {#sec-bpi}
+# Targeting Biofortification in Nigeria {#sec-bpi}
 
 
 ```{r}
