@@ -33,6 +33,10 @@ plot_map_raster <- function(r,
                             scale_bar = TRUE,
                             north_arrow = TRUE,
                             legend_position = "right",
+                            legend_width = NULL,        # cm: key width (length of a bottom colour bar)
+                            legend_height = NULL,       # cm: key height (length of a right-hand colour bar)
+                            legend_text_size = NULL,    # pt: size of the break/class labels
+                            legend_title_size = NULL,   # pt: size of the legend title
                             points = NULL,              # sf/SpatVector of points (must have a CRS)
                             point_by = NULL,            # unquoted column mapped to point colour
                             point_colour = "black",     # constant colour when point_by is not used
@@ -58,6 +62,7 @@ plot_map_raster <- function(r,
                             n_breaks = 5,
                             fill_limits = NULL,        # c(min, max) for consistent legends
                             fill_breaks = ggplot2::waiver(),
+                            fill_labels = ggplot2::waiver(),   # e.g. scales::comma
                             oob = scales::squish,
                             base_size = 9) {
   
@@ -150,25 +155,27 @@ plot_map_raster <- function(r,
   } else {
     if (length(palette) > 1) {
       scale_fill_gradientn(colours = palette, limits = fill_limits,
-                           breaks = fill_breaks, oob = oob,
+                           breaks = fill_breaks, labels = fill_labels, oob = oob,
                            name = legend_title, na.value = "transparent")
     } else if (is_brewer && binned) {
       scale_fill_fermenter(palette = palette, direction = direction,
                            n.breaks = n_breaks, limits = fill_limits,
-                           breaks = fill_breaks, oob = oob,
+                           breaks = fill_breaks, labels = fill_labels, oob = oob,
                            name = legend_title, na.value = "transparent")
     } else if (is_brewer) {
       scale_fill_distiller(palette = palette, direction = direction,
-                           limits = fill_limits, breaks = fill_breaks, oob = oob,
+                           limits = fill_limits, breaks = fill_breaks,
+                           labels = fill_labels, oob = oob,
                            name = legend_title, na.value = "transparent")
     } else if (binned) {
       scale_fill_viridis_b(option = palette, direction = direction,
                            n.breaks = n_breaks, limits = fill_limits,
-                           breaks = fill_breaks, oob = oob,
+                           breaks = fill_breaks, labels = fill_labels, oob = oob,
                            name = legend_title, na.value = "transparent")
     } else {
       scale_fill_viridis_c(option = palette, direction = direction,
-                           limits = fill_limits, breaks = fill_breaks, oob = oob,
+                           limits = fill_limits, breaks = fill_breaks,
+                           labels = fill_labels, oob = oob,
                            name = legend_title, na.value = "transparent")
     }
   }
@@ -301,6 +308,19 @@ plot_map_raster <- function(r,
     labs(title = title, subtitle = subtitle, caption = caption) +
     map_theme(base_size = base_size, axes = axes, grid = grid) +
     theme(legend.position = legend_position)
+  
+  if (!is.null(legend_width)) {
+    p <- p + theme(legend.key.width = unit(legend_width, "cm"))
+  }
+  if (!is.null(legend_height)) {
+    p <- p + theme(legend.key.height = unit(legend_height, "cm"))
+  }
+  if (!is.null(legend_text_size)) {
+    p <- p + theme(legend.text = element_text(size = legend_text_size))
+  }
+  if (!is.null(legend_title_size)) {
+    p <- p + theme(legend.title = element_text(size = legend_title_size))
+  }
   
   if (figure_frame) {
     p <- p + theme(
