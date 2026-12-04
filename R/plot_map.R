@@ -38,6 +38,7 @@ plot_map <- function(data,
                      fill_limits = NULL,
                      fill_breaks = ggplot2::waiver(),
                      fill_levels = NULL,   # all classes in legend order, e.g. c("Low", "Medium", "High")
+                     fill_labels = ggplot2::waiver(),   # e.g. scales::comma
                      oob = scales::squish,
                      keep_empty_classes = FALSE,   # TRUE = legend keys for classes absent from the data
                      legend_title = NULL,
@@ -188,21 +189,21 @@ plot_map <- function(data,
     } else {
       if (length(palette) > 1) {
         scale_fill_gradientn(colours = palette, limits = fill_limits,
-                             breaks = fill_breaks, oob = oob,
+                             breaks = fill_breaks, labels = fill_labels, oob = oob,
                              name = legend_title, na.value = "grey85")
       } else if (is_brewer && binned) {
         scale_fill_fermenter(palette = palette, direction = direction,
                              n.breaks = n_breaks, limits = fill_limits,
-                             breaks = fill_breaks, oob = oob,
+                             breaks = fill_breaks, labels = fill_labels, oob = oob,
                              name = legend_title, na.value = "grey85")
       } else if (is_brewer) {
         scale_fill_distiller(palette = palette, direction = direction,
-                             limits = fill_limits, breaks = fill_breaks, oob = oob,
+                             limits = fill_limits, breaks = fill_breaks, labels = fill_labels, oob = oob,
                              name = legend_title, na.value = "grey85")
       } else if (binned) {
         scale_fill_viridis_b(option = palette, direction = direction,
                              n.breaks = n_breaks, limits = fill_limits,
-                             breaks = fill_breaks, oob = oob,
+                             breaks = fill_breaks, labels = fill_labels, oob = oob,
                              name = legend_title, na.value = "grey85")
       } else {
         scale_fill_viridis_c(option = palette, direction = direction,
