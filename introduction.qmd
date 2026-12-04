@@ -9,15 +9,24 @@ source(here::here("R", "setup.R"))
 
 ```
 
-## Biofortification Theories of Change
+## Supporting decisions
 
-![Biofortification Theory of Change](E:/repos/published_atlas/figures/Crop Biofortification Theory of Change.png)
+The Biofortification Atlas is a decision support tool for a specific range of users. A single tool rarely provides support for all decisions for all users, who in the case of crop biofortification range from international donors to households planning meals. These users have different digital and literacy skills, access to digital devices and internet connectivity, and their decision timeframes vary considerably (Wen and Li, 2022, Zhai et al., 2020). But of most relevance are the spatial scales of the problems they face and the data available that can be compiled in an atlas.
 
-many questions are cross-cutting
+The three main user groups are:
+
+ - Federal and state governments of Nigeria
+ - International donor organisations investing in agriculture and development
+ - International and national agricultural research community
 
 
-![Biofortification Theory of Change 2](E:/repos/published_atlas/figures/CGIAR MELIAF Theory of Change Cycle.png)
+We have identified problems and questions for different kinds of actors involved in crop biofortification, and the decisions that they will make based on the answers they receive (@fig-toc). The questions are guided by crop biofortification theories of change (Johnson et al., 2015, Rodas-Moya et al., 2022, Friesen et al., 2024, Alioma et al., 2026), and the genetic innovation pipeline (in Lung'aho, 2025). 
 
+![Biofortification Theory of Change](E:/repos/published_atlas/figures/MELIAF Crop Biofortification Workflow.png){#fig-toc}
+
+The combination of *user x question x data x decision* has guided the development of the atlas by prioritising the users, the decisions and the kind of support that is currently lacking.
+
+The atlas therefore focuses on those problems and questions that have a spatial component with variation within Nigeria. The atlas builds on existing and well known spatial decision support tools, such as the Biofortification Priority Index.
 
 ### Targeting
 
@@ -65,6 +74,7 @@ The maps can help the CGIAR, NARS and other development partners to target the d
 	
 The atlas utilises maps of existing agricultural practices and crop performance to determine what target crops have the potential to be grown in target geographies. This information is also used to calculate a production index which is a component of a subnational BPI. The maps can be used by CGIAR, and NARS decision makers to prioritise crops that can be grown in target geographies.
 
+
 ### Variety release
 
 Product development comprises the breeding process within CGIAR centres and the national agricultural research system, from trait discovery to on-farm testing. This component of the breeding pipeline is assumed to use information from the demand assessment to inform on-farm testing location.
@@ -85,10 +95,7 @@ This decision to adopt is influenced by their past experience, their exposure to
 The crop must fit in farm/cropping system, and have desirable traits (yield, pest/disease resistance, drought tolerance, taste, cooking properties, colour, market demand, processing properties, micronutrient content).
 Some of these factors have spatial components which can be viewed in this atlas, but the farmers adoption decision process is unlikely to be aided by the maps. Instead the maps are useful for development partners to understand some of the contextual factors and identify some hurdles to adoption and sustained production.
 
-
 The same decision-makers also need to contemplate whether there are any specific obstacles to achieve desired nutrient levels in target crops in target geographies. The raw data will come from agronomic trials, reports and soil maps, but the atlas can combine these sources, to help direct investments in supplementary interventions such as agronomic biofortification 
-
-
 
 
 ### Consumption
@@ -103,206 +110,36 @@ Having made a decision to purchase a specific biofortified food product, the con
 
 ### Monitoring, Evaluation
 
-The final set of questions covers the evaluation of the development of a particular variety, or the whole crop biofortification programme. The questions asked here may not be directly relevant to specific value chain actors, but the answers will inform research managers and donors about the success of the variety and/or how to strengthen the various systems to increase impact and reduce micronutrient deficiencies.
+The final set of questions covers the evaluation of the development of a particular variety, or the whole crop biofortification programme. 
+The questions asked here may not be directly relevant to specific value chain actors, but the answers will inform research managers and donors about the success of the variety and/or how to strengthen the various systems to increase impact and reduce micronutrient deficiencies.
 
-What is the quantity of seeds of biofortified varieties being produced?	Seed producer interviews
+The proportion of crop products in the market that are biofortified, can be used by researchers and development partners to invest in marketing. This information can be obtained from market surveys, and if the survey design allows can be mapped over a wide area, allowing a spatial analysis.
 
-Surveys
+The amount of food, and proportion of individuals in target population groups who consumed food derived from biofortified can be mapped. This should be compared with pre-existing consumption patterns to assess the impact of production and marketing investments. Complementary indicators are the changes in prevalence of Dietary Diversity or Diet Quality Scores.
 
-Estimates of Farmer Saved Seeds
-		Strengthen the seed system
-	Development partners (public sector, NGOs, humanitarian organisations)
+Finally, the atlas can show proportion of individuals in target population group whose micronutrient intake status shifts from inadequate to adequate. Attributing these changes due to the consumption of biofortified foods can be achieved if consumption indicators are also collected.
 
-NARS
+There are another group of questions and decisions for which the atlas could be useful, but is currently not able to address, due to lack of data.
 
-Seed producers
+Quantifying the multiplication of biofortified planting material, the location of seed and the proportion of farm households that acquire them, can be used to make investments to strengthen the seed system. These investments may be strategic, and of interest to governments and advocacy organisations, or more local for development partners (public sector, NGOs, humanitarian organisations), seed producers, and indeed for farmers and farmer organisations.
 
-Seed Equal
+The proportion of producers growing biofortified varieties, and the harvested area in the target production geographies are key indicators of the success of efforts to develop and distribute varieties of crops with traits desirable to producers. Currently the sources of data are estimates based on available seed, rather than household surveys. This information is key to strengthen the seed and extension systems.
 
-What is the proportion of farm households that acquired biofortified planting material?	Listing survey		Strengthen the seed system
-
-	Development partners (public sector, NGOs, humanitarian organisations)
-
-NARS
-
-Seed producers
-
-Seed Equal
-
-What is the proportion of producers growing biofortified varieties in the target production geographies?	Estimates based on available seed 
-
-Listing survey		Strengthen the extension system
-
-Invest in alternative intervention
-	Development partners
-
-NARS
-
-Producers
-
-What is the quantity/area/proportion of production of biofortified varieties in the target production geographies?	Estimates based on available seed, yields, post-harvest losses
-
-Producer Survey
-		Strengthen the seed system
-
-Strengthen the extension system
-
-Invest in alternative intervention
-	Development partners
-
-NARS
-
-Producers
-
-
-What is the proportion of farm households that sell biofortified crops/foods?
-	Producer Survey
-		Strengthen the seed system
-
-Strengthen the extension system
-
-Invest in marketing
-
-Invest in alternative intervention
-	Development partners
-
-NARS
-
-Producers
-
-Retailers
-
-What is the proportion of farm households that report and increase in income from sale of biofortified foods?
-	Producer Survey
-		Strengthen the seed system
-
-Strengthen the extension system
-
-Invest in marketing
-
-Invest in alternative intervention
-	Development partners
-
-NARS
-
-Producers
-
-Retailers
-
-What is the proportion of raw food in the market that is biofortified?
-	Market Survey
-			Development partners
-
-NARS
-
-Producers
-
-Retailers
-
-What is the proportion of raw input for processed foods that is biofortified?
-	Market Survey
-		Strengthen the processors
-
-Invest in alternative intervention
-	Development partners
-
-NARS
-
-Producers
-
-Processors 
-What is the proportion of prepared or processed food products available in the market that contain a biofortified food?
-	Market Assessment		Strengthen the processors
-
-Invest in marketing
-
-Invest in alternative intervention
-	Development partners
-
-NARS
-
-Processors
-
-retailers
-
-What is the proportion of individuals in target population group who consumed (in any amount) the biofortified food?
-	Coverage and consumption assessment methods:
-
-• Individual dietary intake assessment
-
-• Modelling
-What is the amount of the biofortified food consumed daily among target population group	
-What is the change in prevalence of Dietary Diversity or Diet Quality Score between baseline and end of project?
-	Dietary diversity and/or quality scores
-Invest in health/nutrition information system
-
-Invest in alternative intervention
-	Development partners
-
-NARS
-
-Consumers
-Development partners
-
-NARS
-
-Consumers
-Development partners
-
-NARS
-
-Consumers
-Development partners
-
-NARS
-
-Consumers
-	
-	
-	
-What is the proportion of individuals in target population group who consumed (in any amount) the biofortified food?
-	Coverage and consumption assessment methods:
-
-• Individual dietary intake assessment
-
-• Modelling		Invest in health/nutrition information system
-
-Invest in alternative intervention
-	Development partners
-
-NARS
-
-Consumers
-Development partners
-
-NARS
-
-Consumers
-Development partners
-
-NARS
-
-Consumers
-Development partners
-
-NARS
-
-Consumers
-What is the amount of the biofortified food consumed daily among target population group				
-What is the change in prevalence of Dietary Diversity or Diet Quality Score between baseline and end of project?
-	Dietary diversity and/or quality scores			
-What is the proportion of individuals in target population group whose micronutrient intake status shifts from inadequate to adequate due to the consumption of biofortified food(s) over time?
-	Coverage and consumption assessment methods:
-
-• Individual dietary intake assessment
-
-• Modelling			
-
+The proportion of farm households selling biofortified crops/foods can inform investments in marketing by development partners, as well as a useful source of information to traders, processors and retailers
 
 
 ## Geographical Divisions of Nigeria used in the atlas
 
-### States
+The atlas uses four main geographical units to present data for Nigeria:
+
+1) States and Federal Capital Territory
+2) Geo-Political Zones
+3) Agro-Ecological Zones
+4) Livelihood Zones
+
+
+### States and Federal Capital Territory
+
 
 ```{r}
 #| label: fig-states
@@ -378,9 +215,42 @@ wrap_kable(select(df_state, adm1_pcode, adm1_ref_name), n_blocks = 3, labels = c
 ```
 
 
+Nigeria's National Biofortification Steering Committee is a high-level policy, advocacy, and coordination body established to scale up biofortified crops. It was launched by Nigeria's Federal Ministry of Agriculture and Food Security alongside HarvestPlus in July 2024 and brings together senior government directors, permanent secretaries from federal and state levels, regulatory agencies, research institutions, private sector actors, and development partners.
+
+The mandate of the committee is to advise on enabling policies, integrate biofortification and climate-smart agriculture into national programs, share information on technologies and investments, and coordinate value chains (from seed multiplication to processing and markets).
+
+In Nigeria's federated governance structure, agriculture sits on the Concurrent Legislative List, meaning state governments hold primary responsibility for localised agricultural execution, extension services, land allocation, and rural development. 
+
+While the federal government sets overarching nutrition standards and approves new crop varieties, state-level decisions determine whether biofortified crops actually reach smallholder farmers and local markets (Birol et al, 2023; Oteh et al, 2023; Ugochukwu et al, 2019; HarvestPlus, 2021).
+
+#### Core State-Level Decisions & Their Impact on Biofortification
+
+• Agricultural Extension Services
+
+State Ministries of Agriculture and state-run Agricultural Development Programmes (ADPs) control the funding, training, and deployment of extension agents. State decisions to train agents on biofortified varieties directly drive farmer awareness and adoption (Ugochukwu et al, 2019; HarvestPlus, 2021).
+
+• Input Subsidies & Seed Distribution
+
+States decide which seeds, stems, and fertilisers to procure and subsidise for local farmers during planting seasons. Choosing to include biofortified planting materials in state input-distribution schemes lowers the upfront cost and risk for smallholders transitioning away from traditional varieties.
+
+• Crop Prioritisation & Agro-Ecological Alignment 
+
+Because Nigeria spans diverse agro-ecological zones, state governments decide which value chains to prioritise based on local comparative advantage and dietary habits. For instance, southern states prioritize Vitamin A cassava, while northern states focus on Vitamin A maize and iron-rich pearl millet.
+
+• State Budget Allocation & Institutional Mainstreaming. 
+
+State Commissioners of Agriculture sit on the National Council on Agriculture and Rural Development (NCARD), which approved mainstreaming biofortification across agricultural interventions. However, individual state governments decide how much funding to allocate in their annual budgets to implement national frameworks—such as the National Multi-Sectoral Plan of Action for Food and Nutrition—at the state and local government levels.
+
+• Land Use & Farm Settlement Schemes
+
+Under Nigeria's Land Use Act, state governors hold authority over land allocation. States decide how to structure farm settlement schemes, demonstration plots, and land leases for seed multiplication enterprises, which are vital for scaling up the supply of biofortified seeds and stems.
+
+• Public Procurement & Social Protection Programs
+
+State governments manage local school feeding programs, hospital catering, and state strategic grain reserves. Deciding to mandate or prioritise biofortified crops in state-funded institutional feeding creates guaranteed market demand for local farmers.
+
+
 ### Geopolitical Zones
-
-
 
 ```{r}
 #| label: create_zones
@@ -439,6 +309,15 @@ plot_map(vect_gpz_geo,
   scale_bar = TRUE,
   north_arrow = T,
   extra = list(
+    geom_spatvector(
+      data = vect_state_geo,
+      colour = "grey45",
+      fill = NULL
+    ),
+    geom_spatvector(
+      data = vect_gpz_geo,
+      fill = NULL
+    ),
     geom_spatvector_text(
       data = vect_gpz_geo,
       aes(label = geopolitical_zone),
@@ -449,6 +328,11 @@ plot_map(vect_gpz_geo,
 )
 
 ```
+
+Unlike Nigeria’s federal, state, and local governments, the six geopolitical zones are not constitutional tiers of government with executive legislatures, instead functioning as administrative, research, and regional development groupings.
+
+Decisions relevant to biofortification at this level are made by federal zonal outstations, regional development commissions, and international implementing partners to tailor agricultural interventions to shared agro-ecological and cultural conditions.
+
 
 ### Agro-Ecological Zones
 
@@ -485,7 +369,15 @@ plot_map(vect_aez_geo,
   scale_bar = TRUE,
   north_arrow = T,
   extra = list(
-    geom_spatvector_text(
+    geom_spatvector(
+      data = vect_state_geo,
+      colour = "grey45",
+      fill = NULL
+    ),
+    geom_spatvector(
+      data = vect_aez_geo,
+      fill = NULL
+    ),geom_spatvector_text(
       data = vect_aez_geo,
       aes(label = AEZ_name),
       size = 2.5,
@@ -496,9 +388,44 @@ plot_map(vect_aez_geo,
 
 ```
 
+Agro-Ecological zones are defined by environmental conditions. They are used by agricultural research institutes to breed, test, and deploy biofortified crops.
+
+There is no source of agro-ecological zones that incorporate the zones most commonly referenced and used in Nigeria i.e. the “Sahel Savanna”, “Sudan Savanna”, “Northern Guinea Savanna”, “Southern Guinea Savanna”, “Derived/Transition Savanna”, “Forest”, and “Mid-Altitude zones.
+
+The agro-ecological zones used in Nigeria do not map exactly onto the existing zones, but they do use similar criteria [@akinwumijuAgroClimatoEdaphicZonationNigeria2020].
+
+For the atlas we constructed agro-ecological zones using the criteria and thresholds in TBLXXXXXX
+
++----------------------------+-------------------+-----------------------------------------------------------------+
+| AEZ Name                   | LGP (2020) (days) | Elevation (masl)[@reuterEvaluationVoidfillingInterpolation2007] |
++============================+===================+=================================================================+
+| Sahel Savanna              | \<= 90            | \< 800                                                          |
++----------------------------+-------------------+-----------------------------------------------------------------+
+| Sudan Savanna              | 90 - 150          | \< 800                                                          |
++----------------------------+-------------------+-----------------------------------------------------------------+
+| Northern Guinea Savanna    | 150 - 181         | \< 800                                                          |
++----------------------------+-------------------+-----------------------------------------------------------------+
+| Southern Guinea Savanna    | 181 - 211         | \< 800                                                          |
++----------------------------+-------------------+-----------------------------------------------------------------+
+| Derived/Transition Savanna | 211 - 270         | \< 800                                                          |
++----------------------------+-------------------+-----------------------------------------------------------------+
+| Forest                     | \> 270            | \< 800                                                          |
++----------------------------+-------------------+-----------------------------------------------------------------+
+| Mid-Altitude zones         |                   | \> 800                                                          |
++----------------------------+-------------------+-----------------------------------------------------------------+
+
+
 ### Livelihood Zones
 
- (see @fig-lz_zones and @tbl-lz_zones_tables).
+Nigeria is mapped into distinct livelihood zones by the Famine Early Warning Systems Network (FEWS NET), defining geographical areas where households share similar options for obtaining food, earning cash income, and accessing markets.
+
+Livelihood zones explain how households actually produce, buy, and consume food. This can help determine whether biofortification should be delivered through subsistence farming, commercial seed markets, or humanitarian aid.
+
+Livelihood zones are used globally by UN agencies, national governments, regional bodies, and humanitarian NGOs, even though FEWS NET pioneered and hosts the most widely cited maps.
+Agricultural researchers and crop breeders have combined livelihood zones with crop production maps to segment farmer markets (Orr, et al., 2018).
+
+The 2018 update to Nigeria’s livelihood zones was a nationwide "Livelihood Zoning Plus" exercise conducted in July and August 2018 by FEWS NET and national partners that expanded Nigeria’s overly broad 2014 map (13 zones) into 35 detailed rural livelihood zones (see @fig-lz_zones and @tbl-lz_zones_tables). Teams held structured, multi-day participatory workshops across Nigeria's regions with state agricultural extension directors, local market analysts, and field practitioners. The participants grouped contiguous areas where rural households shared the same primary food sources, cash-income opportunities, and market linkages. The workshops went beyond drawing borders. For each of the 35 resulting zones, informants compiled standardised descriptive profiles covering: Wealth Group Breakdowns, Seasonal Calendars, and Market & Hazard Profiles.
+
 
 ```{r}
 #| label: fig-lz_zones
@@ -564,26 +491,22 @@ df_lz <- as.data.frame(lz_geo) |> arrange(LZCODE)
 wrap_kable(select(df_lz, LZCODE, LZNAMEEN), n_blocks = 2, labels = c("Code", "LZ Name"),
            weights = c(1, 2.5), font_size = 9)
 ```
+### Disclaimer on Boundaries and Classifications
+
+The boundaries, names, and designations shown on the maps and referenced in the atlas—including nations, states, geopolitical zones, agroecological zones, and livelihood zones—are used solely for analytical, administrative, and programmatic planning purposes. They do not imply official constitutional recognition, legal endorsement, or the expression of any opinion on the part of the authors regarding the legal status of any territory, administrative jurisdiction, or the delimitation of state or local boundaries.
+
 ## Target Population
 
+The distribution of the population determines the amount of people who can potentially benefit from an intervention in a particular geography. Consequently, the population in each area is often used as a weighting factor in the spatial targeting of interventions, helping to determine in which areas to intervene, and the type of intervention [@bigman2000; @farrow2011].
 
-```{r}
-#| label: popdn_2023
-#| message: false
-#| warning: false
-#| cache: false
+Spatially explicit maps of population (e.g. @fig-mask) clearly highlight urban areas and also those parts of a country where there are very few people, like protected areas, forests or wetlands. 
 
-rast_pop_lscan <- rast("D:/DatosProyecto/SpatialData/Global/Socioeconomico/Pop/LandScan2023/landscan-global-2023.tif")
 
-```
-
-### 2025 and 2030 state population estimates
 
 ```{r}
 #| label: pop_2030
 #| message: false
 #| warning: false
-
 
 df_pop_nbs <- read.csv("E:/repos/Nigeria_Biofortification_Atlas/tab_data/nigeria_state_population_weights_2025_2030_csv.csv")
 
@@ -595,360 +518,8 @@ df_pop_nbs$pop_est_urb_2030 <- df_pop_nbs$weight_urban_2021 * df_pop_nbs$pop_est
 
 df_pop_nbs$pop_est_rur_2030 <- df_pop_nbs$weight_rural_2021 * df_pop_nbs$pop_est_2030
 
-```
-
-```{r}
-#| label: extent
-#| message: false
-#| warning: false
-#| results: hide
-
-vect_state_geo <- vect("D:/DatosProyecto/SpatialData/Africa/Pais/Nigeria/NGA Admin 2019-2025 OSGOF-Ehealth-UNCS/nga_admin1_topo.topojson")
-
-vect_nig_geo <- vect_state_geo |> aggregate(by = "adm0_pcode")
-
-rast_nig_geo <- rasterize(vect_nig_geo, rast_pop_lscan, values = 1) |> crop(vect_nig_geo) 
-
-vect_state_geo$adm1_pcode <- as.factor(vect_state_geo$adm1_pcode)
-
-crs(vect_state_geo) <- c("epsg:4326")
-
-vect_state_geo_nbs <- tidyterra::left_join(vect_state_geo, df_pop_nbs, by = c( "adm1_ref_name" = "state_name")) 
-
-```
-
-```{r}
-#| label: fig-mask
-#| message: false
-#| warning: false
-#| cache: false
-#| fig-cap: "LandScan 2023 Population - masked to Nigeria"
-
-rast_pop_lscan_nig <-  rast_pop_lscan |> crop(vect_nig_geo)  |> mask(rast_nig_geo )
-
-# Define breaks and colors
-breaks <- c(0, 10, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000)
-
-colors <- c("#FFFFFF", "#FFFFBF", "#FFFF00", "#FFE500", "#FFCC00",
-            "#FF9900", "#FF6600", "#FF0000", "#CC0000", "#990000",
-            "#660000", "#330000", "#000000")
-
-# Plot
-ggplot() +
-  geom_spatraster(data = rast_pop_lscan_nig) +
-  geom_spatvector(data = vect_state_geo, col = "darkgrey", fill = NA) +
-  scale_fill_stepsn(
-    colors = colors,
-    values = scales::rescale(breaks),
-    breaks = breaks,
-    limits = c(0, 250000),
-    labels = scales::comma,
-    na.value = "transparent",
-    guide = guide_colorsteps(
-      # title = "Value",
-      barwidth = 1.5,
-      barheight = 15,
-      show.limits = TRUE
-    )
-  ) +
-  labs(title = "LandScan 2023 Population", fill = "persons/km<sup>2</sup>") +
-  theme(
-    plot.title = element_markdown(),
-    legend.title = element_markdown(),
-    axis.title = element_blank()
-  )
-
-```
-
-Use data extrapolated from NBS 2016 estimates, using local growth rates.
-
-### Total Population - Extrapolated from NBS 2016
-
-```{r}
-#| label: fig-population_states_nbs_2025
-#| message: false
-#| warning: false
-#| cache: false
-#| results: asis
-#| fig-cap: "NBS 2025 estimates of population per state"
-
-
-ggplot() +
-  geom_spatvector(data = vect_state_geo_nbs, aes(fill = pop_est_2025), colour = "grey") +
-  scale_fill_distiller(
-        type = "seq",
-        palette = "Blues",
-        direction = 1,
-        limits = c(0, 25000000),
-        labels = label_comma(),
-        guide = "legend"
-      ) +
-  labs(title = "Population per state (2025 estimate)", fill = "Persons") +
-  theme(
-    plot.title = element_markdown(),
-    legend.title = element_markdown(),
-    axis.title = element_blank()
-  )
-
-```
-
-### Urban Population - Extrapolated from NBS 2016
-
-```{r}
-#| label: fig-urb_population_states_nbs_2025 
-#| message: false 
-#| warning: false 
-#| cache: false 
-#| results: asis 
-#| fig-cap: "NBS 2025 estimates of urban population per state"  
-ggplot() +
-  geom_spatvector(
-    data = vect_state_geo_nbs,
-    aes(fill = pop_est_urb_2025),
-    colour = "grey"
-  ) +
-  scale_fill_distiller(
-    type = "seq",
-    palette = "Reds",
-    direction = 1,
-    limits = c(0, 15000000),
-    labels = label_comma(),
-    guide = "legend"
-  ) +
-  geom_spatvector_text(
-    data = vect_state_geo_nbs,
-    aes(label = paste0(round(weight_urban_2021 * 100), "%")),
-    size = 3
-  ) +
-  labs(title = "Urban population per state (2025 estimate)", fill = "Persons") +
-  theme(
-    plot.title = element_markdown(),
-    legend.title = element_markdown(),
-    axis.title = element_blank()
-  )
-
-```
-
-### Rural Population - Extrapolated from NBS 2016
-
-```{r}
-#| label: fig-rur_population_states_nbs_2025 
-#| message: false 
-#| warning: false 
-#| cache: false 
-#| results: asis 
-#| fig-cap: "NBS 2025 estimates of rural population per state"  
-
-ggplot() +
-  geom_spatvector(
-    data = vect_state_geo_nbs,
-    aes(fill = pop_est_rur_2025),
-    colour = "grey"
-  ) +
-  scale_fill_distiller(
-    type = "seq",
-    palette = "Greens",
-    direction = 1,
-    limits = c(0, 15000000),
-    labels = label_comma(),
-    guide = "legend"
-  ) +
-  geom_spatvector_text(
-    data = vect_state_geo_nbs,
-    aes(label = paste0(round(weight_rural_2021 * 100), "%")),
-    size = 3
-  ) +
-  labs(title = "Rural population per state (2025 estimate)", fill = "Persons") +
-  theme(
-    plot.title = element_markdown(),
-    legend.title = element_markdown(),
-    axis.title = element_blank()
-  )
-
-```
-
-### Population of women of childbearing age- Extrapolated from NBS 2016
-
-```{r}
-#| label: fig-wom_population_states_nbs_2025 
-#| message: false 
-#| warning: false 
-#| cache: false 
-#| results: asis 
-#| fig-cap: "NBS 2025 estimates of women of childbearing age per state"  
-
-ggplot() +
-  geom_spatvector(
-    data = vect_state_geo_nbs,
-    aes(fill = pop_est_women_15_49_2025),
-    colour = "grey"
-  ) +
-  scale_fill_distiller(
-    type = "seq",
-    palette = "Purples",
-    direction = 1,
-    limits = c(0, 10000000),
-    labels = label_comma(),
-    guide = "legend"
-  ) +
-  labs(title = "Population of women of childbearing age per state (2025 estimate)", fill = "Persons") +
-  theme(
-    plot.title = element_markdown(),
-    legend.title = element_markdown(),
-    axis.title = element_blank()
-  )
-
-```
-
-### Population of children 0-5 years- Extrapolated from NBS 2016
-
-```{r}
-#| label: fig-chil_population_states_nbs_2025 
-#| message: false 
-#| warning: false 
-#| cache: false 
-#| results: asis 
-#| fig-cap: "NBS 2025 estimates of children 0-5 years per state"  
-
-ggplot() +
-  geom_spatvector(
-    data = vect_state_geo_nbs,
-    aes(fill = pop_est_children_0_5_2025),
-    colour = "grey"
-  ) +
-  scale_fill_distiller(
-    type = "seq",
-    palette = "Oranges",
-    direction = 1,
-    limits = c(0, 5000000),
-    labels = label_comma(),
-    guide = "legend"
-  ) +
-  labs(title = "Population of children 0-5 years per state (2025 estimate)", fill = "Persons") +
-  theme(
-    plot.title = element_markdown(),
-    legend.title = element_markdown(),
-    axis.title = element_blank()
-  )
-
-```
-
-### Population of rural women of childbearing age- Extrapolated from NBS 2016
-
-```{r}
-#| label: fig-rur_wom_population_states_nbs_2025 
-#| message: false 
-#| warning: false 
-#| cache: false 
-#| results: asis 
-#| fig-cap: "NBS 2025 estimates of population of rural women of childbearing age per state"  
-
-ggplot() +
-  geom_spatvector(
-    data = vect_state_geo_nbs,
-    aes(fill = pop_est_rural_women_15_49_2025),
-    colour = "grey"
-  ) +
-  scale_fill_distiller(
-    type = "seq",
-    palette = "Purples",
-    direction = 1,
-    limits = c(0, 5000000),
-    labels = label_comma(),
-    guide = "legend"
-  ) +
-  labs(title = "Population of rural women of childbearing age per state (2025 estimate)", fill = "Persons") +
-  theme(
-    plot.title = element_markdown(),
-    legend.title = element_markdown(),
-    axis.title = element_blank()
-  )
-
-```
-
-### Population of rural children 0-5 years- Extrapolated from NBS 2016
-
-```{r}
-#| label: fig-rur_chil_population_states_nbs_2025 
-#| message: false 
-#| warning: false 
-#| cache: false 
-#| results: asis 
-#| fig-cap: "NBS 2025 estimates of population of rural children 0-5 years per state"  
-
-ggplot() +
-  geom_spatvector(
-    data = vect_state_geo_nbs,
-    aes(fill = pop_est_rural_children_0_5_2025),
-    colour = "grey"
-  ) +
-  scale_fill_distiller(
-    type = "seq",
-    palette = "Oranges",
-    direction = 1,
-    limits = c(0, 5000000),
-    labels = label_comma(),
-    guide = "legend"
-  ) +
-  labs(title = "Population of rural children 0-5 years per state (2025 estimate)", fill = "Persons") +
-  theme(
-    plot.title = element_markdown(),
-    legend.title = element_markdown(),
-    axis.title = element_blank()
-  )
-
-```
-
-### Population of women of reproductive age and children between below 5 years
-
-The target population for may biofortification initiatives is for women and young children.
-The population is used to weight the biofortification prioritisation index.
-
-The NBS population estimates for 2025 do not give values for children between 6 and 59 months - instead between 0 and 59 months.
-
-```{r}
-#| label: fig-wom_children_population_states_nbs_2025 
-#| message: false 
-#| warning: false 
-#| cache: false 
-#| results: asis 
-#| fig-cap: "NBS 2025 estimates of women of childbearing age and children per state"  
-
 df_pop_nbs <- df_pop_nbs |>
   mutate(pop_est_women_15_49_children_0_5_2025 = pop_est_women_15_49_2025 + pop_est_children_0_5_2025)
-
-vect_state_geo_nbs <- tidyterra::left_join(vect_state_geo, df_pop_nbs, by = c( "adm1_ref_name" = "state_name"))
-
-ggplot() +
-  geom_spatvector(
-    data = vect_state_geo_nbs,
-    aes(fill = pop_est_women_15_49_children_0_5_2025),
-    colour = "grey"
-  ) +
-  scale_fill_distiller(
-    type = "seq",
-    palette = "Purples",
-    direction = 1,
-    limits = c(0, 10000000),
-    labels = label_comma(),
-    guide = "legend"
-  ) +
-  labs(title = "Population of women of childbearing age and children below 5 years per state (2025 estimate)", fill = "Persons") +
-  theme(
-    plot.title = element_markdown(),
-    legend.title = element_markdown(),
-    axis.title = element_blank()
-  )
-```
-
-```{r}
-#| label: fig-wom_children_population_states_share_nbs_2025
-#| message: false 
-#| warning: false 
-#| cache: false 
-#| results: asis 
-#| fig-cap: "NBS 2025 estimates of share of national women of childbearing age and children per state"  
-
 
 target_population_total <-  
   df_pop_nbs |> filter(state_name == "NIGERIA TOTAL") |>
@@ -959,25 +530,165 @@ df_pop_nbs <- df_pop_nbs |>
 
 vect_state_geo_nbs <- tidyterra::left_join(vect_state_geo, df_pop_nbs, by = c( "adm1_ref_name" = "state_name"))
 
-ggplot() +
-  geom_spatvector(
-    data = vect_state_geo_nbs,
-    aes(fill = pop_est_women_15_49_children_0_5_share_2025),
-    colour = "grey"
-  ) +
-  scale_fill_distiller(
-    type = "seq",
-    palette = "Purples",
-    direction = 1,
-    limits = c(0, 10),
-    labels = label_comma(),
-    guide = "legend"
-  ) +
-  labs(title = "Population of women of childbearing age and children below 5 years share per state (2025 estimate)", fill = "%") +
-  theme(
-    plot.title = element_markdown(),
-    legend.title = element_markdown(),
-    axis.title = element_blank()
+```
+
+```{r}
+#| label: popdn_2023
+#| message: false
+#| warning: false
+#| cache: false
+#| result: hide
+
+rast_pop_lscan <- rast("D:/DatosProyecto/SpatialData/Global/Socioeconomico/Pop/LandScan2023/landscan-global-2023.tif") |> crop(vect_state_geo)
+
+rast_pop_lscan_nig <- terra::mask(rast_pop_lscan, vect_state_geo)
+
+```
+
+
+```{r}
+#| label: fig-mask
+#| message: false
+#| warning: false
+#| cache: false
+#| fig-cap: "Population density km^2^"
+
+plot_map_raster(
+  rast_pop_lscan_nig,
+  overlay = vect_state_geo,
+  binned = T,
+  palette = "YlOrRd",
+  fill_limits = c(0, 500000),
+  fill_breaks = c(0, 50, 100, 500, 1000, 5000, 10000, 50000, 500000),
+  legend_title = "",
+  legend_position = "right",
+  fill_labels = scales::comma,
+  # legend_width = 1, 
+  # legend_text_size = 6, 
+  # legend_title_size = 7,
+  # points = vect_sites,
+  # point_colour = "black",
+  # point_size = 1.5,
+  # point_label = site_type,
+  # label_repel = T,
+  # label_size = 3,
+  overlay_colour = "grey45",
+  figure_frame = TRUE
+)
+
+```
+
+Population is used implicitly in the Biofortification Priority Index (BPI) in the per-capita share of the harvest area of a crop and the consumption index (@asare-marfo2013). It is also a factor for weighting the BPI to compare geographical units, specifically the share of the global target population. 
+
+To be used as a weighting factor we use population estimates for the geographies of interest - whether geopolitical zones or states. Further, these estimates need to be disaggregated to extract the groups within the overall population who are the intended beneficiaries of crop biofortification - rural women of child-bearing age and rural children below 5 years of age.
+The last population census in Nigeria was in 2006. For 2025 population we use data extrapolated from NBS 2016 estimates.
+
+### 2025 state population estimates
+
+```{r}
+#| label: fig-pop_states
+#| fig-cap: "Estimates of 2025 population per state"
+#| fig-height: 5
+#| out-width: "100%"
+#| fig-pos: "H"
+ 
+maps <- list(
+  "Total" = vect_state_geo_nbs,
+  "Urban" = vect_state_geo_nbs,
+  "Rural"   = vect_state_geo_nbs,
+  "Women" = vect_state_geo_nbs,
+  "Children" = vect_state_geo_nbs,
+  "WRA & CH " = vect_state_geo_nbs
+  # ... up to 10
+)
+
+fills <- c("pop_est_2025",
+           "pop_est_urb_2025",
+           "pop_est_rur_2025",
+           "pop_est_women_15_49_2025",
+           "pop_est_children_0_5_2025",
+           "pop_est_women_15_49_children_0_5_2025"
+            )   # same order as the list
+
+plot_map_grid(
+  maps,
+  fills = fills,
+  legend_title = "Persons",
+  palette = "OrRd",
+  binned = TRUE,
+  fill_limits = c(0, 25000000),
+  fill_breaks = c(1000000, 2500000, 5000000, 10000000),
+  ncol = 3,
+  fill_labels = scales::comma,
+  plot_background = F
+)
+
+```
+
+
+The target population for may biofortification initiatives is for women and young children.
+The population is used to weight the biofortification prioritisation index.
+
+The NBS population estimates for 2025 do not give values for children between 6 and 59 months - instead between 0 and 59 months.
+
+
+```{r}
+#| label: fig-wom_children_population_states_share_nbs_2025
+#| fig-cap: "Estimates of 2025 state share of national total of women of childbearing age and children" 
+#| message: false 
+#| warning: false 
+#| cache: false 
+#| results: asis 
+ 
+#| out-width: "100%"
+#| fig-pos: "H"
+
+
+
+plot_map(vect_state_geo_nbs,
+  fill = pop_est_women_15_49_children_0_5_share_2025,
+  palette = "OrRd", 
+  binned = T,
+  fill_limits = c(0, 10),
+  fill_breaks = c(1, 2.5, 5, 10),
+  legend_title = "%",
+  legend_position = "right",
+  # legend_width = 0.5, 
+  # legend_text_size = 5,
+  # legend_title_size = 7,
+  axes = T,
+  scale_bar = TRUE,
+  north_arrow = T,
+  extra = list(
+    geom_spatvector_text(
+      data = vect_state_geo_nbs,
+      aes(label = round(pop_est_women_15_49_children_0_5_share_2025, digits = 1)),
+      size = 2,
+      check_overlap = FALSE
+    )
   )
+)
+
+# 
+# ggplot() +
+#   geom_spatvector(
+#     data = vect_state_geo_nbs,
+#     aes(fill = pop_est_women_15_49_children_0_5_share_2025),
+#     colour = "grey"
+#   ) +
+#   scale_fill_distiller(
+#     type = "seq",
+#     palette = "Purples",
+#     direction = 1,
+#     limits = c(0, 10),
+#     labels = label_comma(),
+#     guide = "legend"
+#   ) +
+#   labs(title = "Population of women of childbearing age and children below 5 years share per state (2025 estimate)", fill = "%") +
+#   theme(
+#     plot.title = element_markdown(),
+#     legend.title = element_markdown(),
+#     axis.title = element_blank()
+#   )
 
 ```
