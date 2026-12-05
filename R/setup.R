@@ -26,6 +26,7 @@ suppressPackageStartupMessages({
 source(here::here("R", "map_theme.R"))
 source(here::here("R", "plot_map.R"))
 source(here::here("R", "plot_map_raster.R"))
+source(here::here("R", "plot_map_raster_grid.R"))
 source(here::here("R", "plot_map_grid.R"))
 source(here::here("R", "geom_tileglyph_function.R"))
 source(here::here("R", "tables.R"))
