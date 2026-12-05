@@ -10,7 +10,6 @@ book:
     - introduction.qmd
     - BPI.qmd
     - varieties.qmd
-    - suppliers.qmd
     - production.qmd
     - markets.qmd
     - food_baskets.qmd
@@ -23,7 +22,9 @@ book:
 format:
   pdf:
     documentclass: scrbook
-    pdf-engine: xelatex
+    # pdf-engine: xelatex
+    pdf-engine: latexmk
+    pdf-engine-opt: -xelatex
     mainfont: "Calibri"      # body text
     sansfont: "Calibri"      # headings, captions, page numbers (KOMA uses the sans font for these)
     include-in-header:
