@@ -1,4 +1,4 @@
-# Consumption of Biofortified Crop Products in Nigeria  {#sec-consumption}
+# Consumption of Biofortified Crop Products in Nigeria {#sec-consumption}
 
 ```{r}
 #| include: false
@@ -33,10 +33,9 @@ mutate(crop_cons = as.numeric( prettyunits::pretty_round(benchmarked_crop_equiva
 
 ## Micronutrient Intake
 
-The NFCMS provides a list of the 10 food products that contribute most to the micronutrent intake for each zone.
-These data provide context to the macro-nutrient intake for each zone, and provide insights into the food basket composition for each zone.
+The NFCMS provides a list of the 10 food products that contribute most to the micronutrent intake for each zone [@federalgovernmentofnigeriafgonNationalFoodConsumption2024]. These data provide context to the macro-nutrient intake for each zone, and provide insights into the food basket composition for each zone.
 
-### Iron intake (NFCMS, 2021)
+### Iron intake
 
 ```{r}
 #| label: fig-NFCMS_IRON_IN_WRA
@@ -155,8 +154,7 @@ The most important food products for iron intake (@fig-NFCMS_IRON_IN_WRA (b)) ar
 
 Increasing the consumption and iron content of millet, sorghum and cowpea is therefore a good objective, especially for states in North Central zone.
 
-
-### Zinc intake (NFCMS, 2021)
+### Zinc intake
 
 ```{r}
 #| label: fig-NFCMS_ZINC_IN_WRA
@@ -273,7 +271,7 @@ Women's zinc intake is highest in the southern zones (@fig-NFCMS_ZINC_IN_WRA (a)
 
 The food products that provide most zinc are derived from maize in the northern zones, and from Garri in the southern zones. Rice products are also important contributors to zinc intake for women. Increasing the zinc content of maize and rice is therefore consistent with the current consumption patterns, especially in the north were zinc intake is lower than in the south.
 
-### Vitamin A intake (NFCMS, 2021)
+### Vitamin A intake
 
 ```{r}
 #| label: fig-NFCMS_VITA_IN_WRA
@@ -395,7 +393,6 @@ The only biofortified staple crop to appear in the top 10 food products is cassa
 ### Consumption of biofortified foods
 
 The NFCMS asked respondents question about their consumption of biofortified staple crops. The survey limited questions to three crops - yellow cassava, orange-fleshed sweet potato, and orange maize - that had an obvious visible colour trait associated with pro-vitamin A compounds. Staple crops biofortified with zinc and iron are far more difficult to identify by consumers.
- 
 
 #### Consumption of Biofortified Vitamin A rich foods: yellow cassava
 
@@ -512,12 +509,11 @@ plot_map_panels(list(p1, p2, p3, p4), ncol = 2, tag_size = 7)
 
 In 2021 very few women had consumed yellow cassava in the previous month. The zone with the highest proportion was North East (@fig-yellow_cassava (a)). The neighbouring North West zone had the lowest percentage at only 1%.
 
-The average daily intake of yellow cassava had a different pattern to the proportion of women consuming the product (@fig-yellow_cassava (b)). The values are very low overall, and the difference between 6.36 grams in South South, and 0.23 in North East are small in absolute terms.  
+The average daily intake of yellow cassava had a different pattern to the proportion of women consuming the product (@fig-yellow_cassava (b)). The values are very low overall, and the difference between 6.36 grams in South South, and 0.23 in North East are small in absolute terms.
 
 The contribution of yellow cassava to energy intake was small in all zones. Only in South East, South West and North Central zones did the contribution surpass 1% of energy intake (@fig-yellow_cassava (c)).
 
 With respect to Vitamin A intake the values were again extremely low (@fig-yellow_cassava (d)), suggesting that in 2021 yellow cassava was having little aggregate impact on Vitamin A intake.
-
 
 #### Consumption of Vitamin A rich foods: orange-flesh sweet potato
 
@@ -761,31 +757,27 @@ The contribution of yellow maize to energy intakes was below 1% in North East, N
 
 The contribution of yellow maize to Vitamin A intakes was practically non-existent in all zones (@fig-yellow_maize (d)).
 
-
 ## Consumption of food from staple crops
 
-The global Biofortification Priority Index (BPI) [@asare-marfoPrioritizingCountriesBiofortifcation2013] uses an indicator of
-consumption per capita per year for each specific crop, standardised to fit with the maximum and minimum values encountered.
+The global Biofortification Priority Index (BPI) [@asare-marfoPrioritizingCountriesBiofortifcation2013] uses an indicator of consumption per capita per year for each specific crop, standardised to fit with the maximum and minimum values encountered.
 
-These consumption values are not readily available in the reports of the 2021 NFCMS or the 2023/24 General Household Survey–Panel. An advantage of the 2023/24 General Household Survey–Panel (GHS-Panel Wave 5) is that it has a household food-consumption module publicly available from the Nigeria National Bureau of Statistics.
+These consumption values are not readily available in the reports of the 2021 NFCMS [@federalgovernmentofnigeriafgonNationalFoodConsumption2024] or the 2023/24 General Household Survey–Panel [@nationalbureauofstatisticsnbsGeneralHouseholdSurvey2024]. An advantage of the 2023/24 General Household Survey–Panel (GHS-Panel Wave 5) is that it has a household food-consumption module publicly available from the Nigeria National Bureau of Statistics.
 
 The 2023/24 GHS comprised two surveys of the same panel households: a Post-Planting survey which was conducted between July and September 2023, and a Post-Harvest survey conducted between January and March 2024. One of the sections of the surveys concentrated on food consumption.
 
 For each household and food product item data were collected on:
 
- - quantity consumed during the past 7 days
- - quantity purchased during the past 30 days
- - expenditure on food
+- quantity consumed during the past 7 days
+- quantity purchased during the past 30 days
+- expenditure on food
 
 The dataset for each survey has over half a million food-item/household observations.
 
-The microdata have individual food items, so it is possible investigate the actual item list and identify products such as maize, maize flour, maize meal, gari, cassava flour, fufu, etc.
-From the households we were able to generate reliable estimates of weekly food product consumption for the population within each geopolitical zone and less representative but useful estimates at the state level.
+The microdata have individual food items, so it is possible investigate the actual item list and identify products such as maize, maize flour, maize meal, gari, cassava flour, fufu, etc. From the households we were able to generate reliable estimates of weekly food product consumption for the population within each geopolitical zone and less representative but useful estimates at the state level.
 
 With these weekly per capita estimates we applied conversion factors to calculate the crop-equivalent consumption, per week and by merging the results from the two surveys generate a yearly estimate, consistent with that used in the global BPI.
 
-
-### Benchmarked and smoothed crop consumption 
+### Benchmarked and smoothed crop consumption
 
 ```{r}
 #| label: fig-state_consumption_benchmarked_map_1
@@ -881,7 +873,6 @@ Cocoyam has low consumption compared to cassava. The states with the highest con
 
 The states with the highest consumption of cowpea are surprisingly in South South Nigeria and also in Lagos, with relatively less consumption in some states like Borno and Sokoto (@fig-state_consumption_benchmarked_map_1 (c)).
 
-
 ```{r}
 #| label: fig-state_consumption_benchmarked_map_2
 #| fig-cap: "Benchmarked and smoothed crop consumption (2023-24) (a) Maize (b) Millet, (c) Plantain"
@@ -970,12 +961,11 @@ plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
 
 ```
 
-Maize is highly consumed in northern Nigeria, with Plateau the state with highest per capita annual consumption  (@fig-state_consumption_benchmarked_map_2 (a)). Consumption is low in much of southern Nigeria, even in urban areas like Lagos. Provitamin A biofortified yellow maize consumption is 11g a day in South East zone, this is equivalent to 4 kg per year - a similar value to some states in the south but far less than maize consumption in the centre of the country. This would imply that yellow maize now accounts for a good proportion of maize consumption in some areas.
+Maize is highly consumed in northern Nigeria, with Plateau the state with highest per capita annual consumption (@fig-state_consumption_benchmarked_map_2 (a)). Consumption is low in much of southern Nigeria, even in urban areas like Lagos. Provitamin A biofortified yellow maize consumption is 11g a day in South East zone, this is equivalent to 4 kg per year - a similar value to some states in the south but far less than maize consumption in the centre of the country. This would imply that yellow maize now accounts for a good proportion of maize consumption in some areas.
 
-Millet is almost exclusively consumed in North West and North East zones  (@fig-state_consumption_benchmarked_map_2 (b)). In states like Sokoto, Zamfara and Kebbi the consumption exceeds that of maize.
+Millet is almost exclusively consumed in North West and North East zones (@fig-state_consumption_benchmarked_map_2 (b)). In states like Sokoto, Zamfara and Kebbi the consumption exceeds that of maize.
 
-Plantain is almost the mirror image of millet, with relatively high consumption in South South zone especially  (@fig-state_consumption_benchmarked_map_2 (c)). Only FCT has any significant consumption in the north of Nigeria.
-
+Plantain is almost the mirror image of millet, with relatively high consumption in South South zone especially (@fig-state_consumption_benchmarked_map_2 (c)). Only FCT has any significant consumption in the north of Nigeria.
 
 ```{r}
 #| label: fig-state_consumption_benchmarked_map_3
@@ -1071,7 +1061,6 @@ Sorghum is widely consumed in some parts of North East geopolitical zone, but le
 
 Sweet Potato is consumed in moderate quantities but in almost all zones, although the amounts in South West zone and in parts of northern Nigeria are small. The proportion of orange flesh sweet potato (@fig-ofsp (b)) of overall consumption is minimal.
 
-
 ## Crop Consumption Index
 
 The consumption index consists of a single variable in the sub national BPI
@@ -1079,8 +1068,6 @@ The consumption index consists of a single variable in the sub national BPI
 - annual consumption of the crop per person (kg)
 
 These were displayed in the previous section, but as with the crop production index the raw values are rescaled before being used to calculate the overall BPI.
-
-
 
 ```{r}
 #| label: fig-CI_compare
@@ -1123,5 +1110,3 @@ plot_map_grid(
 )
 
 ```
-
-
