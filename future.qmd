@@ -8,13 +8,13 @@ source(here::here("R", "setup.R"))
 
 The CGIAR uses 2030 as the horizon for its current strategy, and it ties that date to the Sustainable Development Goals. CGIAR’s vision has long been linked to ending hunger by 2030, the SDG deadline. Using the same date lets it present its contribution as part of a shared global effort.
 
-The 2021 CGIAR 2030 Research and Innovation Strategy (CGIAR System Organization, 2021) is delivered through 3-year Investment Plans, which set out the detailed objectives, targets, deliverables, and budgets for each CGIAR Initiative. The first was the 2022–24 Investment Prospectus.
+The 2021 CGIAR 2030 Research and Innovation Strategy [@cgiarsystemorganizationCGIAR2030Research2021] is delivered through 3-year Investment Plans, which set out the detailed objectives, targets, deliverables, and budgets for each CGIAR Initiative. The first was the 2022–24 Investment Prospectus.
 
 A 2025–30 Research Portfolio now aims to strengthen delivery of the 2030 Strategy. It is therefore important that we consider the potential changes to the components of the biofortification prioritisation index in Nigeria between now and 2030.
 
 The climate crisis will affect biofortified crops in Nigeria, with possible impacts on production. But climate change is not the only factor that will have an effect on future impact of biofortification on micronutrient deficiency rates.
 
-Other factors include changes in consumption patterns as a result of socio-economic development and urbanisation (e.g. Bairagi et al., 2022), the effect of soil health on crop micronutrient concentrations, and the effect of population on the targeting of interventions.
+Other factors include changes in consumption patterns as a result of socio-economic development and urbanisation [e.g. @bairagiStructuralShiftsFood2022], the effect of soil health on crop micronutrient concentrations, and the effect of population on the targeting of interventions.
 
 Assessing these changes will provide users with an idea of what future interventions are required and where. This information is especially important for conventional crop breeding which can have long timeframes.
 
@@ -32,9 +32,9 @@ The evidence base does not support a single reliable percentage change in nation
 
 #### Cassava
 
-Cassava is currently one of Nigeria's largest staple crops by tonnage. NASS estimated about 21.9 Mt in 2022/23, despite a harvested area considerably smaller than that of maize (Food and Agricultural Organization of the United Nations and The World Bank, 2026).
+Cassava is currently one of Nigeria's largest staple crops by tonnage. NASS estimated about 21.9 Mt in 2022/23, despite a harvested area considerably smaller than that of maize [@foodandagriculturalorganizationoftheunitednationsSurveyBriefAgricultural2026].
 
-Cassava has traditionally been regarded as relatively resilient to climatic variability compared with cereals. However, this should not be interpreted as climate-proof. Temperature and water stress can reduce yields, and climate projections indicate increasing pressure on root crops. Recent Nigerian climate-yield research (Kolapo and Funmilayo Ojo, 2026) also finds that cassava responds differently to temperature and precipitation changes than cereals, demonstrating that climate effects are crop-specific rather than uniformly negative.
+Cassava has traditionally been regarded as relatively resilient to climatic variability compared with cereals. However, this should not be interpreted as climate-proof. Temperature and water stress can reduce yields, and climate projections indicate increasing pressure on root crops. Recent Nigerian climate-yield research [@kolapoWelfareProductivityImpact2021] also finds that cassava responds differently to temperature and precipitation changes than cereals, demonstrating that climate effects are crop-specific rather than uniformly negative.
 
 Likely direction by 2030:
 
@@ -44,7 +44,7 @@ Cassava may consequently become relatively more important in Nigeria's staple-cr
 
 #### Cowpea
 
-Cowpea is particularly important for food security and nutrition in Nigeria and is commonly grown in association with cereals. NASS estimated approximately 4.5 Mt in 2022/23 (Food and Agricultural Organization of the United Nations and The World Bank, 2026).
+Cowpea is particularly important for food security and nutrition in Nigeria and is commonly grown in association with cereals. NASS estimated approximately 4.5 Mt in 2022/23 [@foodandagriculturalorganizationoftheunitednationsSurveyBriefAgricultural2026].
 
 Production is likely to increase with population and demand, although constraints include pests, rainfall variability, input access and insecurity.
 
@@ -54,18 +54,17 @@ Likely direction:
 
 #### Maize
 
-Maize is arguably the most important cereal for Nigeria in terms of harvested area. 
-The 2022/23 NASS survey estimated 17.35 Mt from 12.26 M ha, but the yield of only about 1.4 t/ha indicates considerable scope for productivity improvement (Food and Agricultural Organization of the United Nations and The World Bank, 2026). Demand pressures are also strong. OECD-FAO expects maize food consumption to grow particularly rapidly in Africa, with population growth driving demand for white maize (OECD/FAO, 2021).
+Maize is arguably the most important cereal for Nigeria in terms of harvested area. The 2022/23 NASS survey estimated 17.35 Mt from 12.26 M ha, but the yield of only about 1.4 t/ha indicates considerable scope for productivity improvement [@foodandagriculturalorganizationoftheunitednationsSurveyBriefAgricultural2026]. Demand pressures are also strong. OECD-FAO expects maize food consumption to grow particularly rapidly in Africa, with population growth driving demand for white maize [@oecd/faoOECDFAOAgriculturalOutlook2021].
 
-However, a changing climate is a problem. Nigeria-specific modelling indicates that maize yields are vulnerable to increasing temperature and changing precipitation. A recent World Bank climate assessment indicates that rain-fed crop production could decline substantially under adverse climate scenarios, while the IPCC finds a particularly strong climate sensitivity of maize in West Africa (Kumar Vutukuru et al., 2026).
+However, a changing climate is a problem. Nigeria-specific modelling indicates that maize yields are vulnerable to increasing temperature and changing precipitation. A recent World Bank climate assessment indicates that rain-fed crop production could decline substantially under adverse climate scenarios, while the IPCC finds a particularly strong climate sensitivity of maize in West Africa [@kumarvutukuruNigeriaCountryClimate2026].
 
 Likely direction by 2030: ↑ production, but with slower growth than would occur without climate change.
 
 #### Rice
 
-Rice is different from several other staples because Nigeria has considerable potential for irrigation, improved varieties and multiple cropping. NASS estimated approximately 13.0 Mt of rice from 8.42 M ha in 2022/23 (Food and Agricultural Organization of the United Nations and The World Bank, 2026). The OECD-FAO outlook specifically identifies Nigeria's expansion of rice cultivation and multiple harvests as an important source of increased production in West Africa (OECD/FAO, 2021).
+Rice is different from several other staples because Nigeria has considerable potential for irrigation, improved varieties and multiple cropping. NASS estimated approximately 13.0 Mt of rice from 8.42 M ha in 2022/23 [@foodandagriculturalorganizationoftheunitednationsSurveyBriefAgricultural2026]. The OECD-FAO outlook specifically identifies Nigeria's expansion of rice cultivation and multiple harvests as an important source of increased production in West Africa [@oecd/faoOECDFAOAgriculturalOutlook2021].
 
-However, climate change creates a substantial countervailing pressure. Earlier Nigerian climate assessments projected substantial declines in rice productivity, particularly in northern Nigeria, without adaptation (The World Bank, 2021).
+However, climate change creates a substantial countervailing pressure. Earlier Nigerian climate assessments projected substantial declines in rice productivity, particularly in northern Nigeria, without adaptation [@theworldbankPROJECTAPPRAISALDOCUMENT2021].
 
 Thus rice presents an interesting case: Production potential: ↑↑ Underlying climate risk: ↑ Importance of irrigation and improved varieties: very high.
 
@@ -73,9 +72,9 @@ The most plausible trajectory is therefore continued expansion of production, bu
 
 #### Sorghum and millet
 
-Sorghum and millet are especially important in northern Nigeria. NASS estimated 2022/23 production of roughly 8.0 Mt of sorghum and 6.2 Mt of millet (Food and Agricultural Organization of the United Nations and The World Bank, 2026). Their importance may actually increase from a climate-adaptation perspective, because they are better suited than maize or rice to relatively dry environments.
+Sorghum and millet are especially important in northern Nigeria. NASS estimated 2022/23 production of roughly 8.0 Mt of sorghum and 6.2 Mt of millet [@foodandagriculturalorganizationoftheunitednationsSurveyBriefAgricultural2026]. Their importance may actually increase from a climate-adaptation perspective, because they are better suited than maize or rice to relatively dry environments.
 
-However, their yields are still likely to be affected. The IPCC's assessment indicates that increasing temperatures and changing rainfall patterns pose substantial risks to African staple crops in dryland systems (IPCC, 2022). There is also some evidence that climate change is already affecting production in West Africa. Sultan et al. (2019) found that human-caused warming had already reduced simulated West African yields during 2000–2009 by approximately 10–20% for millet, and 5–15% for sorghum relative to a counterfactual climate without anthropogenic warming. Nigeria and Niger were among the countries with the largest production losses because of their large harvested areas
+However, their yields are still likely to be affected. The IPCC's assessment indicates that increasing temperatures and changing rainfall patterns pose substantial risks to African staple crops in dryland systems [@ipccClimateChange20222022]. There is also some evidence that climate change is already affecting production in West Africa. Sultan et al. [-@sultanEvidenceCropProduction2019] found that human-caused warming had already reduced simulated West African yields during 2000–2009 by approximately 10–20% for millet, and 5–15% for sorghum relative to a counterfactual climate without anthropogenic warming. Nigeria and Niger were among the countries with the largest production losses because of their large harvested areas
 
 Likely direction:
 
@@ -83,47 +82,33 @@ Likely direction:
 
 ### Crop production in 2030 and Climate Change
 
-The IPCC estimates that climate change has already reduced agricultural productivity growth in Africa and that staple-crop yields generally decline as warming increases. For West African maize, for example, the synthesis of modelling studies projects median yield reductions of approximately 9% at 1.5°C warming and 41% at 4°C, relative to 2005 yields, without adaptation. Adaptation can substantially reduce—but does not eliminate—these losses (IPCC, 2022).
+The IPCC estimates that climate change has already reduced agricultural productivity growth in Africa and that staple-crop yields generally decline as warming increases. For West African maize, for example, the synthesis of modelling studies projects median yield reductions of approximately 9% at 1.5°C warming and 41% at 4°C, relative to 2005 yields, without adaptation. Adaptation can substantially reduce—but does not eliminate—these losses [@ipccClimateChange20222022].
 
-Nigeria-specific research similarly finds that maize, rice, soybean, cassava, yam and groundnut have different yield responses to temperature and precipitation, meaning that the future Nigerian production map is likely to change rather than all crops simply declining together (Kolapo and Funmilayo Ojo, 2026).
+Nigeria-specific research similarly finds that maize, rice, soybean, cassava, yam and groundnut have different yield responses to temperature and precipitation, meaning that the future Nigerian production map is likely to change rather than all crops simply declining together [@kolapoWelfareProductivityImpact2021].
 
 Summary of potential changes in crop production by 2030 The likely Nigerian staple-crop transition is summarised in Table 1.
 
-+------------------------------------------+---------------------------------------------------------------------------------------+
-| Driver                                   | Expected effect by 2030                                                               |
-+==========================================+=======================================================================================+
-| Population growth                        | Strong ↑ demand                                                                       |
-+------------------------------------------+---------------------------------------------------------------------------------------+
-| Urbanisation                             | ↑ demand for rice, maize, processed cassava and convenience foods                     |
-+------------------------------------------+---------------------------------------------------------------------------------------+
-| Improved seed                            | ↑ yields                                                                              |
-+------------------------------------------+---------------------------------------------------------------------------------------+
-| Fertiliser/input use                     | ↑ yields, if affordability/access improve Irrigation ↑ rice and dry-season production |
-+------------------------------------------+---------------------------------------------------------------------------------------+
-| Multiple cropping                        | ↑ production, especially rice                                                         |
-+------------------------------------------+---------------------------------------------------------------------------------------+
-| Expansion of cultivated area             | ↑ production, but increasingly constrained                                            |
-+------------------------------------------+---------------------------------------------------------------------------------------+
-| Climate warming                          | ↓ yields for many crops                                                               |
-+------------------------------------------+---------------------------------------------------------------------------------------+
-| Rainfall variability                     | ↑ production risk                                                                     |
-+------------------------------------------+---------------------------------------------------------------------------------------+
-| Flooding                                 | ↑ localized crop losses                                                               |
-+------------------------------------------+---------------------------------------------------------------------------------------+
-| Drought/heat                             | ↑ northern production risk                                                            |
-+------------------------------------------+---------------------------------------------------------------------------------------+
-| Improved climate-resilient varieties     | Potentially ↑/stabilize yields                                                        |
-+------------------------------------------+---------------------------------------------------------------------------------------+
-| Crop switching                           | Increasingly important                                                                |
-+------------------------------------------+---------------------------------------------------------------------------------------+
-| Population growth relative to production | Potential ↑ food-import requirement                                                   |
-+------------------------------------------+---------------------------------------------------------------------------------------+
+| Driver | Expected effect by 2030 |
+|------------------------|------------------------------------------------|
+| Population growth | Strong ↑ demand |
+| Urbanisation | ↑ demand for rice, maize, processed cassava and convenience foods |
+| Improved seed | ↑ yields |
+| Fertiliser/input use | ↑ yields, if affordability/access improve Irrigation ↑ rice and dry-season production |
+| Multiple cropping | ↑ production, especially rice |
+| Expansion of cultivated area | ↑ production, but increasingly constrained |
+| Climate warming | ↓ yields for many crops |
+| Rainfall variability | ↑ production risk |
+| Flooding | ↑ localized crop losses |
+| Drought/heat | ↑ northern production risk |
+| Improved climate-resilient varieties | Potentially ↑/stabilize yields |
+| Crop switching | Increasingly important |
+| Population growth relative to production | Potential ↑ food-import requirement |
 
 : Likely Nigerian staple-crop transition
 
 The result is likely to be greater production but greater spatial differentiation. The broad expectation to 2030 The OECD-FAO Agricultural Outlook 2021–2030 anticipates continued expansion of African crop production through 2030.
 
-For Sub-Saharan Africa, production growth is expected to come from a combination of yield improvement, expansion of harvested area and greater cropping intensity. Rice is specifically identified as a crop for which expansion in West Africa—particularly Nigeria—is expected to involve greater use of multiple cropping/harvests (OECD/FAO, 2021).
+For Sub-Saharan Africa, production growth is expected to come from a combination of yield improvement, expansion of harvested area and greater cropping intensity. Rice is specifically identified as a crop for which expansion in West Africa—particularly Nigeria—is expected to involve greater use of multiple cropping/harvests [@oecd/faoOECDFAOAgriculturalOutlook2021].
 
 For Nigeria area expansion alone is unlikely to be sufficient. The OECD-FAO outlook expects a growing proportion of cereal-production growth globally to come from yield improvements, supported by improved varieties, better input efficiency and improved agronomic practices.
 
@@ -143,37 +128,37 @@ The Guinea savanna agro-ecological zone will potentially increase in importance 
 
 Southern Nigeria should see a continuing importance of cassava, yam and rice, with rainfall and flooding becoming increasingly important constraints. Irrigated areas offer opportunities for substantial production gains, particularly for rice.
 
-This is consistent with the World Bank's recent Nigeria climate assessment, which identifies agriculture as one of the sectors most exposed to climate impacts and emphasizes resilient crop varieties, improved agricultural practices and investment in agricultural adaptation (Kumar Vutukuru et al., 2026).
+This is consistent with the World Bank's recent Nigeria climate assessment, which identifies agriculture as one of the sectors most exposed to climate impacts and emphasizes resilient crop varieties, improved agricultural practices and investment in agricultural adaptation [@kumarvutukuruNigeriaCountryClimate2026].
 
 ### Pest and disease pressure on staple crops in Nigeria up to 2030
 
 There is evidence that pest and disease pressure on Nigerian staple crops will change by 2030, although the evidence is much stronger for some pests than for diseases. Climate change can make conditions more favourable for a pest in one region and less favourable in another. For Nigeria, the strongest evidence is for fall armyworm in maize, while there is emerging evidence for cassava brown streak disease and more general evidence that changing temperature and rainfall will alter pest/disease distributions.
 
-#### Maize  
+#### Maize
 
-Ibrahim et al. (2025) modelled maize production, fall armyworm (FAW) and white grub under climate change across Nigeria and found a moderate to high FAW growth risk across Nigeria, particularly during the 2021–2060 period. The model results showed substantial spatial variation in risk, with losses due to FAW in the range of 8–73% and white grub losses of approximately 18–77% depending on location and severity threshold. They conclude that pest-related losses could be larger than the direct yield effects of climate change itself in some locations.
+Ibrahim et al. [-@ibrahimSimulatingMappingRisks2025] modelled maize production, fall armyworm (FAW) and white grub under climate change across Nigeria and found a moderate to high FAW growth risk across Nigeria, particularly during the 2021–2060 period. The model results showed substantial spatial variation in risk, with losses due to FAW in the range of 8–73% and white grub losses of approximately 18–77% depending on location and severity threshold. They conclude that pest-related losses could be larger than the direct yield effects of climate change itself in some locations.
 
-A continent-wide FAW model actually projects that climatic suitability will eventually decline in the hotter and drier parts of West Africa (Paudel Timilsena et al., 2022). The study explicitly includes projections for 2030, 2050 and 2080. Nigeria remains among the West African countries capable of supporting year-round FAW populations, but increasing heat and moisture stress progressively reduce the optimal climatic range.
+A continent-wide FAW model actually projects that climatic suitability will eventually decline in the hotter and drier parts of West Africa [@paudeltimilsenaPotentialDistributionFall2022]. The study explicitly includes projections for 2030, 2050 and 2080. Nigeria remains among the West African countries capable of supporting year-round FAW populations, but increasing heat and moisture stress progressively reduce the optimal climatic range.
 
 FAW is already a major Nigerian maize pest, and climatic conditions remain favourable through the 2030 period. The geographical distribution and intensity of risk will change as warming and drying increase but modelling these changes for 2030 is beyond the scope of this report.
 
-#### Cassava 
+#### Cassava
 
-A 2024 continental modelling study by Sikazwe et al. (2024) examined the current and future distribution of cassava, Bemisia tabaci whiteflies, which are important disease vectors, and cassava brown streak virus disease (CBSD). The models projected shifts in the geographical distributions under future climate scenarios and identified Nigeria, Cameroon, Côte d'Ivoire and Ghana among the major cassava-producing countries at increased risk of CBSD invasion. This is potentially very important because CBSD has historically been much more important in eastern Africa.
+A 2024 continental modelling study by Sikazwe et al. [-@sikazweCurrentFutureScenarios2024] examined the current and future distribution of cassava, Bemisia tabaci whiteflies, which are important disease vectors, and cassava brown streak virus disease (CBSD). The models projected shifts in the geographical distributions under future climate scenarios and identified Nigeria, Cameroon, Côte d'Ivoire and Ghana among the major cassava-producing countries at increased risk of CBSD invasion. This is potentially very important because CBSD has historically been much more important in eastern Africa.
 
 The evidence here is less certain than for FAW and maize, however, because the modelling is at the African scale and involves projected suitability rather than a prediction that CBSD will definitely become established in particular Nigerian states.
 
-#### Rice 
+#### Rice
 
-For rice, the situation is less well quantified. Nigeria's 2024 Agricultural Productivity Survey (NAERLS/FMAFS, 2024) reports rice problems including rice blast, brown spot, bacterial leaf blight, stem borers, African gall mites, rodents, quelea birds, smut, and FAW. The reported incidence in the surveyed rice-producing states was generally light to moderate.
+For rice, the situation is less well quantified. Nigeria's 2024 Agricultural Productivity Survey [@naerls/fmafs2024WetSeason2024] reports rice problems including rice blast, brown spot, bacterial leaf blight, stem borers, African gall mites, rodents, quelea birds, smut, and FAW. The reported incidence in the surveyed rice-producing states was generally light to moderate.
 
 Changes in temperature, humidity, rainfall timing, flooding, irrigation, and crop phenology will change the environmental conditions determining rice pest and pathogen development. This becomes particularly important if Nigeria expands irrigated and multiple-season rice production, because irrigation can alter pest and pathogen environments independently of climate change.
 
-#### Summary 
+#### Summary
 
 There are at least four mechanisms operating simultaneously.
 
-1\) Warmer temperatures. These can increase insect development rates and the number of generations per year, and change pest overwintering/survival. They can also alter pathogen development and expand pest ranges into previously unsuitable areas. But sufficiently high temperatures can eventually reduce pest survival, as appears to happen with FAW in some of the hotter/drier parts of Africa (Paudel Timilsena et al., 2022).
+1\) Warmer temperatures. These can increase insect development rates and the number of generations per year, and change pest overwintering/survival. They can also alter pathogen development and expand pest ranges into previously unsuitable areas. But sufficiently high temperatures can eventually reduce pest survival, as appears to happen with FAW in some of the hotter/drier parts of Africa [@paudeltimilsenaPotentialDistributionFall2022].
 
 2\) Changing rainfall. This can increase fungal disease pressure and promote humidity-dependent pathogens. At the same time it will affect flooding-related disease and increase susceptibility due to plant stress. But drought can also favour some insects and suppress pathogens that require wet conditions.
 
@@ -183,30 +168,22 @@ There are at least four mechanisms operating simultaneously.
 
 The effect of these mechanisms are summarised in Table 2. That means that when trying to identify where particular staple varieties or biofortified varieties might be suitable in Nigeria in 2030, pest risk could potentially be incorporated as a separate suitability/production-risk layer but given the complexity that modelling is beyond the scope of the atlas.
 
-+------------+-----------------------------+------------------------------------+----------------------------------------------+
-| Staple     | Pest/disease pressure by    | Evidence                           | Main issue                                   |
-|            | \~2030                      |                                    |                                              |
-+============+=============================+====================================+==============================================+
-| Maize      | ↑ / changing geographically | Strong                             | Fall armyworm, white grub                    |
-+------------+-----------------------------+------------------------------------+----------------------------------------------+
-| Cowpea     | Likely ↑/changing           | Moderate for general pest pressure | Insects, especially under heat stress        |
-+------------+-----------------------------+------------------------------------+----------------------------------------------+
-| Sorghum    | Changing                    | Weak for pests specifically        | Climate × pest interactions                  |
-+------------+-----------------------------+------------------------------------+----------------------------------------------+
-| Millet     | Changing                    | Weak for pests specifically        | Heat/drought × pest interactions             |
-+------------+-----------------------------+------------------------------------+----------------------------------------------+
-| Rice       | ↑/changing                  | Moderate–weak                      | Blast, bacterial disease, stem borers, mites |
-+------------+-----------------------------+------------------------------------+----------------------------------------------+
-| Cassava    | ↑ risk                      | Moderate                           | CBSD + Bemisia; invasion risk                |
-+------------+-----------------------------+------------------------------------+----------------------------------------------+
+| Staple | Pest/disease pressure by \~2030 | Evidence | Main issue |
+|---------------|---------------|------------------|-----------------------|
+| Maize | ↑ / changing geographically | Strong | Fall armyworm, white grub |
+| Cowpea | Likely ↑/changing | Moderate for general pest pressure | Insects, especially under heat stress |
+| Sorghum | Changing | Weak for pests specifically | Climate × pest interactions |
+| Millet | Changing | Weak for pests specifically | Heat/drought × pest interactions |
+| Rice | ↑/changing | Moderate–weak | Blast, bacterial disease, stem borers, mites |
+| Cassava | ↑ risk | Moderate | CBSD + Bemisia; invasion risk |
 
 : Summary of evidence for pest and disease potential changes by 2030
 
-## Changes to consumption patterns 
+## Changes to consumption patterns
 
 There is evidence that Nigeria’s staple-food consumption will change by 2030. We have a reasonable indication about the direction of change, and some crop-specific demand projections, but much less reliable evidence for exact future per-capita consumption by crop and state.
 
-Recent research (Petrikova et al., 2023, Chiaka et al., 2022, Familusi and Oranu, 2020, Holleman and Latino, 2023) points to three overlapping processes:
+Recent research [@petrikovaNigerianDietIts2023;@chiakaChangingFoodConsumption2022;@familusiRiceDemandSupply2020;@hollemanVariationsSubnationalCost2023]points to three overlapping processes:
 
 1\) Total demand will grow substantially, primarily because Nigeria’s population is increasing.
 
@@ -216,52 +193,43 @@ Recent research (Petrikova et al., 2023, Chiaka et al., 2022, Familusi and Oranu
 
 So a long-term trend towards particular foods should not be treated as inevitable.
 
-### Staple crop consumption changes 
+### Staple crop consumption changes
 
 These are evidence-based expectations, not all direct forecasts for Nigeria.
 
-+------------------------------+--------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Staple product               | Likely direction to 2030                                                                         | Evidence and interpretation                                                                                                                                                                                                                                                             |
-+==============================+==================================================================================================+=========================================================================================================================================================================================================================================================================================+
-| Cassava and cassava products | Continued major role; demand may increase when other staples become expensive                    | Cassava is central to southern Nigerian diets and can substitute for rice under price pressure. Roots and tubers are also expected to remain important in African diets through 2030 (Chiaka et al., 2022, OECD/FAO, 2021).                                                             |
-+------------------------------+--------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Cowpea and other pulses      | Likely to remain important, but future growth is uncertain                                       | Cowpea is an important secondary food option in Nigerian household consumption research. The available evidence is less decisive about its specific trajectory to 2030 (Chiaka et al., 2022).                                                                                           |
-+------------------------------+--------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Maize                        | Total demand likely to increase; possible substitution for rice                                  | Nigerian household evidence reports switching from rice to maize when rice is relatively expensive. Maize is also an important staple and has non-food uses, so production growth cannot be equated directly with human consumption growth (Chiaka et al., 2022, OECD/FAO, 2021).       |
-+------------------------------+--------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Rice                         | Strong increase in total demand; per-capita trend less certain                                   | A Nigeria-specific study projected a 67.35% increase in aggregate rice demand between 2018 and 2030, with demand increasing in all six geopolitical zones. This is a model projection, not a verified outcome (Familusi and Oranu, 2020).                                               |
-+------------------------------+--------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Sorghum and millet           | Potentially declining share of the food basket, but substantial regional importance will remain  | The longer-term Nigerian dietary review identifies a shift away from traditional grains towards rice, maize and wheat, particularly in urban areas, the south and wealthier households. This does not imply that absolute consumption will decline everywhere (Petrikova et al., 2023). |
-+------------------------------+--------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Staple product | Likely direction to 2030 | Evidence and interpretation |
+|--------------|--------------|--------------------------------------------|
+| Cassava and cassava products | Continued major role; demand may increase when other staples become expensive | Cassava is central to southern Nigerian diets and can substitute for rice under price pressure. Roots and tubers are also expected to remain important in African diets through 2030 [@chiakaChangingFoodConsumption2022;@oecd/faoOECDFAOAgriculturalOutlook2021]. |
+| Cowpea and other pulses | Likely to remain important, but future growth is uncertain | Cowpea is an important secondary food option in Nigerian household consumption research. The available evidence is less decisive about its specific trajectory to 2030 [@chiakaChangingFoodConsumption2022]. |
+| Maize | Total demand likely to increase; possible substitution for rice | Nigerian household evidence reports switching from rice to maize when rice is relatively expensive. Maize is also an important staple and has non-food uses, so production growth cannot be equated directly with human consumption growth [@chiakaChangingFoodConsumption2022;@oecd/faoOECDFAOAgriculturalOutlook2021]. |
+| Rice | Strong increase in total demand; per-capita trend less certain | A Nigeria-specific study projected a 67.35% increase in aggregate rice demand between 2018 and 2030, with demand increasing in all six geopolitical zones. This is a model projection, not a verified outcome [@familusiRiceDemandSupply2020]. |
+| Sorghum and millet | Potentially declining share of the food basket, but substantial regional importance will remain | The longer-term Nigerian dietary review identifies a shift away from traditional grains towards rice, maize and wheat, particularly in urban areas, the south and wealthier households. This does not imply that absolute consumption will decline everywhere [@petrikovaNigerianDietIts2023]. |
 
 : Staple crop potential consumption changes
 
-### Summary 
+### Summary
 
 1\. Population growth is likely to dominate growth in total food demand.
 
-Even if per-capita consumption of a particular crop changes little, national demand can rise substantially as the population grows. OECD–FAO projections also suggest that staple foods will remain central to diets in sub-Saharan Africa through 2030, with dietary diversification constrained by low purchasing power. These are regional projections rather than Nigeria-specific estimates (OECD/FAO, 2021).
+Even if per-capita consumption of a particular crop changes little, national demand can rise substantially as the population grows. OECD–FAO projections also suggest that staple foods will remain central to diets in sub-Saharan Africa through 2030, with dietary diversification constrained by low purchasing power. These are regional projections rather than Nigeria-specific estimates [@oecd/faoOECDFAOAgriculturalOutlook2021].
 
 2\. There is no single Nigerian dietary transition.
 
-The six-zone study found northern regions had greater land requirements associated with rice and maize consumption, while southern regions had greater requirements associated with cassava and yam. The broader dietary review also identifies stronger shifts towards rice, maize and wheat among urban and wealthier consumers. A national-average forecast would therefore conceal important differences in the staple mix (Chiaka et al., 2022, Petrikova et al., 2023).
+The six-zone study found northern regions had greater land requirements associated with rice and maize consumption, while southern regions had greater requirements associated with cassava and yam. The broader dietary review also identifies stronger shifts towards rice, maize and wheat among urban and wealthier consumers. A national-average forecast would therefore conceal important differences in the staple mix [@chiakaChangingFoodConsumption2022;@petrikovaNigerianDietIts2023].
 
 3\. Price shocks can be as important as long-term preferences.
 
-The observed switching from rice to maize, cassava and yam is particularly relevant when interpreting Nigeria’s recent food-price pressures. It suggests that the future food basket is partly a response to affordability, not simply a gradual shift towards preferred foods. However, the 2022 consumption study is evidence of observed behaviour, not a forecast of how much substitution will occur by 2030 (Chiaka et al., 2022).  
+The observed switching from rice to maize, cassava and yam is particularly relevant when interpreting Nigeria’s recent food-price pressures. It suggests that the future food basket is partly a response to affordability, not simply a gradual shift towards preferred foods. However, the 2022 consumption study is evidence of observed behaviour, not a forecast of how much substitution will occur by 2030 [@chiakaChangingFoodConsumption2022].  
 
-## Changes to population 
+## Changes to population
 
-The relationship between population growth and food consumption can be examined within a Malthusian theoretical framework. 
-Malthus (1798) argued that population growth has the potential to outpace the expansion of food production, resulting in increasing pressure on available resources and declining food availability per capita. 
-In agricultural economies, this mechanism may operate through diminishing returns to land, competition for agricultural resources and increasing demand for food relative to productive capacity. 
+The relationship between population growth and food consumption can be examined within a Malthusian theoretical framework. Malthus [-@malthusEssayPrinciplePopulation1798] argued that population growth has the potential to outpace the expansion of food production, resulting in increasing pressure on available resources and declining food availability per capita. In agricultural economies, this mechanism may operate through diminishing returns to land, competition for agricultural resources and increasing demand for food relative to productive capacity.
 
-There is some empirical support for this hypothesis in Nigeria. Studies examining the relationship between population growth and agricultural production have identified evidence of short-term demographic pressure on food production (Sakanko and David, 2018), while other research suggests that increases in agricultural output have not always kept pace proportionately with population growth (Ogundipe et al., 2020). 
+There is some empirical support for this hypothesis in Nigeria. Studies examining the relationship between population growth and agricultural production have identified evidence of short-term demographic pressure on food production [@sakankoEconometricValidationMalthusian2018], while other research suggests that increases in agricultural output have not always kept pace proportionately with population growth [@ogundipeEnvironmentalDegradationFood2020].
 
-At the subnational level, Chiaka et al. (2022) identify considerable differences in agricultural production across Nigerian states and highlight the potential vulnerability of densely populated states with relatively low food production.
-Nevertheless, the relationship is unlikely to be uniform across Nigeria. 
+At the subnational level, Chiaka et al. [-@chiakaChangingFoodConsumption2022] identify considerable differences in agricultural production across Nigerian states and highlight the potential vulnerability of densely populated states with relatively low food production. Nevertheless, the relationship is unlikely to be uniform across Nigeria.
 
-National-level evidence indicates that aggregate per-capita food availability has increased alongside population growth, suggesting that improvements in agricultural production have, at least historically, compensated for demographic expansion (Thomas and Turk, 2023). Furthermore, interstate food trade, agricultural intensification, household purchasing power and differences in market accessibility can substantially modify the relationship between local population growth and food consumption. 
+National-level evidence indicates that aggregate per-capita food availability has increased alongside population growth, suggesting that improvements in agricultural production have, at least historically, compensated for demographic expansion [@thomasFoodInsecurityNigeria2023]. Furthermore, interstate food trade, agricultural intensification, household purchasing power and differences in market accessibility can substantially modify the relationship between local population growth and food consumption.
 
 Consequently, population growth is better understood as a potential source of pressure on per-capita food consumption, the magnitude of which depends on the capacity of agricultural production and food distribution systems to respond to increasing demand.
 
@@ -269,21 +237,17 @@ For Nigeria, the evidence is particularly strong for continued rapid population 
 
 ### Main changes expected by 2030
 
-**Rapid population growth**
-The UN medium projection puts Nigeria at approximately 262 million people in 2030, compared with approximately 214 million in 2020—an increase of about 23% (United Nations, 2024). 
+**Rapid population growth** The UN medium projection puts Nigeria at approximately 262 million people in 2030, compared with approximately 214 million in 2020—an increase of about 23% [@unitednationsWorldPopulationProspects2024].
 
-**Urban growth**
-The UN’s 2025 urbanisation projections anticipate continued growth in Nigerian cities and towns. The exact urban share depends on whether urban areas are defined using Nigeria’s national definition or the UN’s harmonised Degree of Urbanization classification (United Nations, 2025). 
+**Urban growth** The UN’s 2025 urbanisation projections anticipate continued growth in Nigerian cities and towns. The exact urban share depends on whether urban areas are defined using Nigeria’s national definition or the UN’s harmonised Degree of Urbanization classification [@unitednationsWorldUrbanizationProspects2025].
 
-**Young population** 
-Nigeria will remain demographically young. The number of children and young adults will continue to matter for demand for staple foods, while gradual changes in fertility and survival alter the population's age structure (United Nations, 2024). 
+**Young population** Nigeria will remain demographically young. The number of children and young adults will continue to matter for demand for staple foods, while gradual changes in fertility and survival alter the population's age structure [@unitednationsWorldPopulationProspects2024].
 
 ## Modelling changes to crop suitability
 
-For modelling crop production we used Innovation Recommendation domain Mapping (IRM), a multi-criteria evaluation of the likelihood of adoption of an agricultural innovation (Farrow et al., 2026). IRM normally considers two main drivers of adoption: biophysical aptitude, and socio-economic feasibility, however in this implementation we only modelled the biophysical aptitude. 
+For modelling crop production we used Innovation Recommendation domain Mapping (IRM), a multi-criteria evaluation of the likelihood of adoption of an agricultural innovation [@farrowMappingRecommendationDomains2026]. IRM normally considers two main drivers of adoption: biophysical aptitude, and socio-economic feasibility, however in this implementation we only modelled the biophysical aptitude.
 
-We chose five crops for the suitability modelling. 
-Cassava is a priority crop for biofortification and was chosen due to its long maturity period, because it is a root crop, that is biofortified with pro-vitamin A, and because it is produced mainly in the south and central areas of Nigeria.
+We chose five crops for the suitability modelling. Cassava is a priority crop for biofortification and was chosen due to its long maturity period, because it is a root crop, that is biofortified with pro-vitamin A, and because it is produced mainly in the south and central areas of Nigeria.
 
 The second crop chosen was cowpea. This crop is an opportunity for biofortification with elevated contents of zinc and iron. It is a legume crop and is grown mainly in northern Nigeria.
 
@@ -293,8 +257,9 @@ The fourth crop is rainfed rice. This is another priority cereal crop, which in 
 
 The final crop that we modelled was sweet potato. This is a root/tuber priority crop, which can be biofortified with pro-vitamin A. It is grown mainly in central Nigeria.
 
-The IRM approach matches the requirements of a crop with the characteristics of the environment. 
-The requirements we used for Nigeria are for a generic variety and are extracted from Sys et al. (1993). We did not include all of the criteria that are in the reference. Instead we concentrated on climatic criteria that are likely to change due to global warming.
+The IRM approach matches the requirements of a crop with the characteristics of the environment. The requirements we used for Nigeria are for a generic variety and are extracted from Sys et al. [-@sysLandevaluation1993]. We did not include all of the criteria that are in the reference. Instead we concentrated on climatic criteria that are likely to change due to global warming.
+
+For the 2030 time period the model uses a relatively conservative Shared Socioeconomic Pathway (SSP3-70) with medium-high emissions. We use precipitation and temperature from an ensemble of seven global circulation models.
 
 ```{r}
 #| label: states
@@ -377,7 +342,6 @@ kable(arrange(top_n(df_cassava_BA_opt, -5, optimal_pc_change), optimal_pc_change
 
 ```
 
-
 The states which show the greatest loss of suitability are Ebonyi and Anambra in South east Nigeria, both decreasing by 10%, although the overall suitability is still moderately high (@tbl-compare_cassava). States that improve are Cross River and Delta.
 
 ### Cowpea Suitability
@@ -419,8 +383,6 @@ Cowpea is broadly suitable in the north of Nigeria and in central Nigeria, excep
 
 The pattern of suitability in 2030 is similar to the current suitability, but more areas in the centre of the country are unsuitable, while suitability improves slightly in the east of the country (@fig-compare_cowpea). The same criteria limit suitability as at present, with only the spatial pattern changing.
 
-
-
 ```{r}
 #| label: tbl-compare_cowpea
 #| tbl-cap: "Cowpea suitability and changes per state"
@@ -452,7 +414,6 @@ kable(arrange(top_n(df_cowpea_BA_opt, -5, optimal_pc_change), optimal_pc_change)
 When the changes are viewed at the state level we see that Imo and Edo states increase by 7%, whereas Zamfara and Jigawa both decrease by 9% (@tbl-compare_cowpea).
 
 ### Maize Suitability
-
 
 ```{r}
 #| label: fig-compare_maize
@@ -519,9 +480,7 @@ kable(arrange(top_n(df_maize_BA_opt, -5, optimal_pc_change), optimal_pc_change),
 
 ```
 
-
 The state with the biggest loss in suitability is Borno – by 8%. States with an improved suitability are Anambra, by 8% and Imo with 7%, both in South East zone, although Imo is still relatively unsuitable (@tbl-compare_maize).
-
 
 ### Rice Suitability
 
@@ -558,7 +517,7 @@ plot_raster_grid(rasters, legend_title = "Suitability",
 
 ```
 
-Rainfed rice is well suited to much of Nigeria  (@fig-compare_rice), except the far south, the far north east, and the mid altitude areas of the Jos plateau and in southern Taraba.
+Rainfed rice is well suited to much of Nigeria (@fig-compare_rice), except the far south, the far north east, and the mid altitude areas of the Jos plateau and in southern Taraba.
 
 The situation for rice in 2030 is similar to that of maize, with an overall improvement in suitability in much of central Nigeria (@fig-compare_rice), but also an improvement in southern Nigeria and in the mid altitude areas.
 
@@ -667,9 +626,9 @@ We limit our model for changes in food and crop consumption to applying factors 
 
 ### Changes in population
 
-The only non-constructed sub-national population series for Nigeria comes from the National Population Commission (NPC) / National Bureau of Statistics (NBS), who project forward from the 2006 census. Since NPC/NBS have not publicly released data for 2025 or projections to 2030 we take as our baseline each state's actual government-published 2016 estimate. 
+The only non-constructed sub-national population series for Nigeria comes from the National Population Commission (NPC) / National Bureau of Statistics (NBS) [@nationalbureauofstatisticsnbsPopulationForecasts], who project forward from the 2006 census. Since NPC/NBS have not publicly released data for 2025 or projections to 2030 we take as our baseline each state's actual government-published 2016 estimate.
 
-Using growth rates from NPC/NBS yields a national total of \~260M in 2025 and \~307M in 2030. This is significantly higher than the UN World Population Prospects-based estimate \[\@unitednationsWorldPopulationProspects2024\] most international sources cite \~237–238M for 2025. For our model we use the more conservative UN projections.
+Using growth rates from NPC/NBS yields a national total of \~260M in 2025 and \~307M in 2030. This is significantly higher than the UN World Population Prospects-based estimate [@unitednationsWorldPopulationProspects2024] most international sources cite \~237–238M for 2025. For our model we use the more conservative UN projections.
 
 #### Population projection
 
@@ -716,28 +675,25 @@ kable(
 
 ```
 
-
-
-The consumption indicator is based on data from the GHS 2023-24 household survey, and uses the official 2023 population projections for each state.
-
+The consumption indicator is based on data from the GHS 2023-24 household survey [@nationalbureauofstatisticsnbsNigeriaGeneralHousehold2024], and uses the official 2023 population projections for each state.
 
 ### Simulating effect of Urbanisation on consumption
 
-We apply a simple model which shows how urbanisation would affect the per capita consumption of those crops. We apply a factor to simulate differences in urban and rural consumption of a particular crop. Each crop has a different factor. 
+We apply a simple model which shows how urbanisation would affect the per capita consumption of those crops. We apply a factor to simulate differences in urban and rural consumption of a particular crop. Each crop has a different factor.
 
-The factors are estimates based on the existing literature (@tbl-multiplier). For instance, household survey data show rural families eating more maize and cassava (Petrikova et al., 2023). Meanwhile, rice demand is higher in urban areas, and rural demand for maize is lower (Ashagidigbi, 2019). Rice consumption is nearly universal in urban households (99% versus 90% in rural). Cassava roots are eaten far less in urban households (4% versus 18%), but cassava flour is similar (18% versus 16%). Sweet potato is slightly lower in urban households (14% versus 17%).
+The factors are estimates based on the existing literature (@tbl-multiplier). For instance, household survey data show rural families eating more maize and cassava [@petrikovaNigerianDietIts2023]. Meanwhile, rice demand is higher in urban areas, and rural demand for maize is lower [@ashagidigbiDemandRiceHouseholds2019]. Rice consumption is nearly universal in urban households (99% versus 90% in rural). Cassava roots are eaten far less in urban households (4% versus 18%), but cassava flour is similar (18% versus 16%). Sweet potato is slightly lower in urban households (14% versus 17%).
 
-| Crop |	Urban/rural factor (central) |	Plausible range	| Confidence | 
-|------|-----------------------------------|------------------|------------|
-| Rice	|1.4|	1.2–1.8	| Direction strong, size weak |
-| Maize|	0.7|	0.5–0.9	| Direction good |
-| Cassava|	0.8 (roots ~0.5, gari/flour ~1.0) |	0.6–1.0	| Depends on the form eaten |
-| Cowpea	|0.95|	0.7–1.2	| No clear signal |
-| Sweet potato	|0.75|	0.5–1.0 |	Weak, mainly NW/NE |
+| Crop | Urban/rural factor (central) | Plausible range | Confidence |
+|--------------|------------------------------|--------------|--------------|
+| Rice | 1.4 | 1.2–1.8 | Direction strong, size weak |
+| Maize | 0.7 | 0.5–0.9 | Direction good |
+| Cassava | 0.8 (roots \~0.5, gari/flour \~1.0) | 0.6–1.0 | Depends on the form eaten |
+| Cowpea | 0.95 | 0.7–1.2 | No clear signal |
+| Sweet potato | 0.75 | 0.5–1.0 | Weak, mainly NW/NE |
 
 : Urban/rural crop factors per crop {#tbl-multiplier}
 
-MICS (National Bureau of Statistics (NBS) and United Nations Children’s Fund (UNICEF), 2022) puts the national urban share at 42.5% of the population, well below the UN-based 54.9% for 2025. That is partly a definitional gap: its sampling frame is the updated 2006 census, which classifies enumeration areas as urban or rural by fixed size cut-offs.
+MICS [@nationalbureauofstatisticsnbsMultipleIndicatorCluster2022] puts the national urban share at 42.5% of the population, well below the UN-based 54.9% for 2025. That is partly a definitional gap: its sampling frame is the updated 2006 census, which classifies enumeration areas as urban or rural by fixed size cut-offs.
 
 We treated the MICS state shares as the \~2021 baseline and apply the UN’s national change as a uniform shift on the logit scale. Going from 2021 to 2025 that is about +0.09, and to 2030 about +0.29, derived from the UN national path of roughly 52% (2020), 54.9% (2025) and 59.6% (2030). We report the results as MICS-definition urban shares for 2025 and 2030. States near 50% would gain the most (roughly +2 points by 2025 and +7 by 2030), and states near 5% or 95% almost nothing.
 
@@ -745,23 +701,19 @@ When we review the MICS urban/rural shares some state values look odd against th
 
 ### Population/Urbanisation Model
 
-Our consumption figures are from the 2023/24 GDHS panel survey (National Bureau of Statistics (NBS), 2024b).
+Our consumption figures are from the 2023/24 GDHS panel survey [@nationalbureauofstatisticsnbsGeneralHouseholdSurvey2024].
 
+1.  Urban share in 2023. Interpolate between our 2021 and 2025 values. The midpoint is fine: u₂₃ = (u₂₁ + u₂₅)/2. Interpolating on the logit scale instead makes a negligible difference.
 
-1. Urban share in 2023. Interpolate between our 2021 and 2025 values. The midpoint is fine: u₂₃ = (u₂₁ + u₂₅)/2. Interpolating on the logit scale instead makes a negligible difference.
+2.  Split the 2023 total. Since T = (1 − u₂₃)·R + u₂₃·m·R:
 
-2. Split the 2023 total. Since T = (1 − u₂₃)·R + u₂₃·m·R:
-
-R₂₃ = T ÷ [1 + u₂₃(m − 1)]
-U₂₃ = m × R₂₃
+R₂₃ = T ÷ \[1 + u₂₃(m − 1)\] U₂₃ = m × R₂₃
 
 This reproduces T exactly when you re-weight.
 
-3. Project to 2030. Hold R and U constant and let only the urban share change:
+3.  Project to 2030. Hold R and U constant and let only the urban share change:
 
-T₂₀₃₀ = R₂₃ × [1 + u₂₀₃₀(m − 1)]
-
-
+T₂₀₃₀ = R₂₃ × \[1 + u₂₀₃₀(m − 1)\]
 
 ```{r}
 
@@ -770,7 +722,6 @@ df_crop_state_results_benchmarked_smoothed <- read.csv("E:/repos/Nigeria_Biofort
 df_MICS_urban_rural <- read.csv("E:/repos/Nigeria_Biofortification_Atlas/tab_data/nigeria_state_urban_share_MICS_based.csv")
 
 ```
-
 
 #### Cassava 2030 consumption
 
@@ -820,11 +771,9 @@ kable(arrange(top_n(df_cassava_consumption_2030_sel, -5, change_pc_capita_cassav
 
 ```
 
-
 #### Cowpea 2030 consumption
 
 The biggest percentage changes in this model are for a number of states that experience urbanisation - such as Borno, Rivers, Delta and Kaduna, while the biggest in kilograms is again for Rivers state. The differences due to urbanisation would be small, however.
-
 
 ```{r}
 #| label: tbl-compare_cowpea_cons
@@ -874,7 +823,6 @@ kable(arrange(top_n(df_cowpea_consumption_2030_sel, -5, change_pc_capita_cowpea_
 
 The biggest percentage changes in this model are again for a number of states that experience urbanisation - such as Borno, Rivers, Delta and Kaduna, while the biggest in kilograms is for Plateau state. The differences due to urbanisation would be small, however.
 
-
 ```{r}
 #| label: tbl-compare_maize_cons
 #| tbl-cap: "Maize per capita consumption and changes per state"
@@ -919,12 +867,9 @@ kable(arrange(top_n(df_maize_consumption_2030_sel, -5, change_pc_capita_maize_pc
 
 ```
 
-
-
 #### Rice 2030 consumption
 
 The biggest percentage changes in this model are in Kaduna and Kano, while the biggest in kilograms is for Rivers state. The differences due to urbanisation would be small, however.
-
 
 ```{r}
 #| label: tbl-compare_rice_cons
@@ -970,13 +915,9 @@ kable(arrange(top_n(df_rice_consumption_2030_sel, -5, change_pc_capita_rice_pc),
 
 ```
 
-
-
-
 #### Sweet Potato 2030 consumption
 
 The biggest percentage changes in this model would be for Borno state, while the biggest in kilograms is for Zamfara state. The differences due to urbanisation would be small, however.
-
 
 ```{r}
 #| label: tbl-compare_spot_cons
@@ -1022,14 +963,12 @@ kable(arrange(top_n(df_spot_consumption_2030_sel, -5, change_pc_capita_spot_pc),
 
 ```
 
-
 ## Conclusions
 
-Nigeria is likely to experience changes in climate, population size, urbanisation, crop suitability and agricultural production systems between now and 2030. 
-Crop-specific suitability modelling suggests some geographic redistribution of production potential, particularly for maize, rice and sweet potato, while cassava suitability declines in parts of the southeast, and northern Nigeria becomes increasingly constrained for some crops. 
+Nigeria is likely to experience changes in climate, population size, urbanisation, crop suitability and agricultural production systems between now and 2030. Crop-specific suitability modelling suggests some geographic redistribution of production potential, particularly for maize, rice and sweet potato, while cassava suitability declines in parts of the southeast, and northern Nigeria becomes increasingly constrained for some crops.
 
-Nevertheless, the resulting effects are modest because the projected suitability changes are relatively small and because suitability is assumed to translate proportionally into harvested-area changes. 
+Nevertheless, the resulting effects are modest because the projected suitability changes are relatively small and because suitability is assumed to translate proportionally into harvested-area changes.
 
-Urbanisation also produces only limited changes in the consumption indices. While evidence suggests increasing demand for rice and declining relative importance of some traditional staples in urban areas, the projected shifts in per-capita consumption are generally small at state level and would be insufficient to substantially alter BPI rankings by 2030. 
+Urbanisation also produces only limited changes in the consumption indices. While evidence suggests increasing demand for rice and declining relative importance of some traditional staples in urban areas, the projected shifts in per-capita consumption are generally small at state level and would be insufficient to substantially alter BPI rankings by 2030.
 
-The principal reason for the limited change in outcomes is that the modelling framework currently includes only a subset of the processes likely to affect future biofortification impact. 
+The principal reason for the limited change in outcomes is that the modelling framework currently includes only a subset of the processes likely to affect future biofortification impact.
