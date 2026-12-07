@@ -138,11 +138,9 @@ There are also some locations that combine functions:
 
 - Assembly, Retail and Wholesale
 
-
 ```{=latex}
 \clearpage
 ```
-
 
 ## Market flows in Nigeria
 
@@ -203,11 +201,9 @@ plot_map(vect_state_geo_cassava_VitA_BPI_compare,
 
 The market flows are displayed with the Target Areas which were a product of the prioritisation in the [BPI chapter](#sec-bpi).
 
-@fig-market_cassava_VitA can be used to identify historical market linkages between intervention and impact areas, that can be strengthened or investigated for any modifications required for biofortified crops and processed products. The map also shows the main markets for cassava, notably the wholesale markets in the south. 
-Target Areas for cassava include Taraba state in eastern Nigeria which was not noted by FEWS NET in 2008 for the presence of an important market for cassava. The market linkages within the state may therefore warrant investigation and strengthening. Nasarawa state in North Central zone was classed as an area with a potential surplus production. There is an important market in Lafia, but in 2008 there were no direct flows from this market to other states.
+@fig-market_cassava_VitA can be used to identify historical market linkages between intervention and impact areas, that can be strengthened or investigated for any modifications required for biofortified crops and processed products. The map also shows the main markets for cassava, notably the wholesale markets in the south. Target Areas for cassava include Taraba state in eastern Nigeria which was not noted by FEWS NET in 2008 for the presence of an important market for cassava. The market linkages within the state may therefore warrant investigation and strengthening. Nasarawa state in North Central zone was classed as an area with a potential surplus production. There is an important market in Lafia, but in 2008 there were no direct flows from this market to other states.
 
 Fresh cassava tubers perish quickly and are expensive to transport. Therefore processing into food products like flour, Gari, or chips is essential for sales in impact areas such as Niger state. This is already very common in Nigeria but the micronutrient content of processed products will need to be monitored to ensure that these products will have an effect on Vitamin A deficiency levels in the target population.
-
 
 ```{=latex}
 \clearpage
@@ -270,7 +266,6 @@ The majority of the market flows in 2008 were from north to south, with numerous
 
 The BPI classes a number of states for intervention where there is a possible surplus, some of these like Adamawa, Benue and Kogi are not traditional cowpea surplus areas and may require market strengthening if iron rich varieties are grown in these states and need to be sold in impact states such as Akwa Ibom, Rivers and Bayelsa.
 
-
 ```{=latex}
 \clearpage
 ```
@@ -328,7 +323,6 @@ plot_map(vect_state_geo_maize_VitA_BPI_compare,
 
 The historical flow of maize was from northern Nigeria to Niger and to wholesale markets in southern Nigeria (@fig-market_maize_VitA). Assembly markets like Makarfi, Saminaka, Funtua and Dan Dume are important for the aggregation of maize grain. There is a presence of many wholesale and retail markets in the impact areas for Vitamin A maize, with the exception of Bauchi and Taraba.
 
-
 ```{=latex}
 \clearpage
 ```
@@ -384,10 +378,8 @@ plot_map(vect_state_geo_sorghum_Zn_BPI_compare,
 
 ```
 
-
 The Target Areas for Sorghum Zinc and Sorghum Iron are similar, so we only show the market flows overlaid on the Sorghum Zinc Target Areas (@fig-market_sorghum_Zn).
 
 The impact areas for Zinc rich Sorghum are exclusively in the north of Nigeria. There are numerous assembly markets in these areas which are mobilised to distribute Sorghum within states and also to southern geopolical zones. North eastern markets which were especially important for Sorghum in 2008 included Bama and Mongonu in Borno state, Buni, Kumo and Ngalda in Yobe and Gombe states, and Gujungu and Keffin Hausa in Jigawa state.
 
 There were no states identified as having a large production with less than average consumption. Although Niger state had a high consumption, high deficiency levels and low production, so markets like Mokwa and Minna will be important for ensuring the population has access to Zinc rich Sorghum products.
-

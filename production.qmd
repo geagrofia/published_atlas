@@ -6,22 +6,20 @@ source(here::here("R", "setup.R"))
 
 ```
 
+There are currently no statistics on the state-level production of biofortified varieties of staple crops. We instead map the production at the crop level, using two sources of data - the NASS household surveys (the National Agricultural Sample Survey, run by the National Bureau of Statistics with partners [@nationalbureauofstatisticsnbsNationalAgriculturalSample2023] ) and NAERLS reports (National Agricultural Extension and Research Liaison Services, e.g. the Agricultural Performance Survey [@naerls/fmafs2024WetSeason2024] )( @tbl-Conclusion ).
 
-There are currently no statistics on the state-level production of biofortified varieties of staple crops. We instead map the production at the crop level, using two sources of data - the NASS household surveys (the National Agricultural Sample Survey, run by the National Bureau of Statistics with partners) and NAERLS reports (National Agricultural Extension and Research Liaison Services, e.g. the Agricultural Performance Survey)( @tbl-Conclusion ).
-
-+--------+------------+--------------+-----------------------+---------------+
-| Source | Spatial    | Most recent  | Crops (selected)      | Indicators    |
-|        | Resolution | data         |                       |               |
-+========+============+=============:+=======================+===============+
-| NAERLS | State      | 2024         | - **Banana/Plantain** | - Area        |
-| /FMAFS |            |              | - **Rice**            | - Production  |
-|        |            |              | - **Sorghum**         | - Yield       |
-+--------+------------+--------------+-----------------------+---------------+
-| NBS    | State      | 2022         | - **Cassava**         | - Harvest     |
-| /NASS  |            |              | - **Cowpea**          |   Area        |
-|        |            |              | - **Maize**           | - Production  |
-|        |            |              | - **Sweet Potato**    | - Yield       |
-+--------+------------+--------------+-----------------------+---------------+
++---------------+--------------------+------------------+-----------------------+----------------+
+| Source        | Spatial Resolution | Most recent data | Crops (selected)      | Indicators     |
++===============+====================+=================:+=======================+================+
+| NAERLS /FMAFS | State              | 2024             | - **Banana/Plantain** | - Area         |
+|               |                    |                  | - **Rice**            | - Production   |
+|               |                    |                  | - **Sorghum**         | - Yield        |
++---------------+--------------------+------------------+-----------------------+----------------+
+| NBS /NASS     | State              | 2022             | - **Cassava**         | - Harvest Area |
+|               |                    |                  | - **Cowpea**          | - Production   |
+|               |                    |                  | - **Maize**           | - Yield        |
+|               |                    |                  | - **Sweet Potato**    |                |
++---------------+--------------------+------------------+-----------------------+----------------+
 
 : Selected Crop Production data sources for Nigeria {#tbl-Conclusion}
 
@@ -251,7 +249,7 @@ plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
 
 ```
 
-Crop production statistics are very sparse for banana and plantain, and only a few states recorded production in 2024 (@fig-banana_plantain_production). 
+Crop production statistics are very sparse for banana and plantain, and only a few states recorded production in 2024 (@fig-banana_plantain_production).
 
 The state with the largest harvested area is Kwara, followed by Edo and Bayelsa (@tbl-banana_plantain_top_5-1). However, Ebonyi and Akwa Ibom have the highest production (@tbl-banana_plantain_top_5-2) and yield (@tbl-banana_plantain_top_5-3) of bananas/plantains.
 
@@ -273,7 +271,6 @@ kable(arrange(top_n(select(as.data.frame(vect_plantain_banana_2024), adm1_ref_na
 kable(arrange(top_n(select(as.data.frame(vect_plantain_banana_2024), adm1_ref_name, y_000), 5, y_000), desc(y_000)), col.names = linebreak(c("State", "Yield\n(t/ha)")), booktabs = T)
 
 ```
-
 
 ```{r}
 #| label: fig-banana_plantain_production_share
@@ -320,9 +317,9 @@ plot_map_panels(list(p4, p5), ncol = 2)
 
 ```
 
-The importance of banana and plantain is shown in @fig-banana_plantain_production_share as its share of the total cropland in each state (a) or the crop harvest area per person (b). 
+The importance of banana and plantain is shown in @fig-banana_plantain_production_share as its share of the total cropland in each state (a) or the crop harvest area per person (b).
 
-When comparing the share of total cropland in  Edo and Kwara states (@tbl-banana_plantain_top_5_share-1), banana and plantain are more important in Edo than in Kwara. However, when we take into account the population in each state  (@tbl-banana_plantain_top_5_share-1) this situation is reversed.
+When comparing the share of total cropland in Edo and Kwara states (@tbl-banana_plantain_top_5_share-1), banana and plantain are more important in Edo than in Kwara. However, when we take into account the population in each state (@tbl-banana_plantain_top_5_share-1) this situation is reversed.
 
 ```{r}
 #| label: tbl-banana_plantain_top_5_share
@@ -409,7 +406,6 @@ plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
 
 Cassava is produced throughout most of Nigeria, but is particularly important in Benue, Oyo and Delta states (@fig-cassava_production (a & b)). The yield of cassava is particularly high in Akwa Ibom state (@tbl-cassava_top_5-3), although the state where cassava has the highest share is Rivers (@tbl-cassava_top_5_share-1).
 
-
 ```{r}
 #| label: tbl-cassava_top_5
 #| tbl-cap: "Top 5 states Cassava (2022)"
@@ -495,7 +491,6 @@ kable(arrange(top_n(select(df_crop_area_pc, adm1_ref_name, cassava_pc_2022), 5, 
 \clearpage
 ```
 
-
 ## Cowpea
 
 ```{r}
@@ -559,11 +554,9 @@ plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
 
 ```
 
-
 Cowpea is produced almost exclusively in northern Nigeria (@fig-cowpea_production (a)). It is particularly important in the northern guinea and sudan savanna agro-ecological zones, especially in Kano, Bauchi and Niger states (@tbl-cowpea_top_5-1).
 
 The yields do not vary considerably (@tbl-cowpea_top_5-3) so the spatial pattern of production (@fig-cowpea_production (b)) mirrors the harvested area.
-
 
 ```{r}
 #| label: tbl-cowpea_top_5
@@ -583,7 +576,6 @@ kable(arrange(top_n(select(as.data.frame(vect_cowpea_2022), adm1_ref_name, p_000
 kable(arrange(top_n(select(as.data.frame(vect_cowpea_2022), adm1_ref_name, y_000), 5, y_000), desc(y_000)), col.names = linebreak(c("State", "Yield\n(t/ha")), booktabs = T)
 
 ```
-
 
 ```{r}
 #| label: fig-cowpea_production_share
@@ -629,9 +621,7 @@ plot_map_panels(list(p4, p5), ncol = 2)
 
 ```
 
-
 The share of cowpea in states' cropland is particularly significant in the sudan savanna and sahel agro-ecologies (@fig-cowpea_production_share (a)). Yobe in north-eastern Nigeria is the state with the highest per capita area of cowpea (@tbl-cowpea_top_5_share-2).
-
 
 ```{r}
 #| label: tbl-cowpea_top_5_share
@@ -652,7 +642,6 @@ kable(arrange(top_n(select(df_crop_area_pc, adm1_ref_name, cowpea_pc_2022), 5, c
 ```{=latex}
 \clearpage
 ```
-
 
 ## Maize
 
@@ -716,7 +705,6 @@ p3 <- plot_map(
 plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
 
 ```
-
 
 Maize is the most widely produced crop within Nigeria (@fig-maize_production (a)). The state with the largest harvested area in 2022 was Kaduna (@tbl-maize_top_5-1).
 
@@ -785,7 +773,6 @@ plot_map_panels(list(p4, p5), ncol = 2)
 
 ```
 
-
 Maize is the crop with the highest share of cropland for most states in northern and central Nigeria (@fig-maize_production_share (a)), but is also particularly high for southern states like Lagos (@tbl-maize_top_5_share-1).
 
 Surplus production might be more restricted to states like Taraba that have a higher per capita area of maize harvested area (tbl-maize_top_5_share-2), depending on consumption levels.
@@ -809,7 +796,6 @@ kable(arrange(top_n(select(df_crop_area_pc, adm1_ref_name, maize_pc_2022), 5, ma
 ```{=latex}
 \clearpage
 ```
-
 
 ## Rice
 
@@ -874,7 +860,7 @@ plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
 
 ```
 
-Rice is an important crop, but the harvested area (@fig-rice_production (a)) is still small compared to other grains like maize and to cassava. The states with the largest harvested areas and production are those along the Niger and Benue rivers in northern Nigeria (@tbl-rice_top_5-2). 
+Rice is an important crop, but the harvested area (@fig-rice_production (a)) is still small compared to other grains like maize and to cassava. The states with the largest harvested areas and production are those along the Niger and Benue rivers in northern Nigeria (@tbl-rice_top_5-2).
 
 ```{r}
 #| label: tbl-rice_top_5
@@ -957,11 +943,9 @@ kable(arrange(top_n(select(df_crop_area_pc, adm1_ref_name, rice_pc_2024), 5, ric
 
 ```
 
-
 ```{=latex}
 \clearpage
 ```
-
 
 ## Sorghum
 
@@ -1028,7 +1012,6 @@ plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
 
 Sorghum production is limited to northern and central Nigeria (@fig-sorghum_production (a)). The state with the largest harvested area in 2024 was Kano, followed by Nasarawa and Bauchi (@tbl-sorghum_top_5-1). These same states also have the highest production (@tbl-sorghum_top_5-2) due to very consistent average yields across states (@fig-sorghum_production (c)).
 
-
 ```{r}
 #| label: tbl-sorghum_top_5
 #| tbl-cap: "Top 5 states Sorghum (2024)"
@@ -1047,7 +1030,6 @@ kable(arrange(top_n(select(as.data.frame(vect_sorghum_2024), adm1_ref_name, p_00
 kable(arrange(top_n(select(as.data.frame(vect_sorghum_2024), adm1_ref_name, y_000), 5, y_000), desc(y_000)), col.names = linebreak(c("State", "Yield\n(t/ha")), booktabs = T)
 
 ```
-
 
 ```{r}
 #| label: fig-sorghum_production_share
@@ -1114,7 +1096,6 @@ kable(arrange(top_n(select(df_crop_area_pc, adm1_ref_name, sorghum_pc_2024), 5, 
 ```{=latex}
 \clearpage
 ```
-
 
 ## Sweet Potato
 
@@ -1200,7 +1181,6 @@ kable(arrange(top_n(select(as.data.frame(vect_spot_2022), adm1_ref_name, y_000),
 
 ```
 
-
 ```{r}
 #| label: fig-spot_production_share
 #| fig-cap: "Sweet Potato (2022) (a) Cropland Share, (b) Per-capita share."
@@ -1245,10 +1225,7 @@ plot_map_panels(list(p4, p5), ncol = 2)
 
 ```
 
-
-Sweet Potato never accounts for more than 5% of cropland in any state (@tbl-spot_top_5_share-1).
-The area per person is not greater than 100m^2^ in any state (@tbl-spot_top_5_share-2).
-
+Sweet Potato never accounts for more than 5% of cropland in any state (@tbl-spot_top_5_share-1). The area per person is not greater than 100m^2^ in any state (@tbl-spot_top_5_share-2).
 
 ```{r}
 #| label: tbl-spot_top_5_share
@@ -1268,44 +1245,38 @@ kable(arrange(top_n(select(df_crop_area_pc, adm1_ref_name, spot_pc_2022), 5, spo
 
 ```
 
-
 ```{=latex}
 \clearpage
 ```
-
 
 ## Crop Production Index
 
 Two indicators are used to generate the production index (used in the Biofortification Priority Index) for states within Nigeria. These are the share of area harvested and per‐capita area harvested (see above).
 
-$$PI = {0.5 * PCAH^r}+ {0.5 * SHA^r}$$ {#eq-PI}
-Where: 
+$$PI = {0.5 * PCAH^r}+ {0.5 * SHA^r}$$ {#eq-PI} Where:
 
 - $PI$ is the Production Index for a specific crop
 - $PCAH^r$ is the rescaled Per capita area harvested
 - $SHA^r$ is the rescaled share of the cropland
 
-
 ::: {.callout-note title="Rescaling"}
 All variables are rescaled to a range between 0 and 1 by applying the formula in @eq-rescale1
 
-$$V_r = \frac{V_a – V_{min}} {V_{max} – V_{min}}$$ {#eq-rescale1} 
+$$V_r = \frac{V_a – V_{min}} {V_{max} – V_{min}}$$ {#eq-rescale1}
 
-Where: 
+Where:
 
-- $V_r$ is the rescaled value 
-- $V_a$ is the actual value 
-- $V_{min}$ is the minimum value 
+- $V_r$ is the rescaled value
+- $V_a$ is the actual value
+- $V_{min}$ is the minimum value
 - $V_{max}$ is the maximum value
-
 :::
 
-The Production Index is unit less, and is useful for understanding the spatial patterns of the production of a single crop. These patterns are often masked when we use a common scale to compare crops - such as in @fig-spot_production_share. Because the sub components were rescaled the production indices cannot be compared across crops. 
+The Production Index is unit less, and is useful for understanding the spatial patterns of the production of a single crop. These patterns are often masked when we use a common scale to compare crops - such as in @fig-spot_production_share. Because the sub components were rescaled the production indices cannot be compared across crops.
 
 @fig-PI_compare shows the Production Index for each crop. These show where production is important and where we might expect surplus production.
 
 However, the index does not incorporate the **volume** of production, so it is possible that states with a large harvest area but with low productivity might have a higher Production Index than a state with high yields but a lower harvest area.
-
 
 ```{r}
 #| label: fig-PI_compare
@@ -1349,9 +1320,7 @@ plot_map_grid(
 
 ## Adoption of biofortified varieties
 
-Institutional factors such as access to extension services, markets, and credit are important and consistent determinants of the adoption of biofortified varieties (Samuel et al, 2024).
-They are also one of the few factors that has a clear geographical pattern, compared to say psychological and cognitive factors. Meanwhile, socio-economic factors have been shown to have inconsistent effects on the decision to adopt biofortified crop varieties.
-
+Institutional factors such as access to extension services, markets, and credit are important and consistent determinants of the adoption of biofortified varieties [@samuelFactorsAffectingFarmers2024]. They are also one of the few factors that has a clear geographical pattern, compared to say psychological and cognitive factors. Meanwhile, socio-economic factors have been shown to have inconsistent effects on the decision to adopt biofortified crop varieties.
 
 ```{r}
 #| label: fig-access
@@ -1381,9 +1350,7 @@ plot_map_raster(
 
 ```
 
-Accessibility to large towns is a proxy measure of access to extension services, credit and markets.
-@fig-access shows that most states in Nigeria have reasonably good access to service centres.
-The states with the best access tend to be in the southern zones (@tbl-access-1), as well as Kano in North West Nigeria. The states with the poorest access are in th Niger delta area, the more mountainous parts of eastern Nigeria like Taraba, or in the Sahel of Yobe in North East Nigeria (@tbl-access-2).
+Accessibility to large towns is a proxy measure of access to extension services, credit and markets. @fig-access shows that most states in Nigeria have reasonably good access to service centres. The states with the best access tend to be in the southern zones (@tbl-access-1), as well as Kano in North West Nigeria. The states with the poorest access are in th Niger delta area, the more mountainous parts of eastern Nigeria like Taraba, or in the Sahel of Yobe in North East Nigeria (@tbl-access-2).
 
 ```{r}
 #| label: tbl-access
@@ -1407,16 +1374,15 @@ kable(arrange(top_n(df_access_zonal, 5, travel_time_to_cities_10), desc(travel_t
 
 ## Achieving target micronutrient content in biofortified crops
 
-Micronutrients follow a pathway from the soil, via the crop and the food product to humans. The factors that affect the amount of micronutrients that are utilised by the human body include the soil, the crop variety, the management of the crop, the processing of crops into food products, the preparation of food products in the home, the quantity consumed and the health of the individual (de Valença et al., 2017). 
+Micronutrients follow a pathway from the soil, via the crop and the food product to humans. The factors that affect the amount of micronutrients that are utilised by the human body include the soil, the crop variety, the management of the crop, the processing of crops into food products, the preparation of food products in the home, the quantity consumed and the health of the individual [@devalencaAgronomicBiofortificationCrops2017].
 
-For instance Tadesse (2026) highlights the interactions among Genotype x Environment x Management in the micronutrient content of biofortified crops. The researchers showed that the micronutrient concentration depended on the use of zinc efficient wheat varieties, but also crucially on understanding the zinc status in the soil, and in managing the fertilisation (e.g. 4 Rs – source, time, rate and place).
+For instance Tadesse [@tadesseRightSeedRight2026] highlight the interactions among Genotype x Environment x Management in the micronutrient content of biofortified crops. The researchers showed that the micronutrient concentration depended on the use of zinc efficient wheat varieties, but also crucially on understanding the zinc status in the soil, and in managing the fertilisation (e.g. 4 Rs – source, time, rate and place).
 
 Management will be difficult to map over time, but there is some work on the micronutrient status of soils. There is an important distinction between the three nutrients that have been the focus of biofortification in Nigeria. There is strong evidence that soil zinc availability affects the concentration in edible crop tissues, and there is evidence of zinc depletion/nutrient mining in some Nigerian farming systems. Soil iron affects plant uptake, but the relationship between total soil Fe and grain Fe is considerably weaker than the relationship between plant-available Zn and grain Zn. Soil pH, organic matter, phosphorus and other factors strongly affect Fe availability. Meanwhile, there is no soil "vitamin A" pool that plants take up. Plants synthesize provitamin-A carotenoids. Soil fertility can affect carotenoid production indirectly—especially through nitrogen and overall plant nutrition—but variety/genotype and environment are much more important determinants.
 
-As a result we will only consider the spatial variation of soil zinc. Soil zinc availability affects root zinc uptake, which in turn has an impact on plant zinc status and ultimately the zinc in the grain. But the relationship is not linear, and once soil Zn is adequate, additional Zn does not necessarily result in proportional increases in grain Zn. 
+As a result we will only consider the spatial variation of soil zinc. Soil zinc availability affects root zinc uptake, which in turn has an impact on plant zinc status and ultimately the zinc in the grain. But the relationship is not linear, and once soil Zn is adequate, additional Zn does not necessarily result in proportional increases in grain Zn.
 
-There are good indications of nutrient mining and spatial deficiencies, but Nigeria does not yet appear to have a sufficiently consistent national time series of soil micronutrient measurements to establish such a trend. The new Nigerian Soil Information System may eventually help considerably (Nigerian Farmers Soil Health Scheme, 2026). Instead we need to rely on continental scale models of soil properties like the iSDA datasets that build on the legacy of the African Soils information service (AfSIS) project.
-
+There are good indications of nutrient mining and spatial deficiencies, but Nigeria does not yet appear to have a sufficiently consistent national time series of soil micronutrient measurements to establish such a trend. The new Nigerian Soil Information System may eventually help considerably [@nigerianfarmerssoilhealthschemeNigeriaNationalSoil2026]. Instead we need to rely on continental scale models of soil properties like the iSDA datasets [@henglISDAsoilSoilExtractable2020] that build on the legacy of the African Soils information service (AfSIS) project [@henglSoilGrids250mGlobalGridded2017].
 
 ```{r}
 #| label: fig-zn_isda
@@ -1461,8 +1427,8 @@ plot_map_raster(
 
 Soil micronutrient maps at this scale are typically much less accurate than maps of pH or SOC. As a result we should treat the dataset (@fig-zn_isda) as a coarse indicator of relative Zn status rather than a precise prediction.
 
-A study in the Nigerian maize belt found very large spatial variation in soil Zn: available Zn ranged from 0.07 to 14 mg/kg, with a mean of 5.02 mg/kg. Importantly, the study found that adding Zn to the fertiliser regime increased maize yield and maintained/increased grain Zn relative to treatments where the higher yield would otherwise dilute grain zinc concentration (Aliyu et al., 2021). 
+A study in the Nigerian maize belt found very large spatial variation in soil Zn: available Zn ranged from 0.07 to 14 mg/kg, with a mean of 5.02 mg/kg. Importantly, the study found that adding Zn to the fertiliser regime increased maize yield and maintained/increased grain Zn relative to treatments where the higher yield would otherwise dilute grain zinc concentration [@aliyuUnderstandingNutrientImbalances2021].
 
-In 20 field sites close to Calabar in Cross river state (@fig-zn_isda) Eteng and Asawalam (2018) found very low available Zn in acid soils used for maize, and Zn fertilization significantly increased maize growth and grain yield. This is an area that according to the iSDA map of soil zinc ought to have adequate levels.
+In 20 field sites close to Calabar in Cross river state (@fig-zn_isda) Eteng and Asawalam [-@etengCriticalLimitsZinc2018] found very low available Zn in acid soils used for maize, and Zn fertilization significantly increased maize growth and grain yield. This is an area that according to the iSDA map of soil zinc ought to have adequate levels.
 
-Meanwhile in Kura in northern Nigera Uba Umar (2026) found average soil zinc levels of 13.2 mg/kg, far in excess of the levels suggested in (@fig-zn_isda).
+Meanwhile in Kura in northern Nigera Uba Umar [-@ubaumarGeospatialAssessmentMicronutrient2026] found average soil zinc levels of 13.2 mg/kg, far in excess of the levels suggested in (@fig-zn_isda).

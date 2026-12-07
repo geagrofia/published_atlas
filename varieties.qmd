@@ -1,5 +1,4 @@
-# Biofortified Varieties of Seed and Planting Material in Nigeria  {#sec-varieties}
-
+# Biofortified Varieties of Seed and Planting Material in Nigeria {#sec-varieties}
 
 ```{r}
 #| include: false
@@ -17,56 +16,32 @@ Information on testing locations in Nigeria is sparse, but the testing regime pr
 
 The seed portal contains information about released seed varieties, or other improved planting material. The portal has information on improved varieties of over 30 crops ( @tbl-cropvar).
 
-+--------------------------------------------------+--------------------+
 | Crop                                             | Improved Varieties |
-+==================================================+====================+
+|--------------------------------------------------|--------------------|
 | Maize                                            | 224                |
-+--------------------------------------------------+--------------------+
 | Rice                                             | 90                 |
-+--------------------------------------------------+--------------------+
 | Sorghum                                          | 61                 |
-+--------------------------------------------------+--------------------+
 | Cassava                                          | 56                 |
-+--------------------------------------------------+--------------------+
 | Cowpea                                           | 48                 |
-+--------------------------------------------------+--------------------+
 | Groundnut & Yam                                  | 33                 |
-+--------------------------------------------------+--------------------+
 | Soybean & Tomato                                 | 29                 |
-+--------------------------------------------------+--------------------+
 | Wheat                                            | 26                 |
-+--------------------------------------------------+--------------------+
 | Sugarcane                                        | 21                 |
-+--------------------------------------------------+--------------------+
 | Pearl Millet                                     | 19                 |
-+--------------------------------------------------+--------------------+
 | Cotton                                           | 17                 |
-+--------------------------------------------------+--------------------+
 | Rubber, Cocoa                                    | 14                 |
-+--------------------------------------------------+--------------------+
 | Pepper                                           | 12                 |
-+--------------------------------------------------+--------------------+
 | Forage Legume, Sweet Orange                      | 11                 |
-+--------------------------------------------------+--------------------+
 | Potato (& Irish Potato) & Sweet Potato           | 10                 |
-+--------------------------------------------------+--------------------+
 | Amaranthus                                       | 8                  |
-+--------------------------------------------------+--------------------+
 | Sesame                                           | 7                  |
-+--------------------------------------------------+--------------------+
-| Shika Grass, Barley,   Onion                     | 6                  |
-+--------------------------------------------------+--------------------+
+| Shika Grass, Barley, Onion                       | 6                  |
 | Oat, Castor, Corchorus                           | 5                  |
-+--------------------------------------------------+--------------------+
 | Banana, Sunflower, Solanum                       | 4                  |
-+--------------------------------------------------+--------------------+
 | Sokoyokoto, Coconut, Kola, Okra, Kenaf, Eggplant | 3                  |
-+--------------------------------------------------+--------------------+
 | Ginger, Melon, Coffee, Cabbage, Acha             | 2                  |
-+--------------------------------------------------+--------------------+
 
 : Number of varieties per crop (November 2026) {#tbl-cropvar}
-
 
 ```{r}
 #| label: tbl-biofort_variety
@@ -97,16 +72,15 @@ df_nsp_biofort |> group_by(Crop.Name) |>
 
 ```
 
-Before a variety is registered and released in Nigeria, crop breeders conduct *Value for Cultivation and Use (VCU)* multi-location trials across at least ten testing sites over at least two years/seasons, alongside on-farm trials across a minimum of ten farmer locations for at least one year to assess adaptation and stability across varied environments @NationalCenterforGeneticResources andBiotechnology(NACGRAB),FederalGovernmentofNigeria(FGoN)2025 @AgbaraThijssen2021. 
+Before a variety is registered and released in Nigeria, crop breeders conduct *Value for Cultivation and Use (VCU)* multi-location trials across at least ten testing sites over at least two years/seasons, alongside on-farm trials across a minimum of ten farmer locations for at least one year to assess adaptation and stability across varied environments @nationalcenterforgeneticresourcesandbiotechnologynacgrabUpdatedRevisedGuidelines2025; @agbaraCropVarietyRelease2021\].
 
 Information on the performance of different varieties in different locations within Nigeria are not easily accessible. Instead the varieties are released accompanied by information on the agro-ecological zones for which the variety is adapted @fig-biofort_variety_aez.
 
-
-### Vitamin A Banana/Plantain 
+### Vitamin A Banana/Plantain
 
 Two pro Vitamin A biofortified banana varieties have been released in 2026. Both were well adapted for forest and southern savanna ecologies. These match the intervention priority target areas for vitamin A banana and plantain in @fig-BPI_target_areas.
 
-### Vitamin A Cassava 
+### Vitamin A Cassava
 
 Cassava varieties biofortified with pro Vitamin A are adapted to almost all agro-ecological zones in Nigeria. However, the Southern Guinea savanna zone has the greatest number of released varieties. This spatial pattern of adaptation matches well the target areas for intervention for Vitamin A cassava in @fig-BPI_target_areas.
 
@@ -144,8 +118,7 @@ One variety of sorghum with yellow seeds had high levels of pro Vitamin A. This 
 
 ### Vitamin A Sweet Potato
 
-Three orange fleshed sweet potato varieties were released in Nigeria between 2012 and 2018. These were widely adapted, and match well the areas proposed for intervention in  @fig-BPI_target_areas.
-
+Three orange fleshed sweet potato varieties were released in Nigeria between 2012 and 2018. These were widely adapted, and match well the areas proposed for intervention in @fig-BPI_target_areas.
 
 ```{r}
 #| label: load_varieties_aez
@@ -181,7 +154,6 @@ vect_parts <- vect_parts[!duplicated(as.data.frame(vect_parts)[, c("AEZ", "Crop.
 vect_pts <- centroids(vect_parts, inside = TRUE)
 
 ```
-
 
 ```{r}
 #| label: fig-biofort_variety_aez
@@ -234,17 +206,15 @@ ggplot(vect_aez_geo_joined_filter) +
   )
 ```
 
-
 ## Variety Multiplication
 
 Increasing the production of biofortified staple crops requires a well functioning system for the multiplication and distribution of seeds and planting materials.
 
 ### Major Certified Seed Producing States & Hubs
 
-There is little information about the quantity of biofortified seed produced at the state level. Takeshima et al. show that the availability of certified seeds, measured by the volume of certified seeds produced by seed companies headquartered in respondents’ states, is positively associated with certified seed use. The seed producer headquarters can be mapped and provide an insight into the availability of seeds, and some potential spatial gaps @fig-seed_suppliers. 
+There is little information about the quantity of biofortified seed produced at the state level. Takeshima et al. [-@takeshimaSeedCertificationCertified2025] show that the availability of certified seeds, measured by the volume of certified seeds produced by seed companies headquartered in respondents’ states, is positively associated with certified seed use. The seed producer headquarters can be mapped and provide an insight into the availability of seeds, and some potential spatial gaps @fig-seed_suppliers.
 
 States with few company headquarters, such as Sokoto, Delta, Bayelsa or Akwa Ibom may therefore have a less efficient system of multiplying and distributing seeds or other planting materials of biofortified crop varieties.
-
 
 ```{r}
 #| label: load_seed_suppliers
@@ -271,14 +241,14 @@ plot_map(vect_state_geo_seed_sum, fill = seed_sum, legend_title = "#", palette =
 
 Certified seed production clusters around states with major seed processing infrastructure, irrigation schemes, and research institutions:
 
-| State	| Zone	| Key Role & Major Licensed Producers	| Primary Certified Seed Crops|
-|-------|-------|-------------------------------------|-----------------------------|
-|Kaduna	|North West	|Largest national hub for seed companies and research; home to IAR/ABU Zaria, Premier Seeds, Da-All Green Seeds, and Allied Ranch.|	Maize, sorghum, groundnut, cowpea, soybean|
-|Kano	|North West	|Major commercial processing and distribution hub; hosts Value Seed, Terratiga Seed, Chimande, Rahama Integrated Farms, and Green Spore.|	Maize, rice, sorghum, sesame|
-|Katsina|	North West	|Key northern seed multiplication center (especially around Funtua), anchored by West African Cotton Co. and A.A. Albasu.|	Maize, cotton, sorghum, legumes|
-|Kebbi	|North West	|Driven by major irrigation schemes (e.g., Warra Irrigation Scheme); hosts Green Agriculture West Africa Ltd (GAWAL) and Goro Farms.	|Rice, wheat, maize|
-|Nasarawa	|North Central	|Major rice seed multiplication center, anchored by Olam Nigeria’s Rukubi Rice Farm and community-based rice seed projects.	|Rice, maize, sesame|
-|Niger	|North Central	|Home to the National Cereals Research Institute (NCRI) in Badeggi (primary source of breeder/foundation seed) and Arewa Cotton & Allied Products.|	Rice, soybean, sugarcane|
-|Oyo	|South West	|Primary southern research and foundation seed hub, hosting the International Institute of Tropical Agriculture (IITA) and IAR&T in Ibadan.	|Maize, cowpea, cassava, soybean|
-|Bauchi & Gombe	|North East	|Regional hubs for North East grain and legume seed multiplication, including Gouria Agricultural Ventures, Inter-Harvest, and Greenpal Global.|	Maize, sorghum, millet, cowpea|
-|Borno|	North East|	Active community-based and outgrower seed multiplication supported by BOSADP and Jirkur Seed Producers Association (Biu).|	Cowpea, millet, sorghum, groundnut, rice|
+| State | Zone | Key Role & Major Licensed Producers | Primary Certified Seed Crops |
+|----------------|----------------|------------------------|-----------------|
+| Kaduna | North West | Largest national hub for seed companies and research; home to IAR/ABU Zaria, Premier Seeds, Da-All Green Seeds, and Allied Ranch. | Maize, sorghum, groundnut, cowpea, soybean |
+| Kano | North West | Major commercial processing and distribution hub; hosts Value Seed, Terratiga Seed, Chimande, Rahama Integrated Farms, and Green Spore. | Maize, rice, sorghum, sesame |
+| Katsina | North West | Key northern seed multiplication center (especially around Funtua), anchored by West African Cotton Co. and A.A. Albasu. | Maize, cotton, sorghum, legumes |
+| Kebbi | North West | Driven by major irrigation schemes (e.g., Warra Irrigation Scheme); hosts Green Agriculture West Africa Ltd (GAWAL) and Goro Farms. | Rice, wheat, maize |
+| Nasarawa | North Central | Major rice seed multiplication center, anchored by Olam Nigeria’s Rukubi Rice Farm and community-based rice seed projects. | Rice, maize, sesame |
+| Niger | North Central | Home to the National Cereals Research Institute (NCRI) in Badeggi (primary source of breeder/foundation seed) and Arewa Cotton & Allied Products. | Rice, soybean, sugarcane |
+| Oyo | South West | Primary southern research and foundation seed hub, hosting the International Institute of Tropical Agriculture (IITA) and IAR&T in Ibadan. | Maize, cowpea, cassava, soybean |
+| Bauchi & Gombe | North East | Regional hubs for North East grain and legume seed multiplication, including Gouria Agricultural Ventures, Inter-Harvest, and Greenpal Global. | Maize, sorghum, millet, cowpea |
+| Borno | North East | Active community-based and outgrower seed multiplication supported by BOSADP and Jirkur Seed Producers Association (Biu). | Cowpea, millet, sorghum, groundnut, rice |

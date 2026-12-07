@@ -1,6 +1,5 @@
 # Micro-nutrient Deficiency Status {#sec-mn_status}
 
-
 ```{r}
 #| include: false
 source(here::here("R", "setup.R"))
@@ -23,7 +22,6 @@ vect_state_geo$adm1_pcode <- as.factor(vect_state_geo$adm1_pcode)
 df_state <- as.data.frame(vect_state_geo)
 
 ```
-
 
 ```{r}
 #| label: create_zones
@@ -122,6 +120,7 @@ df_NFCMS$geopolitical_zone <- as.factor(df_NFCMS$geopolitical_zone)
 vect_gpz_geo_NFCMS <- dplyr::left_join(vect_gpz_geo, df_NFCMS, by = c("geopolitical_zone"))
 
 ```
+
 ```{r}
 
 df_IHME <- read.csv("E:/repos/Nigeria_Biofortification_Atlas/tab_data/IHME-GBD_2023.csv")
@@ -162,12 +161,10 @@ vect_state_geo_Zn_I<- vect( "E:/repos/published_atlas/data/raw/vect_state_geo_Zn
 vect_state_geo_Fe_I<- vect( "E:/repos/published_atlas/data/raw/vect_state_geo_Fe_I.geojson")
 
 ```
- 
 
 ## Vitamin A Deficiency Index
 
-### Proportion of preschool-age children with retinol < 0.70 μmol/l (NFCMS 2021).
-
+### Proportion of preschool-age children with retinol \< 0.70 μmol/l (NFCMS 2021).
 
 ```{r}
 #| label: fig-NFCMS_vit_A_deficiency_CH
@@ -225,10 +222,7 @@ plot_map(vect_gpz_geo_NFCMS,
 
 ```
 
-Vitamin A deficiency is only available from the NFCMS data, and
-therefore there is no spatial variation below the geopolitical zone level (@fig-NFCMS_vit_A_deficiency_CH).
-The highest values for vitamin A deficiency among women are in the North West zone with 50.6%. These values are 20%
-greater than in North East - the zone with next highest value. The lowest values were in South East with 6.1% of children with a vitamin A deficiency.
+Vitamin A deficiency is only available from the NFCMS data [@federalgovernmentofnigeriafgonNationalFoodConsumption2024], and therefore there is no spatial variation below the geopolitical zone level (@fig-NFCMS_vit_A_deficiency_CH). The highest values for vitamin A deficiency among women are in the North West zone with 50.6%. These values are 20% greater than in North East - the zone with next highest value. The lowest values were in South East with 6.1% of children with a vitamin A deficiency.
 
 ### Age standardised DALYs Vitamin A Deficiency (IHME, 2023)
 
@@ -287,7 +281,7 @@ plot_map(tidyterra::filter(vect_state_geo_IHME, cause_name == "Vitamin A deficie
 
 ```
 
-The Global Burden of Disease Study 2023 (GBD 2023) include Vitamin A deficiency as a risk/outcome category and DALYs attributable to VAD, with subnational estimates for Nigeria.
+The Global Burden of Disease Study 2023 [@globalburdenofdiseasecollaborativenetworkGlobalBurdenDisease2024] include Vitamin A deficiency as a risk/outcome category and DALYs attributable to VAD, with subnational estimates for Nigeria.
 
 GBD's VAD DALYs are connected to the health consequences attributed to VAD, rather than simply being a transformation of serum-retinol prevalence. For example, GBD estimates for Nigeria included VAD-related DALYs alongside the VAD prevalence and attributable fractions for measles and diarrhoeal disease.
 
@@ -295,15 +289,11 @@ There are large differences in the country, with the highest values in the North
 
 ### Combined Vitamin A deficiency Index
 
-
-$$VAI = (0.5 * SR^r) + (0.5 * VAD^r)$$ {#eq-VitAI}
-Where: 
+$$VAI = (0.5 * SR^r) + (0.5 * VAD^r)$$ {#eq-VitAI} Where:
 
 - $VAI$ is the Micronutrient Index for Vitamin A
 - $SR^r$ is the rescaled Serum Retinol 0.7
 - $VAD^r$ is the rescaled DALYs by VAD
-
-
 
 ```{r}
 #| label: fig-VitA_Index_components
@@ -366,16 +356,13 @@ plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
 
 ```
 
-
 The combined Vitamin A micronutrient deficiency index shows high values for states in northern Nigeria (@fig-VitA_Index_components), and far lower values in southern and central Nigeria.
-
 
 ## Zinc Deficiency Index
 
 ### Percentage of population at risk of inadequate intake of zinc.
 
-This is now available at the subnational level from the 2021 NFCMS as *womens's prevalence of inadequacy of zinc intakes*. A further indicator is also available:  *prevalence of women of reproductive age with zinc deficiency* and *prevalence of children with zinc deficiency*
-These are only available at the geopolitical zone level in Nigeria.
+This is now available at the subnational level from the 2021 NFCMS as *womens's prevalence of inadequacy of zinc intakes*. A further indicator is also available: *prevalence of women of reproductive age with zinc deficiency* and *prevalence of children with zinc deficiency* These are only available at the geopolitical zone level in Nigeria.
 
 #### Zinc deficiency women of reproductive age (NFCMS, 2021)
 
@@ -434,10 +421,7 @@ plot_map(vect_gpz_geo_NFCMS,
 
 ```
 
-There are large differences in the percentage of women of reproductive
-age with zinc deficiency among geopolitical zones in Nigeria. The zone
-with the lowest values is South East, with 15.5%, whereas in North West
-over 60% of women are deficient in zinc (@fig-NFCMS_zinc_deficiency_WRA).
+There are large differences in the percentage of women of reproductive age with zinc deficiency among geopolitical zones in Nigeria. The zone with the lowest values is South East, with 15.5%, whereas in North West over 60% of women are deficient in zinc (@fig-NFCMS_zinc_deficiency_WRA).
 
 #### Zinc deficiency in children (NFCMS, 2021)
 
@@ -497,22 +481,18 @@ plot_map(vect_gpz_geo_NFCMS,
 
 ```
 
-The patterns of zinc deficiency for children are almost exactly the same
-for children (@fig-NFCMS_zinc_deficiency_CH). The zone with the lowest values is again South East, with
-11.8%, whereas in North West over 55% of young children are zinc
-deficient.
+The patterns of zinc deficiency for children are almost exactly the same for children (@fig-NFCMS_zinc_deficiency_CH). The zone with the lowest values is again South East, with 11.8%, whereas in North West over 55% of young children are zinc deficient.
 
-### Prevalence of stunting among children age 6-59 months 
+### Prevalence of stunting among children age 6-59 months
 
-Stunting is an indicator of zinc deficiency in children.
-Data at subnational level in Nigeria are available from a number of sources:
+Stunting is an indicator of zinc deficiency in children. Data at subnational level in Nigeria are available from a number of sources:
 
-|Source|	Year|	Geography| Type |
-|------|------|----------|------|
-|NDHS	|2024|	36 states + FCT|		Survey|
-|NFCMS|	2021|	Zones|	Survey|
-|NDHS/DHS|	2018|	36 states + FCT|	Survey|
-|DHS |	2018|	States + LGAs| spatial modelling|
+| Source   | Year | Geography       | Type              |
+|----------|------|-----------------|-------------------|
+| NDHS     | 2024 | 36 states + FCT | Survey            |
+| NFCMS    | 2021 | Zones           | Survey            |
+| NDHS/DHS | 2018 | 36 states + FCT | Survey            |
+| DHS      | 2018 | States + LGAs   | spatial modelling |
 
 The most recent data on stunting are from the 2023-2024 NDHS, and the spatial level is the state, which is preferable to the geopolitical zones in the 2021 NFCMS.
 
@@ -575,16 +555,12 @@ The spatial patterns of stunting are somewhat similar to those of zinc deficienc
 
 ### Combined Zinc deficiency Index
 
-
-
-$$ZnI = (0.5 * ((0.5 * ZnD_{WRA}^r) + (0.5 * ZnD_{CH}^r))) + (0.5 * St^r)$$ {#eq-ZnI}
-Where: 
+$$ZnI = (0.5 * ((0.5 * ZnD_{WRA}^r) + (0.5 * ZnD_{CH}^r))) + (0.5 * St^r)$$ {#eq-ZnI} Where:
 
 - $ZnI$ is the Micronutrient Index for Zinc
 - $ZnD_{WRA}^r$ is the rescaled Zinc deficiency in women of reproductive age
 - $ZnD_{CH}^r$ is the rescaled Zinc deficiency in children between 6-59 months
 - $St^r$ is the rescaled prevalence of stunting among children between 6-59 months
-
 
 ```{r}
 #| label: fig-Zn_Index_components
@@ -666,7 +642,6 @@ plot_map_panels(list(p1, p2, p3, p4), ncol = 2, tag_size = 7)
 
 The combined zinc deficiency index (@fig-Zn_Index_components (d)) is similar to the Vitamin A index, although southern and central states have higher values.
 
-
 ## Iron Deficiency Index
 
 ### Age-standardised DALYs lost per 100,000 inhabitants to Iron Deficiency Anaemia
@@ -691,7 +666,6 @@ df_IHME$location_name <- as.factor(df_IHME$location_name)
 vect_state_geo_IHME <- dplyr::left_join(vect_state_geo, df_IHME, by = c("adm1_ref_name"  = "location_name"))
 
 ```
-
 
 ```{r}
 #| label: fig-IHME_iron_DALYs
@@ -751,7 +725,7 @@ plot_map(tidyterra::filter(vect_state_geo_IHME, cause_name == "Dietary iron defi
 
 There is a large variation in age-standardized DALYs lost per 100,000 inhabitants to iron deficiency anaemia. The state with the highest number of years lost is Zamfara in North West zone, with a DALY of 1269 (@fig-IHME_iron_DALYs). In contrast, there is a band of states in the centre of Nigeria with lower values, Adamawa, for instance, only registered 443 years lost.
 
-### Proportion of preschool-age children with Hb \< 110 g/l 
+### Proportion of preschool-age children with Hb \< 110 g/l
 
 The Nigeria Demographic and Health Survey of 2023-24 gives data for four levels of anaemia: (1) Any; (2) Mild; (3) Moderate, and; (4) Severe anaemia.
 
@@ -800,25 +774,21 @@ plot_map_grid(
 
 **Any anaemia** is when haemoglobin level \<12.0 g/dl
 
-Levels of child anaemia are high throughout Nigeria with five out of six zones showing rates above 50% (@fig-anaemia_DHS). The zone with the highest percentage is South East with 63.7%, while the lowest is in South West with 45.5%. 
-The individual states show a more mixed pattern. The state with the highest value is Ebonyi with 84.8% of children anaemic, the next highest value is 74.5% in Akwa Ibom state in South South zone. The state with the lowest value is Delta state with 33.4%.
+Levels of child anaemia are high throughout Nigeria with five out of six zones showing rates above 50% (@fig-anaemia_DHS). The zone with the highest percentage is South East with 63.7%, while the lowest is in South West with 45.5%. The individual states show a more mixed pattern. The state with the highest value is Ebonyi with 84.8% of children anaemic, the next highest value is 74.5% in Akwa Ibom state in South South zone. The state with the lowest value is Delta state with 33.4%.
 
 **Mild anaemia** when haemoglobin level 11.0–11.9 g/dl
 
-The zone with the highest percentage of women with mild anaemia was South South, with over 30% of children However all zones had values between 26% and 32%. The zone with the lowest levels was South West (@fig-anaemia_DHS).
-For mild anaemia in children the differences among states are not great, with the highest at 38.4% in Abia (South East) and the lowest at 19.8% in Ondo (South West).
+The zone with the highest percentage of women with mild anaemia was South South, with over 30% of children However all zones had values between 26% and 32%. The zone with the lowest levels was South West (@fig-anaemia_DHS). For mild anaemia in children the differences among states are not great, with the highest at 38.4% in Abia (South East) and the lowest at 19.8% in Ondo (South West).
 
 **Moderate anaemia** when haemoglobin level 8.0–10.9 g/dl
 
-The zone with the highest percentage of children with moderate anaemia was again South East, with over 32% of children The other zones varied between 19% and 31% - a bigger range than for mild anaemia. The zone with the lowest levels was South West.
-There are some very big differences in the levels of moderate anaemia among the states - with a low of 9% in the Federal Capital Territory and Delta states, while Ebonyi, Akwa Ibom and Zamfara had levels above 40%. These are patterns which were masked in the zone map.
+The zone with the highest percentage of children with moderate anaemia was again South East, with over 32% of children The other zones varied between 19% and 31% - a bigger range than for mild anaemia. The zone with the lowest levels was South West. There are some very big differences in the levels of moderate anaemia among the states - with a low of 9% in the Federal Capital Territory and Delta states, while Ebonyi, Akwa Ibom and Zamfara had levels above 40%. These are patterns which were masked in the zone map.
 
 **Severe anaemia** when haemoglobin level \<8.0 g/dl
 
 There was a different spatial pattern for severe anaemia. The zone with the highest percentage of children with severe anaemia was North East, 2.5% of children anaemic. The other zones varied between 0.1% and 1.8%. The zone with the lowest levels was South West. This showed a similar pattern to the values for women of reproductive age.
 
-Levels of severe anaemia show less obvious differences within
-geopolitical zones, except in North East where Adamawa has the highest value for any state with 4.6% but neighbouring Borno has a value of 0.8%. North West zone also has large differences among states, while states in South West zone have consistently low values for severe anaemia.
+Levels of severe anaemia show less obvious differences within geopolitical zones, except in North East where Adamawa has the highest value for any state with 4.6% but neighbouring Borno has a value of 0.8%. North West zone also has large differences among states, while states in South West zone have consistently low values for severe anaemia.
 
 ```{r}
 #| label: fig-anaemia_combined_CH
@@ -862,22 +832,17 @@ plot_map(vect_state_geo_NDHS,
 
 **Combined Moderate and Severe anaemia** when haemoglobin level \<11.0 g/dl
 
-The global Biofortification Priority Index (BPI) [@asare-marfoPrioritizingCountriesBiofortifcation2013] uses an indicator of the proportion of preschool-age children with Hb < 110 g/l.
-This value is equivalent to the definitions of moderate and severe anaemia in children.
+The global Biofortification Priority Index (BPI) [@asare-marfoPrioritizingCountriesBiofortifcation2013] uses an indicator of the proportion of preschool-age children with Hb \< 110 g/l. This value is equivalent to the definitions of moderate and severe anaemia in children.
 
 As a result, the two percentages are added together. Due to the low levels of severe anaemia in children the map of combined anaemia is similar to that of moderate anaemia, with high values in Ebonyi, Akwa Ibom and Zamfara (@fig-anaemia_combined_CH).
 
-
 ### Combined Iron deficiency Index
 
-
-$$FeI = (0.5 * HbD^r) + (0.5 * IDA^r)$$ {#eq-FeI}
-Where: 
+$$FeI = (0.5 * HbD^r) + (0.5 * IDA^r)$$ {#eq-FeI} Where:
 
 - $FeI$ is the Micronutrient Index for Iron
 - $HbD^r$ is the rescaled Hb below 110
 - $IDA^r$ is the rescaled DALYs by IDA
-
 
 ```{r}
 #| label: fig-Fe_Index_components
