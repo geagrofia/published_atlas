@@ -16,6 +16,7 @@ book:
     - consumption.qmd
     - mn_status.qmd
     - future.qmd
+    - references.qmd
     
     # add 03-..., 04-... up to 08
 
@@ -38,6 +39,7 @@ format:
     toc: true
     number-sections: true
     lof: true                # list of figures
+    lot: true
     fig-format: pdf          # vector output
     fig-width: 6.5
     fig-height: 4
@@ -51,7 +53,7 @@ format:
     keep-tex: false          # set to true when debugging layout
   html:
     theme: cosmo
-    
+bibliography: biofort_zotero.bib    
 filters:
   - watermark
 watermark:
