@@ -42,6 +42,16 @@ plot_map <- function(data,
                      oob = scales::squish,
                      keep_empty_classes = FALSE,   # TRUE = legend keys for classes absent from the data
                      legend_title = NULL,
+                     hatch = NULL,              # sf/SpatVector polygons to hatch; default = `data`
+                     hatch_by = NULL,           # unquoted column holding the hatch codes
+                     hatch_levels = NULL,       # codes to hatch, in legend order
+                     hatch_angles = c(45, 135, 90, 0),   # degrees; named by code or recycled
+                     hatch_spacing = 0.02,      # fraction of map width; named by code or recycled
+                     hatch_colour = "black",
+                     hatch_width = 0.25,
+                     hatch_legend = TRUE,
+                     hatch_legend_title = NULL,
+                     hatch_linetype = 1,        # 1, 2, "dashed", "dotted", ...; named by code or single
                      boundaries = NULL,
                      boundary_colour = "grey15",
                      boundary_width = 0.3,
@@ -88,6 +98,8 @@ plot_map <- function(data,
   fill_quo <- rlang::enquo(fill)
   point_quo <- rlang::enquo(point_by)
   has_fill <- !rlang::quo_is_null(fill_quo)
+  hatch_quo <- rlang::enquo(hatch_by)
+  
   
   # --- check the data has a CRS --------------------------------------------
   has_crs <- if (inherits(data, "SpatVector")) {
@@ -219,6 +231,21 @@ plot_map <- function(data,
     p <- p + .geom_vec(data, fill = "grey90",
                        colour = outline_colour, linewidth = outline_width)
   }  
+  
+  # --- hatching overlay ------------------------------------------------------------
+  if (!rlang::quo_is_null(hatch_quo)) {
+    hsrc   <- if (is.null(hatch)) data else hatch
+    hcodes <- rlang::eval_tidy(hatch_quo, data = as.data.frame(hsrc))
+    h <- make_hatch(
+      hsrc, hcodes, crs = crs, xlim = xlim, ylim = ylim,
+      levels = hatch_levels, angles = hatch_angles, spacing = hatch_spacing,
+      colour = hatch_colour, width = hatch_width, linetype = hatch_linetype,
+      title = if (is.null(hatch_legend_title)) rlang::as_label(hatch_quo) else hatch_legend_title,
+      legend = hatch_legend
+    )
+    if (!is.null(h)) p <- p + h$layers + h$scale
+  }
+  
   
   # --- optional boundary overlay --------------------------------------------
   if (!is.null(boundaries)) {
