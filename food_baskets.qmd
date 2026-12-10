@@ -1229,11 +1229,18 @@ An interesting example of a zone where own produced food basket items are dissim
 
 At the other extreme is a zone like 'Central sorghum, maize, groundnuts, cowpeas, and sesame', where six food items - millet, sorghum, sweet potato, maize, rice and dairy products - are both purchased and produced by poor households.
 
-Implications for biofortification
 
-Livelihood zones which coincide with impact areas for a particular crop, but where the crop is not available at the market or there is a difference between better off and poorer households.
+## Accessibility to Staple Crops in Target Areas
 
-Livelihood zones which have a low diversity of options for biofortified staples.
+Impact areas have high micronutrient deficiency levels, higher than average consumption a particular staple, but lower than average production of the staple. These areas are likely to require biofortified staple foods available from the market.
+
+If poor households do not access those products, and better-off households do access those products from the market then this implies that potentially foods are available in the market but price is the barrier. 
+If poor households are accessing food from the markets but better-off households are not, then this may imply a lower value product.
+If neither household type accesses the product from the market this implies that foods are not available in the market.
+
+Each of these situations would require different interventions - such as improving the marketing, or more strategic interventions to reduce prices.
+
+
 
 ```{r}
 #| label: load_BPI_target_areas
@@ -1246,31 +1253,25 @@ vect_state_geo_plantain_banana_VitA_BPI_compare <- vect(
   "E:/repos/published_atlas/data/raw/vect_state_geo_plantain_banana_VitA_BPI_compare.geojson"
 )
 
-
 vect_state_geo_cassava_VitA_BPI_compare <- vect(
   "E:/repos/published_atlas/data/raw/vect_state_geo_cassava_VitA_BPI_compare.geojson"
 )
-
 
 vect_state_geo_cowpea_Zn_BPI_compare <- vect(
   "E:/repos/published_atlas/data/raw/vect_state_geo_cowpea_Zn_BPI_compare.geojson"
 )
 
-
 vect_state_geo_cowpea_Fe_BPI_compare <- vect(
   "E:/repos/published_atlas/data/raw/vect_state_geo_cowpea_Fe_BPI_compare.geojson"
 )
-
 
 vect_state_geo_maize_VitA_BPI_compare <- vect(
   "E:/repos/published_atlas/data/raw/vect_state_geo_maize_VitA_BPI_compare.geojson"
 )
 
-
 vect_state_geo_maize_Zn_BPI_compare <- vect(
   "E:/repos/published_atlas/data/raw/vect_state_geo_maize_Zn_BPI_compare.geojson"
 )
-
 
 vect_state_geo_rice_Zn_BPI_compare <- vect(
   "E:/repos/published_atlas/data/raw/vect_state_geo_rice_Zn_BPI_compare.geojson"
@@ -1281,72 +1282,366 @@ vect_state_geo_sorghum_Zn_BPI_compare <- vect(
   "E:/repos/published_atlas/data/raw/vect_state_geo_sorghum_Zn_BPI_compare.geojson"
 )
 
-
 vect_state_geo_sorghum_Fe_BPI_compare <- vect(
   "E:/repos/published_atlas/data/raw/vect_state_geo_sorghum_Fe_BPI_compare.geojson"
 )
 
-
 vect_state_geo_spot_VitA_BPI_compare <- vect(
   "E:/repos/published_atlas/data/raw/vect_state_geo_spot_VitA_BPI_compare.geojson"
+)
+
+```
+
+```{r}
+#| label: modify_baskets
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+
+df_mp <- left_join(bo_mp, p_mp, by = "LZCODE", suffix = c("_bo", "_p"))
+
+df_mp <- mutate(df_mp, cassava_mp_cl = ifelse(Cassava_bo == 1 & Cassava_p == 1, "A", ifelse(Cassava_bo != 1 & Cassava_p == 1, "Poor", ifelse(Cassava_bo == 1 & Cassava_p != 1, "BO", "Neither" ) ) ))
+
+df_mp <- mutate(df_mp, cowpea_mp_cl = ifelse(Cowpea_bo == 1 & Cowpea_p == 1, "A", ifelse(Cassava_bo != 1 & Cowpea_p == 1, "Poor", ifelse(Cowpea_bo == 1 & Cowpea_p != 1, "BO", "Neither" ) ) ))
+
+df_mp <- mutate(df_mp, maize_mp_cl = ifelse(Maize_bo == 1 & Maize_p == 1, "A", ifelse(Maize_bo != 1 & Maize_p == 1, "Poor", ifelse(Maize_bo == 1 & Maize_p != 1, "BO", "Neither" ) ) ))
+
+df_mp <- mutate(df_mp, rice_mp_cl = ifelse(Rice_bo == 1 & Rice_p == 1, "A", ifelse(Rice_bo != 1 & Rice_p == 1, "Poor", ifelse(Rice_bo == 1 & Rice_p != 1, "BO", "Neither" ) ) ))
+
+df_mp <- mutate(df_mp, sorghum_mp_cl = ifelse(Sorghum_bo == 1 & Sorghum_p == 1, "A", ifelse(Sorghum_bo != 1 & Sorghum_p == 1, "Poor", ifelse(Sorghum_bo == 1 & Sorghum_p != 1, "BO", "Neither" ) ) ))
+
+df_mp <- mutate(df_mp, spot_mp_cl = ifelse(Spotato_bo == 1 & Spotato_p == 1, "A", ifelse(Spotato_bo != 1 & Spotato_p == 1, "Poor", ifelse(Spotato_bo == 1 & Spotato_p != 1, "BO", "Neither" ) ) ))
+
+df_mp <- mutate(df_mp, banana_plantain_mp_cl = ifelse(Plantain_bo == 1 & Plantain_p == 1, "A", ifelse(Plantain_bo != 1 & Plantain_p == 1, "Poor", ifelse(Plantain_bo == 1 & Plantain_p != 1, "BO", "Neither" ) ) ))
+
+lz_mp <- left_join(lz_geo, select(df_mp, LZCODE, cassava_mp_cl, cowpea_mp_cl,   maize_mp_cl, rice_mp_cl, sorghum_mp_cl, spot_mp_cl, banana_plantain_mp_cl), by = "LZCODE")
+
+crs(lz_mp) <- "EPSG:4326"
+
+```
+
+```{r}
+#| label: fig-cassava_market_access
+#| fig-cap: "Cassava Market Access in BPI Cassava Vitamin A Target Areas (2021-24)"
+#| fig-height: 3
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+plot_map(
+  vect_state_geo_cassava_VitA_BPI_compare,
+  fill = cassava_BPI_compare,
+  palette = BPI_impact_target_palette, 
+  binned = F, 
+  fill_levels = BPI_impact_target_classes,
+  legend_title = "",
+  hatch = lz_mp,
+  hatch_by = cassava_mp_cl,
+  hatch_angles = c(
+    Poor = 90,
+    BO = 135,
+    Neither = 180
+  ),
+  hatch_colour   = c(Poor = "grey25", BO = "grey25", Neither = "grey25"),
+  hatch_width    = c(Poor = 0.5, BO = 0.5, Neither = 0.5),
+  hatch_linetype = c(Poor = "dashed", BO = "solid", Neither = "solid"),
+  hatch_spacing  = c(Poor = 0.01, BO = 0.01, Neither = 0.01),
+  hatch_legend_title = "Market Access"
+)
+
+
+```
+
+
+```{r}
+#| label: fig-cowpea_Fe_market_access
+#| fig-cap: "Cowpea Market Access in BPI Cowpea Iron Target Areas (2021-24)"
+#| fig-height: 3
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+
+
+plot_map(
+  vect_state_geo_cowpea_Fe_BPI_compare,
+  fill = cowpea_BPI_compare,
+  palette = BPI_impact_target_palette, 
+  binned = F, 
+  fill_levels = BPI_impact_target_classes,
+  legend_title = "",
+  hatch = lz_mp,
+  hatch_by = cowpea_mp_cl,
+  hatch_angles = c(
+    Poor = 90,
+    BO = 135,
+    Neither = 180
+  ),
+  hatch_colour   = c(Poor = "grey25", BO = "grey25", Neither = "grey25"),
+  hatch_width    = c(Poor = 0.5, BO = 0.5, Neither = 0.5),
+  hatch_linetype = c(Poor = "dashed", BO = "solid", Neither = "solid"),
+  hatch_spacing  = c(Poor = 0.01, BO = 0.01, Neither = 0.01),
+  hatch_legend_title = "Market Access"
+)
+
+
+```
+
+
+```{r}
+#| label: fig-cowpea_Zn_market_access
+#| fig-cap: "Cowpea Market Access in BPI Cowpea Zinc Target Areas (2021-24)"
+#| fig-height: 3
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+
+
+plot_map(
+  vect_state_geo_cowpea_Zn_BPI_compare,
+  fill = cowpea_BPI_compare,
+  palette = BPI_impact_target_palette, 
+  binned = F, 
+  fill_levels = BPI_impact_target_classes,
+  legend_title = "",
+  hatch = lz_mp,
+  hatch_by = cowpea_mp_cl,
+  hatch_angles = c(
+    Poor = 90,
+    BO = 135,
+    Neither = 180
+  ),
+  hatch_colour   = c(Poor = "grey25", BO = "grey25", Neither = "grey25"),
+  hatch_width    = c(Poor = 0.5, BO = 0.5, Neither = 0.5),
+  hatch_linetype = c(Poor = "dashed", BO = "solid", Neither = "solid"),
+  hatch_spacing  = c(Poor = 0.01, BO = 0.01, Neither = 0.01),
+  hatch_legend_title = "Market Access"
+)
+
+
+```
+
+
+```{r}
+#| label: fig-maize_VitA_market_access
+#| fig-cap: "Maize Market Access in BPI Maize Vitamin A Target Areas (2021-24)"
+#| fig-height: 3
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+
+
+plot_map(
+  vect_state_geo_maize_VitA_BPI_compare,
+  fill = maize_BPI_compare,
+  palette = BPI_impact_target_palette, 
+  binned = F, 
+  fill_levels = BPI_impact_target_classes,
+  legend_title = "",
+  hatch = lz_mp,
+  hatch_by = maize_mp_cl,
+  hatch_angles = c(
+    Poor = 90,
+    BO = 135,
+    Neither = 180
+  ),
+  hatch_colour   = c(Poor = "grey25", BO = "grey25", Neither = "grey25"),
+  hatch_width    = c(Poor = 0.5, BO = 0.5, Neither = 0.5),
+  hatch_linetype = c(Poor = "dashed", BO = "solid", Neither = "solid"),
+  hatch_spacing  = c(Poor = 0.01, BO = 0.01, Neither = 0.01),
+  hatch_legend_title = "Market Access"
+)
+
+
+```
+
+
+```{r}
+#| label: fig-maize_Zn_market_access
+#| fig-cap: "Maize Market Access in BPI Maize Zinc Target Areas (2021-24)"
+#| fig-height: 3
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+
+
+plot_map(
+  vect_state_geo_maize_VitA_BPI_compare,
+  fill = maize_BPI_compare,
+  palette = BPI_impact_target_palette, 
+  binned = F, 
+  fill_levels = BPI_impact_target_classes,
+  legend_title = "",
+  hatch = lz_mp,
+  hatch_by = maize_mp_cl,
+  hatch_angles = c(
+    Poor = 90,
+    BO = 135,
+    Neither = 180
+  ),
+  hatch_colour   = c(Poor = "grey25", BO = "grey25", Neither = "grey25"),
+  hatch_width    = c(Poor = 0.5, BO = 0.5, Neither = 0.5),
+  hatch_linetype = c(Poor = "dashed", BO = "solid", Neither = "solid"),
+  hatch_spacing  = c(Poor = 0.01, BO = 0.01, Neither = 0.01),
+  hatch_legend_title = "Market Access"
+)
+
+
+```
+
+
+```{r}
+#| label: fig-rice_market_access
+#| fig-cap: "Rice Market Access in BPI Rice Zinc Target Areas (2021-24)"
+#| fig-height: 3
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+
+
+plot_map(
+  vect_state_geo_rice_Zn_BPI_compare,
+  fill = rice_BPI_compare,
+  palette = BPI_impact_target_palette, 
+  binned = F, 
+  fill_levels = BPI_impact_target_classes,
+  legend_title = "",
+  hatch = lz_mp,
+  hatch_by = rice_mp_cl,
+  hatch_angles = c(
+    Poor = 90,
+    BO = 135,
+    Neither = 180
+  ),
+  hatch_colour   = c(Poor = "grey25", BO = "grey25", Neither = "grey25"),
+  hatch_width    = c(Poor = 0.5, BO = 0.5, Neither = 0.5),
+  hatch_linetype = c(Poor = "dashed", BO = "solid", Neither = "solid"),
+  hatch_spacing  = c(Poor = 0.01, BO = 0.01, Neither = 0.01),
+  hatch_legend_title = "Market Access"
+)
+
+
+```
+
+
+```{r}
+#| label: fig-sorghum_Fe_market_access
+#| fig-cap: "Sorghum Market Access in BPI Sorghum Iron Target Areas (2021-24)"
+#| fig-height: 3
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+
+
+plot_map(
+  vect_state_geo_sorghum_Fe_BPI_compare,
+  fill = sorghum_BPI_compare,
+  palette = BPI_impact_target_palette, 
+  binned = F, 
+  fill_levels = BPI_impact_target_classes,
+  legend_title = "",
+  hatch = lz_mp,
+  hatch_by = sorghum_mp_cl,
+  hatch_angles = c(
+    Poor = 90,
+    BO = 135,
+    Neither = 180
+  ),
+  hatch_colour   = c(Poor = "grey25", BO = "grey25", Neither = "grey25"),
+  hatch_width    = c(Poor = 0.5, BO = 0.5, Neither = 0.5),
+  hatch_linetype = c(Poor = "dashed", BO = "solid", Neither = "solid"),
+  hatch_spacing  = c(Poor = 0.01, BO = 0.01, Neither = 0.01),
+  hatch_legend_title = "Market Access"
 )
 
 
 ```
 
 ```{r}
+#| label: fig-sorghum_Zn_market_access
+#| fig-cap: "Sorghum Market Access in BPI Sorghum Zinc Target Areas (2021-24)"
+#| fig-height: 3
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
 
-test <- select(lz_geo_p_all, centroid_x, centroid_y, P_ALL_Sorghum, P_ALL_Cowpea, P_ALL_Spotato, P_ALL_Maize, P_ALL_Rice, P_ALL_Millet, P_ALL_Cassava, P_ALL_Plantain)
 
-test_glyph_cols <- c(
-
-  "P_ALL_Cowpea",
-  "P_ALL_Cassava",
-  "P_ALL_Plantain",
-  "P_ALL_Spotato",
-  "P_ALL_Millet",
-  "P_ALL_Maize",
-  "P_ALL_Rice",
-  "P_ALL_Sorghum"
-  )
-
-test <- select(lz_geo_p_all, centroid_x, centroid_y, P_ALL_Cassava)
-
-test_glyph_cols <- c(
-
-  
-  "P_ALL_Cassava"
-  
-  )
-
-crs(test) <- "EPSG:4326"
 
 plot_map(
-  vect_state_geo_cassava_VitA_BPI_compare,
-  fill = cassava_BPI_compare,
-  palette = BPI_target_palette, 
+  vect_state_geo_sorghum_Zn_BPI_compare,
+  fill = sorghum_BPI_compare,
+  palette = BPI_impact_target_palette, 
   binned = F, 
-  fill_levels = BPI_target_classes, 
-  legend_title = "Diversity",
-  outline_colour = "darkgrey",
-  axes = T,
-  scale_bar = T,
-  north_arrow = T,
-  extra = list(
-  geom_point(data = test, aes(x = centroid_x, y = centroid_y, colour = factor(P_ALL_Cassava)), size = 2),
-  scale_colour_manual(
-    values = c("0" = "red", "1" = "green"),
-    labels = c("0" = "Control", "1" = "Treatment"),
-    name = "P_ALL_Cassava"
-  )
-  )
+  fill_levels = BPI_impact_target_classes,
+  legend_title = "",
+  hatch = lz_mp,
+  hatch_by = sorghum_mp_cl,
+  hatch_angles = c(
+    Poor = 90,
+    BO = 135,
+    Neither = 180
+  ),
+  hatch_colour   = c(Poor = "grey25", BO = "grey25", Neither = "grey25"),
+  hatch_width    = c(Poor = 0.5, BO = 0.5, Neither = 0.5),
+  hatch_linetype = c(Poor = "dashed", BO = "solid", Neither = "solid"),
+  hatch_spacing  = c(Poor = 0.01, BO = 0.01, Neither = 0.01),
+  hatch_legend_title = "Market Access"
 )
-
 
 
 ```
 
-Livelihood zones with a high diversity of staples.
+```{r}
+#| label: fig-spot_market_access
+#| fig-cap: "Sweet Potato Market Access in BPI Sweet Potato Vitamin A Target Areas (2021-24)"
+#| fig-height: 3
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+
+
+plot_map(
+  vect_state_geo_spot_VitA_BPI_compare,
+  fill = spot_BPI_compare,
+  palette = BPI_impact_target_palette, 
+  binned = F, 
+  fill_levels = BPI_impact_target_classes,
+  legend_title = "",
+  hatch = lz_mp,
+  hatch_by = spot_mp_cl,
+  hatch_angles = c(
+    Poor = 90,
+    BO = 135,
+    Neither = 180
+  ),
+  hatch_colour   = c(Poor = "grey25", BO = "grey25", Neither = "grey25"),
+  hatch_width    = c(Poor = 0.5, BO = 0.5, Neither = 0.5),
+  hatch_linetype = c(Poor = "dashed", BO = "solid", Neither = "solid"),
+  hatch_spacing  = c(Poor = 0.01, BO = 0.01, Neither = 0.01),
+  hatch_legend_title = "Market Access"
+)
+
+
+```
+
+
 
 ## Dietary diversity of target populations
 
