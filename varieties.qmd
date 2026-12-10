@@ -160,7 +160,10 @@ vect_pts <- centroids(vect_parts, inside = TRUE)
 #| fig-cap: "Number of biofortified varieties per AEZ (November 2026)"
 #| fig-height: 8
 #| fig-width: 7
-
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
 
 ggplot(vect_aez_geo_joined_filter) +
   geom_spatvector(
@@ -210,9 +213,210 @@ ggplot(vect_aez_geo_joined_filter) +
 
 Increasing the production of biofortified staple crops requires a well functioning system for the multiplication and distribution of seeds and planting materials.
 
+### Vitamin A Maize Seed Multiplication
+
+```{r}
+#| label: seed_variety_state
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+vect_state_geo <- vect("data/raw/nga_admin1_topo.topojson")
+crs(vect_state_geo) <- "epsg:4326"
+
+df_maize_VitA <- read.csv("E:/repos/Nigeria_Biofortification_Atlas/tab_data/Nigeria_maize_VitA.csv")
+
+df_maize_VitA_state <- df_maize_VitA |>
+  group_by(State) |>
+  summarise(
+    state_area_20 = sum(area_ha_2020, na.rm = TRUE),
+    state_prod_20 = sum(area_yield_2020, na.rm = TRUE),
+    state_area_21 = sum(area_ha_2021, na.rm = TRUE),
+    state_prod_21 = sum(area_yield_2021, na.rm = TRUE),
+    state_area_22 = sum(area_ha_2022, na.rm = TRUE),
+    state_prod_22 = sum(area_yield_2022, na.rm = TRUE),
+    state_area_23 = sum(area_ha_2023, na.rm = TRUE),
+    state_prod_23 = sum(area_yield_2023, na.rm = TRUE),
+    state_area_24 = sum(area_ha_2024, na.rm = TRUE),
+    state_prod_24 = sum(area_yield_2024, na.rm = TRUE),
+    state_area_25 = sum(area_ha_2025, na.rm = TRUE),
+    state_prod_25 = sum(area_yield_2025, na.rm = TRUE)
+  )
+
+df_maize_VitA_state['State'][df_maize_VitA_state['State'] == 'Fct'] <- 'Federal Capital Territory'
+
+vect_maize_VitA_state <- left_join(vect_state_geo, df_maize_VitA_state, by = c("adm1_ref_name" = "State"))
+
+```
+
+```{r}
+#| label: seed_variety_name_state
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+df_maize_VitA_state_var <- df_maize_VitA |>
+  group_by(State, Variety) |>
+  summarise(
+    state_area_20 = sum(area_ha_2020, na.rm = TRUE),
+    state_prod_20 = sum(area_yield_2020, na.rm = TRUE),
+    state_area_21 = sum(area_ha_2021, na.rm = TRUE),
+    state_prod_21 = sum(area_yield_2021, na.rm = TRUE),
+    state_area_22 = sum(area_ha_2022, na.rm = TRUE),
+    state_prod_22 = sum(area_yield_2022, na.rm = TRUE),
+    state_area_23 = sum(area_ha_2023, na.rm = TRUE),
+    state_prod_23 = sum(area_yield_2023, na.rm = TRUE),
+    state_area_24 = sum(area_ha_2024, na.rm = TRUE),
+    state_prod_24 = sum(area_yield_2024, na.rm = TRUE),
+    state_area_25 = sum(area_ha_2025, na.rm = TRUE),
+    state_prod_25 = sum(area_yield_2025, na.rm = TRUE)
+  )
+
+df_maize_VitA_state_var['State'][df_maize_VitA_state_var['State'] == 'Fct'] <- 'Federal Capital Territory'
+
+vect_maize_VitA_state_var <- left_join(vect_state_geo, df_maize_VitA_state_var, by = c("adm1_ref_name" = "State"))
+
+```
+
+
+```{r}
+#| label: fig-seed_variety_ha
+#| fig-cap: "Vitamin A Maize - seed multiplication (ha)"
+#| fig-height: 6
+#| fig-width: 7
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+
+maps <- list(
+  "2020"   = vect_maize_VitA_state,
+  "2021" = vect_maize_VitA_state  ,
+  "2022"   = vect_maize_VitA_state,
+  "2023"   = vect_maize_VitA_state,
+  "2024" = vect_maize_VitA_state,
+  "2025" = vect_maize_VitA_state
+)
+
+fills <- c("state_area_20",
+           "state_area_21"           ,
+           "state_area_22",
+           "state_area_23",
+           "state_area_24",
+           "state_area_25"
+           )   # same order as the list
+
+plot_map_grid(
+  maps,
+  fills = fills,
+  legend_title = "Area (ha)",
+  palette = "YlOrBr",
+  binned = T,
+  fill_limits = c(0, 1000),
+  fill_breaks = c(20, 50, 100, 200, 500),
+  ncol = 3,
+  plot_background = F
+)
+
+```
+
+
+```{r}
+#| label: fig-seed_variety_name_stacked
+#| fig-cap: "Area and production by variety over time. The top edge of each panel is the total across varieties"
+#| fig-width: 6.5
+#| fig-height: 6
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+df_maize_VitA_var <- df_maize_VitA |>
+  group_by(Variety) |>
+  summarise(
+    area_2020 = sum(area_ha_2020, na.rm = TRUE),
+    prod_2020 = sum(area_yield_2020, na.rm = TRUE),
+    area_2021 = sum(area_ha_2021, na.rm = TRUE),
+    prod_2021 = sum(area_yield_2021, na.rm = TRUE),
+    area_2022 = sum(area_ha_2022, na.rm = TRUE),
+    prod_2022 = sum(area_yield_2022, na.rm = TRUE),
+    area_2023 = sum(area_ha_2023, na.rm = TRUE),
+    prod_2023 = sum(area_yield_2023, na.rm = TRUE),
+    area_2024 = sum(area_ha_2024, na.rm = TRUE),
+    prod_2024 = sum(area_yield_2024, na.rm = TRUE),
+    area_2025 = sum(area_ha_2025, na.rm = TRUE),
+    prod_2025 = sum(area_yield_2025, na.rm = TRUE)
+  )
+
+df_maize_VitA_var_long <- df_maize_VitA_var |>
+  tidyr::pivot_longer(
+    cols = tidyr::matches("^(area|prod)_\\d{4}$"),   # only the year-suffixed columns
+    names_to = c("variable", "year"),
+    names_pattern = "^(.*)_(\\d{4})$",               # prefix = variable, last 4 digits = year
+    values_to = "value"
+  ) |>
+  dplyr::select(Variety, variable, year, value) |>
+  dplyr::mutate(year = as.integer(year))
+
+plot_stacked_trends(df_maize_VitA_var_long,
+                    group = "Variety",
+                    labels = c(area = "Area (ha)", 
+                    prod = "Production (t)"),
+                    order_var = "prod", order_on = "total",
+                    legend_title = "Variety",
+                    palette = "Set3",
+                    smooth = TRUE)
+
+```
+
+
+```{r}
+#| label: fig-seed_variety_t
+#| fig-cap: "Vitamin A Maize - seed multiplication (t)"
+#| fig-height: 6
+#| fig-width: 7
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
+maps <- list(
+  "2020"   = vect_maize_VitA_state,
+  "2021" = vect_maize_VitA_state  ,
+  "2022"   = vect_maize_VitA_state,
+  "2023"   = vect_maize_VitA_state,
+  "2024" = vect_maize_VitA_state,
+  "2025" = vect_maize_VitA_state
+)
+
+fills <- c("state_prod_20",
+           "state_prod_21"           ,
+           "state_prod_22",
+           "state_prod_23",
+           "state_prod_24",
+           "state_prod_25"
+           )   # same order as the list
+
+plot_map_grid(
+  maps,
+  fills = fills,
+  legend_title = "Production (t)",
+  palette = "YlGnBu",
+  binned = T,
+  fill_limits = c(0, 5000),
+  fill_breaks = c(100, 250, 500, 1000, 2500),
+  ncol = 3,
+  plot_background = F
+)
+
+```
+
 ### Major Certified Seed Producing States & Hubs
 
-There is little information about the quantity of biofortified seed produced at the state level. Takeshima et al. [-@takeshimaSeedCertificationCertified2025] show that the availability of certified seeds, measured by the volume of certified seeds produced by seed companies headquartered in respondents’ states, is positively associated with certified seed use. The seed producer headquarters can be mapped and provide an insight into the availability of seeds, and some potential spatial gaps @fig-seed_suppliers.
+Apart from Vitamin A Maize there is little information about the quantity of biofortified seed produced at the state level. Takeshima et al. [-@takeshimaSeedCertificationCertified2025] show that the availability of certified seeds, measured by the volume of certified seeds produced by seed companies headquartered in respondents’ states, is positively associated with certified seed use. The seed producer headquarters can be mapped and provide an insight into the availability of seeds, and some potential spatial gaps @fig-seed_suppliers.
 
 States with few company headquarters, such as Sokoto, Delta, Bayelsa or Akwa Ibom may therefore have a less efficient system of multiplying and distributing seeds or other planting materials of biofortified crop varieties.
 
@@ -234,6 +438,11 @@ vect_state_geo_seed_sum <- vect(
 ```{r}
 #| label: fig-seed_suppliers
 #| fig-cap: "Number of seed company HQs per state"
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+
 
 plot_map(vect_state_geo_seed_sum, fill = seed_sum, legend_title = "#", palette = "YlGnBu", points = vect_seed_supplier)
 
