@@ -8,7 +8,7 @@ source(here::here("R", "setup.R"))
 
 ## Biofortified Crop Availability
 
-There are no official estimates of the availability of biofortified crops in the markets of Nigeria. But there are some more limited studies. Atanasova et al, [-@atanasovaAvailabilityAffordabilityAwareness2025], conducted market surveys specifically to quantify the availability of biofortifed crops in Nigeria. They selected three states: Kaduna in North West zone, Enugu in South East zone and Ogun in South West zone. They chose six Local Government Areas (LGA) per state, and within each LGA they surveyed an urban and a rural market. In each of the 12 markets they randomly selected at least five stalls and noted the availability of crop products.
+There are no official estimates of the availability of biofortified crops in the markets of Nigeria. But there are some more limited studies. Atanasova et al, [-@atanasovaAvailabilityAffordabilityAwareness2025], conducted market surveys specifically to quantify the availability of biofortified crops in Nigeria. They selected three states: Kaduna in North West zone, Enugu in South East zone and Ogun in South West zone. They chose six Local Government Areas (LGA) per state, and within each LGA they surveyed an urban and a rural market. In each of the 12 markets they randomly selected at least five stalls and noted the availability of crop products.
 
 ```{r}
 #| label: load_states
@@ -27,7 +27,7 @@ vect_biofort_availability <- left_join(vect_state_geo, df_biofort_availability, 
 ```
 
 ```{r}
-#| label: fig-biofort_availablity
+#| label: fig-biofort_availability
 #| fig-cap: "Availability in markets"
 #| fig-height: 4
 #| out-width: "100%"
@@ -134,13 +134,13 @@ plot_map_grid(
 )
 ```
 
-Their results showed that biofortified cassava was only available in Enugu, whereas non-biofortified varieties were also found in Ogun (@fig-biofort_availablity). No cassava crop products were found in Kaduna. There are biofortified varieties of cassava which are adapted for the northern guinea savanna (@fig-biofort_variety_aez), but the findings are consistent with the lack of cassava retail markets in the 2008 FEWS NET report (@fig-market_cassava_VitA).
+Their results showed that biofortified cassava was only available in Enugu, whereas non-biofortified varieties were also found in Ogun (@fig-biofort_availability). No cassava crop products were found in Kaduna. There are biofortified varieties of cassava which are adapted for the northern guinea savanna (@fig-biofort_variety_aez), but the findings are consistent with the lack of cassava retail markets in the 2008 FEWS NET report (@fig-market_cassava_VitA).
 
-In contrast, in Kaduna, over 100 instances of biofortified maize were found, but surprisingly no non-biofortified varieties. In Ogun, this situation was reversed with 143 instances of maize encountered, but no biofortified varieties. This may be due to the high intensity of releases of pro-Vitamin A maize varieties in the guinea savanna. Meanwhile in Enugu, just under a quarter of the 90 instances of maize were biofortified.
+In contrast, in Kaduna, over 100 instances of biofortified maize were found, but surprisingly no non-biofortified varieties. In Ogun, this situation was reversed with 143 instances of maize encountered, but no biofortified varieties. This may be due to the high intensity of releases of pro-Vitamin A maize varieties in the guinea savanna or mistaking conventional yellow maize for pro-Vitamin A varieties. Meanwhile in Enugu, just under a quarter of the 90 instances of maize were biofortified.
 
-Biofortified millet varieties are only adapted to the Sahel and Sudanian savanna agro-ecological zones. Many millet markets in northern Nigeria are for wholesale and the flows are cross-border or towards southern Nigeria [@fewsnetProductionTradeFlow2008c]. Millet retail is less common but it was still surprising that no instances of millet were found in the Kaduna markets. Both biofortified and non-biofortified varieties were being sold in Enugu markets. No millet was found in the Ogun state markets.
+Biofortified millet varieties are only adapted to the Sahel and Sudan savanna agro-ecological zones. Many millet markets in northern Nigeria are for wholesale and the flows are cross-border or towards southern Nigeria [@fewsnetProductionTradeFlow2008c]. Millet retail is less common but it was still surprising that no instances of millet were found in the Kaduna markets (see @fig-market_millet_Fe for millet market locations). Both biofortified and non-biofortified varieties were being sold in Enugu markets. No millet was found in the Ogun state markets.
 
-Sweet Potato was very common in both Enugu and Ogun markets, however, no biofortified varieties were on sale in Ogun. In Enugu 19 instances of orange flesh sweet potato were found, although these were outnumbered by non-biofortied varieties. Sweet Potato was not on sale in the Kaduna markets.
+Sweet Potato was very common in both Enugu and Ogun markets, however, no biofortified varieties were on sale in Ogun. In Enugu 19 instances of orange flesh sweet potato were found, although these were outnumbered by non-biofortified varieties. Sweet Potato was not on sale in the Kaduna markets.
 
 The study also considered accessibility by comparing the sale prices of the biofortified crops and non-biofortified varieties in the same markets. This was only possible for the Enugu markets where both types were found simultaneously. The authors saw that biofortified varieties of cassava, millet and sweet potato were almost twice as expensive as non-biofortified varieties, whereas vitamin A maize was substantially cheaper than conventional varieties.
 
@@ -150,7 +150,7 @@ The study is a snapshot of the situation across Nigeria, but needs to be expande
 
 In Nigeria, a nutritious "food basket" approach to crops pairs everyday staples with biofortified and nutrient-dense varieties to combat micronutrient deficiencies like vitamin A, iron, and zinc.
 
-Programs like the International Potato Center's Building Nutritious Food Baskets (BNFB) model [e.g. @phorbeeBaselineReportBiofortification2017] aimed to scale up multiple biofortified crops together - yellow cassava, orange maize, and Orange-fleshed sweet potato (OFSP), high iron and zinc sorghum and millet- rather than relying on a single crop:
+Programs like the International Potato Centre's Building Nutritious Food Baskets (BNFB) model [e.g. @phorbeeBaselineReportBiofortification2017] aimed to scale up multiple biofortified crops together - yellow cassava, orange maize, and Orange-fleshed sweet potato (OFSP), high iron and zinc sorghum and millet- rather than relying on a single crop:
 
 A balanced Nigerian food basket also draws on broader domestic crops and complementary foods to cover energy, protein, and micronutrients: • Roots, tubers, and plantains: Cassava, yams, cocoyam, potatoes, and plantains (a major share of Nigeria's food consumption basket). • Cereals and grains: Maize, rice, sorghum, pearl millet, and acha (fonio). • Legumes and oilseeds: Cowpeas, soybeans, groundnuts (peanuts), and melon seeds. • Vegetables, fruits, and animal foods: Leafy vegetables, fruits, palm oil, fish, poultry/meat, and dairy.
 
@@ -1125,7 +1125,7 @@ The livelihood zones in the centre of Nigeria tend to have the largest diversity
 
 As with the richer households the livelihood zone with the most diverse range of home produced items (@fig-basket_bo_op & -@fig-basket_p_op) was the 'North-east cattle, small ruminants, and food crops with cross-border livestock trade' zone. Both this and the 'South-east cassava, cereals, and oil palm with extensive off-farm work and trade' had the most diverse range of items purchased in the market by poorer households (@fig-basket_p_mp ). In one zone - 'North-west sorghum, maize and cotton with cross-border trade' - poorer households were considered to obtain none of their main food items in the market.
 
-In-kind payment was a significant source of food items in the 'South-west cocoa with oil palm, tubers, and cereals', where cowpeas, rice, yams and cassava were obtained in this manner. This zone was also the only zone where gathering vegetables was commonly practiced.
+In-kind payment was a significant source of food items in the 'South-west cocoa with oil palm, tubers, and cereals', where cowpeas, rice, yams and cassava were obtained in this manner. This zone was also the only zone where gathering vegetables was commonly practised.
 
 ```{r}
 #| label: tbl-p_compare_sources
@@ -1232,7 +1232,7 @@ At the other extreme is a zone like 'Central sorghum, maize, groundnuts, cowpeas
 
 ## Accessibility to Staple Crops in Target Areas
 
-Impact areas have high micronutrient deficiency levels, higher than average consumption a particular staple, but lower than average production of the staple. These areas are likely to require biofortified staple foods available from the market.
+'Impact areas' have high micronutrient deficiency levels, higher than average consumption a particular staple, but lower than average production of the staple. These areas are likely to require biofortified staple foods available from the market.
 
 If poor households do not access those products, and better-off households do access those products from the market then this implies that potentially foods are available in the market but price is the barrier. 
 If poor households are accessing food from the markets but better-off households are not, then this may imply a lower value product.
@@ -1273,6 +1273,14 @@ vect_state_geo_maize_Zn_BPI_compare <- vect(
   "E:/repos/published_atlas/data/raw/vect_state_geo_maize_Zn_BPI_compare.geojson"
 )
 
+vect_state_geo_millet_Zn_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_millet_Zn_BPI_compare.geojson"
+)
+
+vect_state_geo_millet_Fe_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_millet_Fe_BPI_compare.geojson"
+)
+
 vect_state_geo_rice_Zn_BPI_compare <- vect(
   "E:/repos/published_atlas/data/raw/vect_state_geo_rice_Zn_BPI_compare.geojson"
 )
@@ -1308,6 +1316,8 @@ df_mp <- mutate(df_mp, cowpea_mp_cl = ifelse(Cowpea_bo == 1 & Cowpea_p == 1, "A"
 
 df_mp <- mutate(df_mp, maize_mp_cl = ifelse(Maize_bo == 1 & Maize_p == 1, "A", ifelse(Maize_bo != 1 & Maize_p == 1, "Poor", ifelse(Maize_bo == 1 & Maize_p != 1, "BO", "Neither" ) ) ))
 
+df_mp <- mutate(df_mp, millet_mp_cl = ifelse(Millet_bo == 1 & Millet_p == 1, "A", ifelse(Millet_bo != 1 & Millet_p == 1, "Poor", ifelse(Millet_bo == 1 & Millet_p != 1, "BO", "Neither" ) ) ))
+
 df_mp <- mutate(df_mp, rice_mp_cl = ifelse(Rice_bo == 1 & Rice_p == 1, "A", ifelse(Rice_bo != 1 & Rice_p == 1, "Poor", ifelse(Rice_bo == 1 & Rice_p != 1, "BO", "Neither" ) ) ))
 
 df_mp <- mutate(df_mp, sorghum_mp_cl = ifelse(Sorghum_bo == 1 & Sorghum_p == 1, "A", ifelse(Sorghum_bo != 1 & Sorghum_p == 1, "Poor", ifelse(Sorghum_bo == 1 & Sorghum_p != 1, "BO", "Neither" ) ) ))
@@ -1316,7 +1326,7 @@ df_mp <- mutate(df_mp, spot_mp_cl = ifelse(Spotato_bo == 1 & Spotato_p == 1, "A"
 
 df_mp <- mutate(df_mp, banana_plantain_mp_cl = ifelse(Plantain_bo == 1 & Plantain_p == 1, "A", ifelse(Plantain_bo != 1 & Plantain_p == 1, "Poor", ifelse(Plantain_bo == 1 & Plantain_p != 1, "BO", "Neither" ) ) ))
 
-lz_mp <- left_join(lz_geo, select(df_mp, LZCODE, cassava_mp_cl, cowpea_mp_cl,   maize_mp_cl, rice_mp_cl, sorghum_mp_cl, spot_mp_cl, banana_plantain_mp_cl), by = "LZCODE")
+lz_mp <- left_join(lz_geo, select(df_mp, LZCODE, cassava_mp_cl, cowpea_mp_cl,   maize_mp_cl, millet_mp_cl, rice_mp_cl, sorghum_mp_cl, spot_mp_cl, banana_plantain_mp_cl), by = "LZCODE")
 
 crs(lz_mp) <- "EPSG:4326"
 
@@ -1330,6 +1340,8 @@ crs(lz_mp) <- "EPSG:4326"
 #| warning: false
 #| cache: false
 #| results: asis
+#| fig-pos: "H"
+
 
 plot_map(
   vect_state_geo_cassava_VitA_BPI_compare,
@@ -1355,6 +1367,8 @@ plot_map(
 
 ```
 
+There are only two 'Impact Areas' for Vitamin A cassava (@fig-cassava_market_access). Akwa Ibom has market access to cassava in most of the state, except the coastal strip. Niger is another state where access to market is likely to be important, but over half of the state has little availability in markets.
+
 
 ```{r}
 #| label: fig-cowpea_Fe_market_access
@@ -1364,6 +1378,8 @@ plot_map(
 #| warning: false
 #| cache: false
 #| results: asis
+#| fig-pos: "H"
+
 
 
 
@@ -1391,6 +1407,7 @@ plot_map(
 
 ```
 
+Cowpea impact areas are in Kwara state, but also in South South zone (@fig-cowpea_Fe_market_access). Availability of cowpeas in limited for all households in the coastal strip, as well as in western Kwara state.
 
 ```{r}
 #| label: fig-cowpea_Zn_market_access
@@ -1400,6 +1417,8 @@ plot_map(
 #| warning: false
 #| cache: false
 #| results: asis
+#| fig-pos: "H"
+
 
 
 
@@ -1426,7 +1445,7 @@ plot_map(
 
 
 ```
-
+For cowpea zinc target areas there are two states which are Impact areas - Kwara and Osun (@fig-cowpea_Zn_market_access). Osun has some areas with availability but other areas where only better-off households purchase from markets, so there may be issues with pricing which makes cowpeas less accessible to poorer households.
 
 ```{r}
 #| label: fig-maize_VitA_market_access
@@ -1436,6 +1455,48 @@ plot_map(
 #| warning: false
 #| cache: false
 #| results: asis
+#| fig-pos: "H"
+
+
+
+
+plot_map(
+  vect_state_geo_maize_VitA_BPI_compare,
+  fill = maize_BPI_compare,
+  palette = BPI_impact_target_palette, 
+  binned = F, 
+  fill_levels = BPI_impact_target_classes,
+  legend_title = "",
+  hatch = lz_mp,
+  hatch_by = maize_mp_cl,
+  hatch_angles = c(
+    Poor = 90,
+    BO = 135,
+    Neither = 180
+  ),
+  hatch_colour   = c(Poor = "grey25", BO = "grey25", Neither = "grey25"),
+  hatch_width    = c(Poor = 0.5, BO = 0.5, Neither = 0.5),
+  hatch_linetype = c(Poor = "dashed", BO = "solid", Neither = "solid"),
+  hatch_spacing  = c(Poor = 0.01, BO = 0.01, Neither = 0.01),
+  hatch_legend_title = "Market Access"
+)
+
+
+```
+
+The impact areas for vitamin A and Zinc maize are the same - Jigawa and Yobe states. Neither state has availability of maize in the markets (@fig-maize_VitA_market_access).
+
+
+```{r}
+#| label: fig-maize_Zn_market_access
+#| fig-cap: "Maize Market Access in BPI Maize Zinc Target Areas (2021-24)"
+#| fig-height: 3
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+#| fig-pos: "H"
+
 
 
 
@@ -1465,25 +1526,66 @@ plot_map(
 
 
 ```{r}
-#| label: fig-maize_Zn_market_access
-#| fig-cap: "Maize Market Access in BPI Maize Zinc Target Areas (2021-24)"
+#| label: fig-millet_Zn_market_access
+#| fig-cap: "Millet Market Access in BPI Millet Zinc Target Areas (2021-24)"
 #| fig-height: 3
 #| message: false
 #| warning: false
 #| cache: false
 #| results: asis
+#| fig-pos: "H"
+
 
 
 
 plot_map(
-  vect_state_geo_maize_VitA_BPI_compare,
-  fill = maize_BPI_compare,
+  vect_state_geo_millet_Zn_BPI_compare,
+  fill = millet_BPI_compare,
   palette = BPI_impact_target_palette, 
   binned = F, 
   fill_levels = BPI_impact_target_classes,
   legend_title = "",
   hatch = lz_mp,
-  hatch_by = maize_mp_cl,
+  hatch_by = millet_mp_cl,
+  hatch_angles = c(
+    Poor = 90,
+    BO = 135,
+    Neither = 180
+  ),
+  hatch_colour   = c(Poor = "grey25", BO = "grey25", Neither = "grey25"),
+  hatch_width    = c(Poor = 0.5, BO = 0.5, Neither = 0.5),
+  hatch_linetype = c(Poor = "dashed", BO = "solid", Neither = "solid"),
+  hatch_spacing  = c(Poor = 0.01, BO = 0.01, Neither = 0.01),
+  hatch_legend_title = "Market Access"
+)
+
+
+```
+
+Millet has no impact areas for either Zinc or Iron (@fig-millet_Zn_market_access & @fig-millet_Fe_market_access).
+
+```{r}
+#| label: fig-millet_Fe_market_access
+#| fig-cap: "Millet Market Access in BPI Millet Iron Target Areas (2021-24)"
+#| fig-height: 3
+#| message: false
+#| warning: false
+#| cache: false
+#| results: asis
+#| fig-pos: "H"
+
+
+
+
+plot_map(
+  vect_state_geo_millet_Fe_BPI_compare,
+  fill = millet_BPI_compare,
+  palette = BPI_impact_target_palette, 
+  binned = F, 
+  fill_levels = BPI_impact_target_classes,
+  legend_title = "",
+  hatch = lz_mp,
+  hatch_by = millet_mp_cl,
   hatch_angles = c(
     Poor = 90,
     BO = 135,
@@ -1508,6 +1610,8 @@ plot_map(
 #| warning: false
 #| cache: false
 #| results: asis
+#| fig-pos: "H"
+
 
 
 
@@ -1535,6 +1639,8 @@ plot_map(
 
 ```
 
+The only impact area for rice is Sokoto state (@fig-rice_market_access). This has very availability of rice in the markets, apart from the irrigated areas, where only poorer households buy rice from markets.
+
 
 ```{r}
 #| label: fig-sorghum_Fe_market_access
@@ -1544,6 +1650,8 @@ plot_map(
 #| warning: false
 #| cache: false
 #| results: asis
+#| fig-pos: "H"
+
 
 
 
@@ -1571,6 +1679,9 @@ plot_map(
 
 ```
 
+Sorghum has only one state - Niger - which is an impact area for both Iron (@fig-sorghum_Fe_market_access) and Zinc (@fig-sorghum_Zn_market_access). Neither better off nor poorer households use markets to procure sorghum, so availability may be an issue here.
+
+
 ```{r}
 #| label: fig-sorghum_Zn_market_access
 #| fig-cap: "Sorghum Market Access in BPI Sorghum Zinc Target Areas (2021-24)"
@@ -1579,6 +1690,8 @@ plot_map(
 #| warning: false
 #| cache: false
 #| results: asis
+#| fig-pos: "H"
+
 
 
 
@@ -1614,6 +1727,8 @@ plot_map(
 #| warning: false
 #| cache: false
 #| results: asis
+#| fig-pos: "H"
+
 
 
 
@@ -1641,13 +1756,14 @@ plot_map(
 
 ```
 
+Sweet Potato has impact areas in various states scattered across Nigeria (@fig-spot_market_access). In North West zone sweet potato is only obtained in the market by poor households, likewise in parts of Adamawa. Elsewhere in Cross River and Kebbi states there is no availability in markets. Bauchi state has better market access, but northern parts of this state and much of Gombe have limited availability in markets.
 
 
 ## Dietary diversity of target populations
 
-Target population Women and children
+### Target population Women and children
 
-NFCMS collects data on MDD for women aged between 15-49 years, and children between 6-23 months [@federalgovernmentofnigeriafgonNationalFoodConsumption2024]. Data for children are not aggregated at the geopolitical zone level, so cannot be mapped
+NFCMS collects data on MDD for women aged between 15-49 years, and children between 6-23 months [@federalgovernmentofnigeriafgonNationalFoodConsumption2024]. Data for children are not aggregated at the geopolitical zone level, so cannot be mapped.
 
 ### Women's Minimum Dietary Diversity (MDD-W)
 
@@ -1767,3 +1883,5 @@ plot_map_grid(
 The average MDD scores per zone range between 3 and 4.6 in the NFCMS dataset (@fig-WDD_grid_2). These are low scores, with the southern zones having the most diverse diets. North West zone has the least diverse diet. This indicator is consistent with the % of women achieving MDD.
 
 The pattern from the 2024 GHS data show relatively higher scores for all zones compared to 2021 NFCMS, although the range is still between 3.6 and 4.8. The zone with the lowest diversity is North Central.
+
+Low diversity suggests either a lack of availability of a diverse set of foods, or lack of access due to prices or cultural factors. Lack of diversity could be considered an opportunity, because these areas could be targeted with the goal of replacing no-biofortified varieties with biofortified varieties, and these are areas where alternatives sources of micronutrients might be difficult to obtain for households.
