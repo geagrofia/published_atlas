@@ -19,7 +19,8 @@ Maps were produced for four crops:
 1.  Cassava [@fewsnetProductionTradeFlow2008]
 2.  Cowpea [@fewsnetProductionTradeFlow2008a]
 3.  Maize [@fewsnetProductionTradeFlow2008b]
-4.  Sorghum [@fewsnetProductionTradeFlow2008d]
+4.  Millet [@fewsnetProductionTradeFlow2008c]
+5.  Sorghum [@fewsnetProductionTradeFlow2008d]
 
 ## Markets in Nigeria
 
@@ -77,6 +78,14 @@ vect_state_geo_maize_VitA_BPI_compare <- vect(
 
 vect_state_geo_maize_Zn_BPI_compare <- vect(
   "E:/repos/published_atlas/data/raw/vect_state_geo_maize_Zn_BPI_compare.geojson"
+)
+
+vect_state_geo_millet_Zn_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_millet_Zn_BPI_compare.geojson"
+)
+
+vect_state_geo_millet_Fe_BPI_compare <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_millet_Fe_BPI_compare.geojson"
 )
 
 vect_state_geo_sorghum_Zn_BPI_compare <- vect(
@@ -322,6 +331,65 @@ plot_map(vect_state_geo_maize_VitA_BPI_compare,
 ```
 
 The historical flow of maize was from northern Nigeria to Niger and to wholesale markets in southern Nigeria (@fig-market_maize_VitA). Assembly markets like Makarfi, Saminaka, Funtua and Dan Dume are important for the aggregation of maize grain. There is a presence of many wholesale and retail markets in the impact areas for Vitamin A maize, with the exception of Bauchi and Taraba.
+
+```{=latex}
+\clearpage
+```
+
+
+### Millet Market Flows
+
+```{r}
+#| label: fig-market_millet_Fe
+#| message: false
+#| warning: false
+#| fig-cap: "2022-24 Millet Iron Target areas, and 2008 FEWS NET Millet Markets and Flows"
+
+Millet = c("A", "A_R_W", "A_W", "R", "R_W", "W", "?")
+m_shape  = c(2, 11, 15, 1, 7, 0, 63)
+m_label  = c("Assembly", "Assembly, Retail\nand Wholesale", "Assembly and Wholesale", "Retail", "Retail and Wholesale", "Wholesale", "Unknown")
+
+
+df_markets_shapes <- data.frame(Millet = Millet, m_shape = m_shape, m_label = m_label)
+
+vect_markets_shapes <- tidyterra::left_join(vect_markets_geo, df_markets_shapes, by = c("Millet") )
+
+vect_smooth_flows_millet$flow <- factor(vect_smooth_flows_millet$flow, labels = c("Minor Flow", "Major Flow"))
+
+linewidth_map <- c(
+  "Minor Flow" = 0.5,     
+  "Major Flow" = 1.5 )
+
+plot_map(vect_state_geo_millet_Fe_BPI_compare,
+         fill = millet_BPI_compare, 
+         legend_title = "Millet-Iron Target Areas", 
+         palette = BPI_target_palette, 
+         binned = F,
+         fill_levels = BPI_target_classes,
+         #keep_empty_classes = T,
+  extra = list(
+    geom_spatvector(
+      data = vect_smooth_flows_millet, aes(linewidth = flow),
+      colour = "red",
+      key_glyph = "path",
+      arrow = arrow(angle = 15, length = unit(0.25, "cm"), type = "open")
+    ),
+    scale_linewidth_manual(name = "Market Flow", values = linewidth_map),
+    geom_spatvector(data = vect_markets_shapes, aes(shape = Millet)),
+    scale_shape_manual(
+      values = setNames(df_markets_shapes$m_shape, df_markets_shapes$Millet),
+      breaks = df_markets_shapes$Millet,
+      labels = df_markets_shapes$m_label,
+      name   = "Millet Market Types"
+    )
+  )
+) +
+  guides(linewidth = guide_legend(override.aes = list(shape = NA, fill = NA)))
+
+```
+
+The historical flow of Millet was from northern Nigeria to Niger and to wholesale markets in southern Nigeria (@fig-market_millet_Fe). Assembly markets like Dawanau, Potiskum, Gombe and Dan Dume are important for the aggregation of Millet grain. There is a presence of many wholesale and retail markets in many of the impact areas for Iron Millet, with the exception of Zamfara, Kwara, Bauchi and Taraba.
+A potential surplus area is Adamawa, however this state has only a few retail markets, so the marketing of millet grain might be hindered in this state by a lack of aggregators and traders.
 
 ```{=latex}
 \clearpage
