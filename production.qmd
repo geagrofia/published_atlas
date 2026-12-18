@@ -18,10 +18,11 @@ There are currently no statistics on the state-level production of biofortified 
 | NBS /NASS     | State              | 2022             | - **Cassava**         | - Harvest Area |
 |               |                    |                  | - **Cowpea**          | - Production   |
 |               |                    |                  | - **Maize**           | - Yield        |
+|               |                    |                  | - **Millet**          |                |
 |               |                    |                  | - **Sweet Potato**    |                |
 +---------------+--------------------+------------------+-----------------------+----------------+
 
-: Selected Crop Production data sources for Nigeria {#tbl-Conclusion}
+: Selected Crop Production data sources for Nigeria
 
 For the Biofortification Prioritisation Index we do not use the harvested area of a particular crop directly, instead we require the proportion of the state's cropland dedicated to the crop. Also, in the weighting of the BPI we need to calculate the state's share of the national production of a specific crop.
 
@@ -87,11 +88,22 @@ vect_cowpea_2022 <- vect_cowpea_2022 |>
 vect_maize_2022 <- vect(
   "E:/repos/published_atlas/data/raw/maize_2022_nass.geojson")
 
+
+
 vect_maize_2022 <- vect_maize_2022 |>
   mutate(h_000  = (h_area_22_23_T  / 1000),
          p_000 = (production_kg_22_23_T  / 1000000),
          y_000  = (yield_kgha_22_23_T  / 1000))
- 
+
+# # Millet 2022
+vect_millet_2022 <- vect(
+  "E:/repos/published_atlas/data/raw/millet_2022_nass.geojson")
+
+vect_millet_2022 <- vect_millet_2022 |>
+  mutate(h_000  = (h_area_22_23_T  / 1000),
+         p_000 = (production_kg_22_23_T  / 1000000),
+         y_000  = (yield_kgha_22_23_T  / 1000)) 
+
 # Sweet Potato 2022
 vect_spot_2022 <- vect(
   "E:/repos/published_atlas/data/raw/spot_2022_nass.geojson")
@@ -117,6 +129,9 @@ df_crop_area_share <- as.data.frame(vect_crop_area_share) |>
   maize_share_2022 = as.numeric(
     prettyunits::pretty_round(maize_share_2022, digits = 2)
   ),
+  millet_share_2022 = as.numeric(
+    prettyunits::pretty_round(millet_share_2022, digits = 2)
+  ),
   rice_share_2024 = as.numeric(
     prettyunits::pretty_round(rice_share_2024, digits = 2)
   ),
@@ -141,6 +156,9 @@ df_crop_area_pc <- as.data.frame(vect_crop_area_pc) |>
   ),
   maize_pc_2022 = as.numeric(
     prettyunits::pretty_round(maize_pc_2022, digits = 2)
+  ),
+  millet_pc_2022 = as.numeric(
+    prettyunits::pretty_round(millet_pc_2022, digits = 2)
   ),
   rice_pc_2024 = as.numeric(
     prettyunits::pretty_round(rice_pc_2024, digits = 2)
@@ -169,6 +187,10 @@ vect_state_geo_cowpea_PI <- vect(
 # Maize
 vect_state_geo_maize_PI <- vect(
   "E:/repos/published_atlas/data/raw/vect_state_geo_maize_PI.geojson")
+
+# Millet
+vect_state_geo_millet_PI <- vect(
+  "E:/repos/published_atlas/data/raw/vect_state_geo_millet_PI.geojson")
 
 # Rice
 vect_state_geo_rice_PI <- vect(
@@ -797,6 +819,160 @@ kable(arrange(top_n(select(df_crop_area_pc, adm1_ref_name, maize_pc_2022), 5, ma
 \clearpage
 ```
 
+## Millet
+
+```{r}
+#| label: fig-millet_production
+#| fig-cap: "Millet (2022) (a) Harvested area, (b) Production, (c) Yield."
+#| fig-height: 2.5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p1 <- plot_map(
+  vect_millet_2022,
+  fill = h_000,
+  binned = TRUE,
+  palette = "BuPu",
+  fill_limits = c(0, 2000),
+  fill_breaks = c(50, 100, 250, 500, 1000),
+  legend_title = "Area ('000 ha)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  north_arrow = FALSE
+)
+
+p2 <- plot_map(
+  vect_millet_2022,
+  fill = p_000,
+  palette = "YlOrRd",
+  binned = TRUE,
+  fill_limits = c(0, 3000),
+  fill_breaks = c(125, 250, 500, 1000, 2000),
+  legend_title = "Production ('000 t)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+p3 <- plot_map(
+  vect_millet_2022,
+  fill = y_000,
+  palette = "YlGn",
+  binned = TRUE,
+  fill_limits = c(0, 30),
+  fill_breaks = c(1, 2, 5, 10),
+  legend_title = "Yield (t/ha)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 5,
+  legend_title_size = 7,  
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+plot_map_panels(list(p1, p2, p3), ncol = 3, tag_size = 7)
+
+```
+
+Millet is produced mainly within northern Nigeria (@fig-millet_production (a)). The state with the largest harvested area in 2022 was Bauchi (@tbl-millet_top_5-1).
+
+Production patterns are very similar (@fig-millet_production (b)),and average yields do not exceed 2 t/ha (@tbl-millet_top_5-3).
+
+```{r}
+#| label: tbl-millet_top_5
+#| tbl-cap: "Top 5 states Millet (2022)"
+#| tbl-subcap:
+#|   - "Harvested Area"
+#|   - "Production"
+#|   - "Yield"
+#| layout-ncol: 3
+#| layout-valign: top
+#| tbl-pos: "H" 
+
+kable(arrange(top_n(select(as.data.frame(vect_millet_2022), adm1_ref_name, h_000), 5, h_000), desc(h_000)), col.names = linebreak(c("State", "Harvested\nArea ('000 ha)")), booktabs = T) 
+
+kable(arrange(top_n(select(as.data.frame(vect_millet_2022), adm1_ref_name, p_000), 5, p_000), desc(p_000)), col.names = linebreak(c("State", "Production\n('000 t)")), booktabs = T) 
+
+kable(arrange(top_n(select(as.data.frame(vect_millet_2022), adm1_ref_name, y_000), 5, y_000), desc(y_000)), col.names = linebreak(c("State", "Yield\n(t/ha")), booktabs = T)
+
+```
+
+```{r}
+#| label: fig-millet_production_share
+#| fig-cap: "Millet (2022) (a) Cropland Share, (b) Per-capita share."
+#| fig-height: 3.5
+#| out-width: "100%"
+#| fig-pos: "H"
+
+p4 <- plot_map(
+  vect_crop_area_share,
+  fill = millet_share_2022,
+  palette = "RdPu",
+  binned = TRUE,
+  fill_limits = c(0, 100),
+  fill_breaks = c(5, 10, 20, 50),
+  legend_title = "Share (%)",
+  legend_position = "bottom",
+  legend_width = 0.5, 
+  legend_text_size = 6,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+
+p5 <- plot_map(
+  vect_crop_area_pc,
+  fill = millet_pc_2022,
+  palette = "GnBu",
+  binned = TRUE,
+  fill_limits = c(0, 3000),
+  fill_breaks = c(125, 250, 500, 1000, 2000),
+  legend_title = expression(Area~(m^2/person)),
+  legend_position = "bottom",
+  legend_width = 0.75, 
+  legend_text_size = 6,
+  legend_title_size = 7,
+  axes = FALSE,
+  scale_bar = FALSE,
+  north_arrow = FALSE
+)
+plot_map_panels(list(p4, p5), ncol = 2)
+
+```
+
+Millet has a very high share of cropland in the Sahel and Sudan savanna (@fig-millet_production_share (a)), and is not grown in southern states (@tbl-millet_top_5_share-1).
+
+Surplus production might be more restricted to North East states like Yobe that have a higher per capita area of millet harvested area (tbl-millet_top_5_share-2), depending on consumption levels.
+
+```{r}
+#| label: tbl-millet_top_5_share
+#| tbl-cap: "Top 5 states Millet (2022)"
+#| tbl-subcap:
+#|   - "Cropland Share"
+#|   - "Per capita Area"
+#| layout-ncol: 2
+#| layout-valign: top
+#| tbl-pos: "H"
+
+kable(arrange(top_n(select(df_crop_area_share, adm1_ref_name, millet_share_2022), 5, millet_share_2022), desc(millet_share_2022)), col.names = c("State", "Share (%)"), booktabs = T)
+
+kable(arrange(top_n(select(df_crop_area_pc, adm1_ref_name, millet_pc_2022), 5, millet_pc_2022), desc(millet_pc_2022)), col.names = c("State", "Area (m²/person)"), booktabs = T)
+
+```
+
+```{=latex}
+\clearpage
+```
+
 ## Rice
 
 ```{r}
@@ -1272,7 +1448,7 @@ Where:
 - $V_{max}$ is the maximum value
 :::
 
-The Production Index is unit less, and is useful for understanding the spatial patterns of the production of a single crop. These patterns are often masked when we use a common scale to compare crops - such as in @fig-spot_production_share. Because the sub components were rescaled the production indices cannot be compared across crops.
+The Production Index is unit less, and is useful for understanding the spatial patterns of the production of a **single crop**. These patterns are often masked when we use a common scale to compare crops - such as in @fig-spot_production_share. Because the sub components were rescaled the production indices cannot be compared across crops.
 
 @fig-PI_compare shows the Production Index for each crop. These show where production is important and where we might expect surplus production.
 
@@ -1289,6 +1465,7 @@ maps <- list(
   "Cassava" = vect_state_geo_cassava_PI,
   "Cowpea"   = vect_state_geo_cowpea_PI,
   "Maize" = vect_state_geo_maize_PI,
+  "Millet" = vect_state_geo_millet_PI,
   "Rice" = vect_state_geo_rice_PI,
   "Sorghum " = vect_state_geo_sorghum_PI,
   "Sweet Potato" = vect_state_geo_spot_PI
@@ -1299,6 +1476,7 @@ fills <- c("plantain_banana_PI",
            "cassava_PI",
            "cowpea_PI",
            "maize_PI",
+           "millet_PI",
            "rice_PI",
            "sorghum_PI",
            "spot_PI"
@@ -1319,6 +1497,8 @@ plot_map_grid(
 ```
 
 ## Adoption of biofortified varieties
+
+There are no country-wide data for the adoption of biofortified crop varieties. Case studies exist but are sparse and are therefore difficult to extrapolate to wider regions (e.g. \[@adekambiEffectExposureBiofortified2020;@adeniranAdoptionBioFortifiedCassava2022;@akinwoleTraitsPreferencesHeterogeneity2025)
 
 Institutional factors such as access to extension services, markets, and credit are important and consistent determinants of the adoption of biofortified varieties [@samuelFactorsAffectingFarmers2024]. They are also one of the few factors that has a clear geographical pattern, compared to say psychological and cognitive factors. Meanwhile, socio-economic factors have been shown to have inconsistent effects on the decision to adopt biofortified crop varieties.
 
@@ -1350,7 +1530,7 @@ plot_map_raster(
 
 ```
 
-Accessibility to large towns is a proxy measure of access to extension services, credit and markets. @fig-access shows that most states in Nigeria have reasonably good access to service centres. The states with the best access tend to be in the southern zones (@tbl-access-1), as well as Kano in North West Nigeria. The states with the poorest access are in th Niger delta area, the more mountainous parts of eastern Nigeria like Taraba, or in the Sahel of Yobe in North East Nigeria (@tbl-access-2).
+Accessibility to large towns is a proxy measure of access to extension services, credit and markets. @fig-access shows that most states in Nigeria have reasonably good access to service centres. The states with the best access tend to be in the southern zones (@tbl-access-1), as well as Kano in North West Nigeria. The states with the poorest access are in th Niger delta area, the more mountainous parts of eastern Nigeria like Taraba, or in the Sahel of Yobe in North East Nigeria (@tbl-access-2). As a consequence, we might expect less adoption of improved varieties in general in these states and more specifically for biofortified varieties.
 
 ```{r}
 #| label: tbl-access
