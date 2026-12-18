@@ -14,7 +14,7 @@ The spatial components of those interventions are most visible in the product de
 
 Information on testing locations in Nigeria is sparse, but the testing regime provides information (e.g. via National Variety Trials) on the geographies for which a new biofortified crop variety is adapted. Variety adaptation is one of the pieces of information contained in the Nigerian Seed Portal Initiative [@nigerianseedportalinitiativeNigerianSeedPortal2026].
 
-The seed portal contains information about released seed varieties, or other improved planting material. The portal has information on improved varieties of over 30 crops ( @tbl-cropvar).
+The seed portal contains information about released seed varieties, or other improved planting material. The portal has information on improved varieties of over 30 crops (@tbl-cropvar).
 
 | Crop                                             | Improved Varieties |
 |--------------------------------------------------|--------------------|
@@ -26,7 +26,7 @@ The seed portal contains information about released seed varieties, or other imp
 | Groundnut & Yam                                  | 33                 |
 | Soybean & Tomato                                 | 29                 |
 | Wheat                                            | 26                 |
-| Sugarcane                                        | 21                 |
+| Sugar cane                                       | 21                 |
 | Pearl Millet                                     | 19                 |
 | Cotton                                           | 17                 |
 | Rubber, Cocoa                                    | 14                 |
@@ -41,7 +41,7 @@ The seed portal contains information about released seed varieties, or other imp
 | Sokoyokoto, Coconut, Kola, Okra, Kenaf, Eggplant | 3                  |
 | Ginger, Melon, Coffee, Cabbage, Acha             | 2                  |
 
-: Number of varieties per crop (November 2026) {#tbl-cropvar}
+: Number of varieties per crop (November 2026)
 
 ```{r}
 #| label: tbl-biofort_variety
@@ -98,7 +98,7 @@ None of the 224 improved maize varieties were noted in the release notes for hig
 
 ### Pearl Millet
 
-Three varieties of pearl millet with hgh iron levels, and five varieties with high zinc levels have been released in Nigeria. These are targeted to the Sudan savanna and the Sahel.
+Three varieties of pearl millet with high iron levels, and five varieties with high zinc levels have been released in Nigeria. These are targeted to the Sudan savanna and the Sahel.
 
 ### Zinc Rice
 
@@ -106,7 +106,7 @@ Two varieties of rice with elevated concentrations of zinc were released in Nige
 
 ### Iron Sorghum
 
-Sorghum varieties that are high in iron are well adapted to the Sudan Savanna and Sahel agro-ecological zones. However, there are also areas of production in the Guinea savanna further south (@fig-BPI_target_areas), and perhaps varieties that are adapted to those agro-ecologies should be developed.
+Sorghum varieties that are high in iron are well adapted to the Sudan savannah and Sahel agro-ecological zones. However, there are also areas of production in the Guinea savanna further south (@fig-BPI_target_areas), and perhaps varieties that are adapted to those agro-ecologies should be developed.
 
 ### Zinc Sorghum
 
@@ -211,9 +211,15 @@ ggplot(vect_aez_geo_joined_filter) +
 
 ## Variety Multiplication
 
-Increasing the production of biofortified staple crops requires a well functioning system for the multiplication and distribution of seeds and planting materials.
+Increasing the production of biofortified staple crops requires a well functioning system for the multiplication and distribution of seeds and planting materials. Seed production is a useful proxy measure for the production of biofortified varieties, and the monitoring of seed production can show which varieties are in demand by producers and which varieties are being dis-adopted.
+
+In Nigeria data are only available for proVitamin A maize seed.
 
 ### Vitamin A Maize Seed Multiplication
+
+Certified seed production of proVitamin A maize was recorded for six years from 2020 to 2025 from commercial seed producers [@bello-biofortified_crop_uptake_Nigeria2027].
+
+Seed multiplication has spread from a hub in Kaduna and Kano states in 2020, to a greater presence in the South West of Nigeria by 2025 (@fig-seed_variety_ha). There are still large gaps in North east Nigeria although production in Gombe state started in 2023.
 
 ```{r}
 #| label: seed_variety_state
@@ -280,7 +286,6 @@ vect_maize_VitA_state_var <- left_join(vect_state_geo, df_maize_VitA_state_var, 
 
 ```
 
-
 ```{r}
 #| label: fig-seed_variety_ha
 #| fig-cap: "Vitamin A Maize - seed multiplication (ha)"
@@ -322,7 +327,6 @@ plot_map_grid(
 )
 
 ```
-
 
 ```{r}
 #| label: fig-seed_variety_name_stacked
@@ -372,6 +376,9 @@ plot_stacked_trends(df_maize_VitA_var_long,
 
 ```
 
+The varieties multiplied have remained more or less consistent over the period with SAMMAZ 52 the dominant variety in all years except 2022 (@fig-seed_variety_name_stacked), when SAMMAZ was most prevalent.
+
+Yields of the varieties tend to increase over time (@fig-seed_variety_t), although the values given by seed producers are expected production values based on field inspections during the crop growth season.
 
 ```{r}
 #| label: fig-seed_variety_t
@@ -416,7 +423,7 @@ plot_map_grid(
 
 ### Major Certified Seed Producing States & Hubs
 
-Apart from Vitamin A Maize there is little information about the quantity of biofortified seed produced at the state level. Takeshima et al. [-@takeshimaSeedCertificationCertified2025] show that the availability of certified seeds, measured by the volume of certified seeds produced by seed companies headquartered in respondents’ states, is positively associated with certified seed use. The seed producer headquarters can be mapped and provide an insight into the availability of seeds, and some potential spatial gaps @fig-seed_suppliers.
+Apart from Vitamin A Maize there is little information about the quantity of biofortified seed produced at the state level. Takeshima et al. [-@takeshimaSeedCertificationCertified2025] show that the availability of certified seeds, measured by the volume of certified seeds produced by seed companies head-quartered in respondents’ states, is positively associated with certified seed use. The seed producer headquarters can be mapped and provide an insight into the availability of seeds, and some potential spatial gaps @fig-seed_suppliers.
 
 States with few company headquarters, such as Sokoto, Delta, Bayelsa or Akwa Ibom may therefore have a less efficient system of multiplying and distributing seeds or other planting materials of biofortified crop varieties.
 
@@ -451,13 +458,13 @@ plot_map(vect_state_geo_seed_sum, fill = seed_sum, legend_title = "#", palette =
 Certified seed production clusters around states with major seed processing infrastructure, irrigation schemes, and research institutions:
 
 | State | Zone | Key Role & Major Licensed Producers | Primary Certified Seed Crops |
-|----------------|----------------|------------------------|-----------------|
+|-----------------|-----------------|----------------------|-----------------|
 | Kaduna | North West | Largest national hub for seed companies and research; home to IAR/ABU Zaria, Premier Seeds, Da-All Green Seeds, and Allied Ranch. | Maize, sorghum, groundnut, cowpea, soybean |
 | Kano | North West | Major commercial processing and distribution hub; hosts Value Seed, Terratiga Seed, Chimande, Rahama Integrated Farms, and Green Spore. | Maize, rice, sorghum, sesame |
-| Katsina | North West | Key northern seed multiplication center (especially around Funtua), anchored by West African Cotton Co. and A.A. Albasu. | Maize, cotton, sorghum, legumes |
+| Katsina | North West | Key northern seed multiplication centre (especially around Funtua), anchored by West African Cotton Co. and A.A. Albasu. | Maize, cotton, sorghum, legumes |
 | Kebbi | North West | Driven by major irrigation schemes (e.g., Warra Irrigation Scheme); hosts Green Agriculture West Africa Ltd (GAWAL) and Goro Farms. | Rice, wheat, maize |
-| Nasarawa | North Central | Major rice seed multiplication center, anchored by Olam Nigeria’s Rukubi Rice Farm and community-based rice seed projects. | Rice, maize, sesame |
-| Niger | North Central | Home to the National Cereals Research Institute (NCRI) in Badeggi (primary source of breeder/foundation seed) and Arewa Cotton & Allied Products. | Rice, soybean, sugarcane |
+| Nasarawa | North Central | Major rice seed multiplication centre, anchored by Olam Nigeria’s Rukubi Rice Farm and community-based rice seed projects. | Rice, maize, sesame |
+| Niger | North Central | Home to the National Cereals Research Institute (NCRI) in Badeggi (primary source of breeder/foundation seed) and Arewa Cotton & Allied Products. | Rice, soybean, sugar cane |
 | Oyo | South West | Primary southern research and foundation seed hub, hosting the International Institute of Tropical Agriculture (IITA) and IAR&T in Ibadan. | Maize, cowpea, cassava, soybean |
 | Bauchi & Gombe | North East | Regional hubs for North East grain and legume seed multiplication, including Gouria Agricultural Ventures, Inter-Harvest, and Greenpal Global. | Maize, sorghum, millet, cowpea |
-| Borno | North East | Active community-based and outgrower seed multiplication supported by BOSADP and Jirkur Seed Producers Association (Biu). | Cowpea, millet, sorghum, groundnut, rice |
+| Borno | North East | Active community-based and out-grower seed multiplication supported by BOSADP and Jirkur Seed Producers Association (Biu). | Cowpea, millet, sorghum, groundnut, rice |
